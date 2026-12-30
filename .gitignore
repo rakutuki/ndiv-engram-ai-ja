@@ -1,6 +1,7 @@
 # Build & distribution artifacts (reproducible via src/ scripts)
 build/
 dist/
+data/adapters/
 
 # Python & caches
 .venv/

@@ -50,12 +50,12 @@ def _ensure_engram_poc_on_path(engram_root: Path) -> None:
 MOD_ID = "gamepack.ndiv.muvluv_ja"
 MODEL_ALIASES: tuple[str, ...] = ("ndiv_muvluv_ja", "ndiv-muvluv-ja")
 MOD_FOLDER_NAME = "ndiv_muvluv_ja.aimod"
-PACK_VERSION = "0.1.0-beta.7"
+PACK_VERSION = "0.2.0-beta.1"
 DISPLAY_NAME = "NDIV Muv-Luv Tactical World & Eishi Dialogue (JA)"
 
 LAUNCHER_UI_CONFIG: dict[str, Any] = {
     "schema_version": "1.0",
-    "window_title": "NDIV 日本語AI衛士会話ランチャー (v0.1.0-beta.7)",
+    "window_title": "NDIV 日本語AI衛士会話ランチャー (v0.2.0-beta.1)",
     "guide_text": "NDIVの「設定 ＞ AIチャット ＞ サービス：その他」へ以下をコピーしてください",
     "primary_model_id": "ndiv_muvluv_ja",
     "copy_rows": [
@@ -382,6 +382,7 @@ def build_ndiv_muvluv_aimod(
     engram_root: Path = DEFAULT_ENGRAM_ROOT,
     out_dir: Path | None = None,
     stage_to_engram_shelf: bool = False,
+    adapters_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Compile `ndiv_muvluv_ja.aimod` into `build/ndiv_muvluv_ja.aimod`."""
     _ensure_engram_poc_on_path(engram_root)
@@ -466,9 +467,41 @@ def build_ndiv_muvluv_aimod(
         "network": "LOCAL_STRICT",
         "pure_data_only": True,
     }
+    # Optional Stage-30B Sidecar LoRA adapter bundling (`data/adapters/` or `--adapters-dir`)
+    resolved_adapters_dir = (
+        Path(adapters_dir).resolve()
+        if adapters_dir is not None
+        else (PACK_ROOT / "data" / "adapters").resolve()
+    )
+    bundled_lora_families: list[str] = []
+    if resolved_adapters_dir.is_dir():
+        for fam_sub in sorted(resolved_adapters_dir.iterdir()):
+            if not fam_sub.is_dir():
+                continue
+            peft_src = fam_sub / "peft_lora.safetensors"
+            if not peft_src.is_file():
+                continue
+            fam_dst = target_dir / "adapters" / fam_sub.name
+            fam_dst.mkdir(parents=True, exist_ok=True)
+            for item in sorted(fam_sub.iterdir()):
+                if item.is_file() and item.suffix.lower() in (".safetensors", ".json", ".txt", ".md"):
+                    shutil.copy2(item, fam_dst / item.name)
+            bundled_lora_families.append(fam_sub.name)
+
     comps = dict(manifest.get("components") or {})
     comps["persona_rules"] = {"path": "persona_rules.json", "schema_version": "1.0"}
     comps["launcher_ui"] = {"path": "launcher_ui.json", "schema_version": "1.0"}
+    if bundled_lora_families:
+        comps["sidecar_lora"] = {
+            "slot_role": "base_lang",
+            "isolate_slots": True,
+            "rank": 16,
+            "default_alpha": 0.70,
+            "peft_filename": "peft_lora.safetensors",
+            "supported_core_families": bundled_lora_families,
+        }
+    else:
+        comps["sidecar_lora"] = None
     manifest["components"] = comps
     manifest["conversation_meta"] = {
         "mod_kind": "roleplay_world",
@@ -484,10 +517,13 @@ def build_ndiv_muvluv_aimod(
     # Verify SQLite chunk count & sub-2ms retrieval latency, and normalize journal_mode=DELETE
     import sqlite3
     db_file = target_dir / "memory" / "docs.db"
-    with sqlite3.connect(str(db_file)) as _wconn:
+    _wconn = sqlite3.connect(str(db_file))
+    try:
         _wconn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         _wconn.execute("PRAGMA journal_mode=DELETE")
         _wconn.commit()
+    finally:
+        _wconn.close()
     for sidecar in (db_file.with_name(db_file.name + "-wal"), db_file.with_name(db_file.name + "-shm")):
         if sidecar.exists():
             sidecar.unlink()
@@ -531,6 +567,7 @@ def build_ndiv_muvluv_aimod(
         "pure_data_verified": True,
         "pii_hits": 0,
         "cjk_hits": 0,
+        "bundled_lora_families": bundled_lora_families,
         "staged_to_shelf": staged_path,
         "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
@@ -540,6 +577,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Build pure-data ndiv_muvluv_ja.aimod cartridge")
     p.add_argument("--engram-root", type=Path, default=DEFAULT_ENGRAM_ROOT)
     p.add_argument("--out-dir", type=Path, default=None)
+    p.add_argument("--adapters-dir", type=Path, default=None, help="Optional directory containing <core_family>/peft_lora.safetensors")
     p.add_argument("--stage-shelf", action="store_true", help="Also copy to engram-kernel-ai/runtime/mods_shelf/")
     p.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
@@ -548,6 +586,7 @@ def main(argv: list[str] | None = None) -> int:
         engram_root=args.engram_root,
         out_dir=args.out_dir,
         stage_to_engram_shelf=bool(args.stage_shelf),
+        adapters_dir=args.adapters_dir,
     )
     if args.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))

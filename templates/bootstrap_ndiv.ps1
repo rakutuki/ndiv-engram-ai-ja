@@ -1,4 +1,4 @@
-﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.1.0-beta.7)
+﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.2.0-beta.1)
 # Saved as UTF-8 with BOM + CRLF so Windows PowerShell 5.1 renders Japanese cleanly
 # while pure-ASCII CRLF .bat trampolines avoid cmd.exe UTF-8 byte-seek corruption.
 
@@ -8,8 +8,8 @@ try {
     [Console]::InputEncoding  = [System.Text.UTF8Encoding]::new($false)
 } catch {}
 
-$PACK_VER = "v0.1.0-beta.7"
-$REQUIRED_ENGRAM_TAG = "v0.10.6"
+$PACK_VER = "v0.2.0-beta.1"
+$REQUIRED_ENGRAM_TAG = "v0.11.0"
 $ENGRAM_ARCHIVE_URL = "https://github.com/rakutuki/engram-kernel-ai/archive/refs/tags/$REQUIRED_ENGRAM_TAG.tar.gz"
 $PACK_RELEASE_ZIP_URL = "https://github.com/rakutuki/ndiv-engram-ai-ja/releases/download/$PACK_VER/NDIV_Engram_MuvLuv_JA_Pack_$PACK_VER.zip"
 
@@ -312,6 +312,11 @@ function Test-EngineSupportsTorchFreeRuntime([string]$Dir) {
         $rpTxt = Get-Content -LiteralPath $rpPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
         if (-not $rpTxt -or $rpTxt -notmatch "register_drift:feminine_on_male") { return $false }
     }
+    $daemonPy = Join-Path $Dir "poc\poc_a_router\ek_daemon.py"
+    if (Test-Path -LiteralPath $daemonPy) {
+        $daemonTxt = Get-Content -LiteralPath $daemonPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+        if (-not $daemonTxt -or $daemonTxt -notmatch "_resolve_roleplay_mod_lora_spec_locked") { return $false }
+    }
     return $true
 }
 
@@ -396,8 +401,8 @@ if ((-not $NoGui -and -not $HasGui) -or (-not $HasTorchFree)) {
         Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧バージョンのため、"
         Write-Host " ネイティブ GUI ランチャー（NPU/GPU/CPU 手動切替・速度テスト・1クリックコピー）が含まれていません。"
     } else {
-        Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧版（v0.10.5 以前）のため、"
-        Write-Host " 生成 NPC 口調自動推定・ト書き／英単語除去・語尾ブレ防止（$REQUIRED_ENGRAM_TAG）へ更新できます。"
+        Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧版のため、"
+        Write-Host " RoleplayEngine OpenVINO LoRA 配線・PersonaBridge 精密抽出対応版（$REQUIRED_ENGRAM_TAG）へ更新できます。"
     }
     Write-Host " ※ 既存の軽量モデル重みキャッシュ（約 1.5 GB）は自動で引き継がれます。"
     Write-Host ""

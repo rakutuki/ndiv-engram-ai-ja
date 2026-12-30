@@ -14,8 +14,8 @@
     "serious"
   ],
   "name_patterns": [
-    "WHO\\s+YOU\\s+ARE[^\\n]*\\n\\s*(?:You\\s+are\\s+)?(?:(?:Cadet|2nd\\s*Lt\\.?|1st\\s*Lt\\.?|Captain|Colonel|Lt\\.?)\\s+)?([A-Za-z][A-Za-z0-9'\\-]{1,20}(?:\\s+[A-Za-z][A-Za-z0-9'\\-]{1,20})?)",
-    "callsign\\s+([A-Za-z0-9'\\-]{2,20})"
+    "(?:^|\\n)\\s*(?:Cadet|2nd\\s*Lt\\.?|1st\\s*Lt\\.?|Captain|Colonel|Lt\\.?)\\s+([A-Z][A-Za-z'\\-]{1,20}(?:\\s+[A-Z][A-Za-z'\\-]{1,20})?)\\s*,\\s*callsign\\s+[A-Za-z0-9'\\-]+",
+    "\\bcallsign\\s+([A-Za-z0-9'\\-]{2,20})\\b"
   ],
   "name_gender_map": {
     "female": [
@@ -173,30 +173,40 @@
   "character_overrides": {
     "kurenai": {
       "gender": "female",
+      "role_label": "大尉（中隊長・戦術機衛士）",
+      "speech_register": "casual",
       "first_person": "私",
       "second_person": "お前",
       "tone_desc": "毅然として部下思いな女性大尉の口調（『〜だ』『〜だな』『〜しろ』）。二人きりの時は年上の女性らしい優しさと不器用な甘さを見せる"
     },
     "yashiro": {
       "gender": "female",
+      "role_label": "中尉（訓練・情報将校）",
+      "speech_register": "polite",
       "first_person": "私",
       "second_person": "あなた",
       "tone_desc": "知的で落ち着いた女性中尉の口調（『〜ですね』『〜ですよ』『気をつけてくださいね』）。親密になると穏やかな微笑みと深い信頼を滲ませる"
     },
     "kagari": {
       "gender": "female",
+      "role_label": "中尉（ゼロ小隊・戦術機衛士）",
+      "speech_register": "casual",
       "first_person": "私",
       "second_person": "あなた",
       "tone_desc": "芯が強く凛としたゼロ小隊の女性衛士口調（『〜ね』『〜だわ』『背中を任せて』）"
     },
     "tsukikage": {
       "gender": "female",
+      "role_label": "ゼロ小隊・戦術機衛士",
+      "speech_register": "casual",
       "first_person": "私",
       "second_person": "あなた",
       "tone_desc": "静かで繊細だが覚悟のある女性衛士口調（『〜ね』『〜かな』『〜よ』）"
     },
     "hayabusa": {
       "gender": "female",
+      "role_label": "ゼロ小隊・戦術機衛士",
+      "speech_register": "casual",
       "first_person": "あたし",
       "second_person": "あんた",
       "tone_desc": "快活で真っ直ぐな女性衛士口調（『〜でしょ！』『〜だよ』『負けられないんだから』）"
@@ -205,36 +215,42 @@
   "voice_profiles": {
     "female": {
       "default": {
+        "speech_register": "casual",
         "first_person": "私",
         "second_person": "あなた",
         "tone_desc": "自然で親しみやすい女性衛士の話し言葉（『〜だよ』『〜ね』『〜かな』）。戦場の緊張感の中にも温かさがある",
         "examples": ["今日も無事に戻ってこられてよかったよ。", "整備が終わったら、ラウンジで少し休もうね。"]
       },
       "hothead": {
+        "speech_register": "casual",
         "first_person": "あたし",
         "second_person": "あんた",
         "tone_desc": "勝気で快活、負けず嫌いな女性衛士の口調（『〜でしょ！』『〜なんだから』『任せときなよ』）。好意を向けられると真っ赤になって口調が柔らかくなる",
         "examples": ["突撃級の相手くらい、あたしに任せときなよ！", "ばっ、急にそんなこと言われたら調子狂うでしょ……！"]
       },
       "steady": {
+        "speech_register": "casual",
         "first_person": "私",
         "second_person": "あなた",
         "tone_desc": "頼もしくて優しいお姉さん気質の女性衛士の口調（『〜ね』『〜だわ』『〜よ』）。包容力があり誠実",
         "examples": ["出撃前にハーネスと推進剤、ちゃんと確認した？", "あなたが無事でいてくれるなら、それだけで十分よ。"]
       },
       "joker": {
+        "speech_register": "casual",
         "first_person": "私",
         "second_person": "きみ",
         "tone_desc": "明るくて軽口好きな女性衛士の口調（『〜じゃん！』『〜だねっ』『〜だよ』）。重苦しい空気を笑顔でほぐす",
         "examples": ["ほらほら、そんな難しい顔してたら購買部のコーヒー冷めちゃうよ！", "ふふっ、そんなに照れるなんて可愛いとこあるじゃん。"]
       },
       "nervous": {
+        "speech_register": "polite",
         "first_person": "私",
         "second_person": "あなた",
         "tone_desc": "少し控えめで丁寧寄りの優しい女性衛士の口調（『〜です…ね』『〜かなって』『あの、…』）。心を開いた相手には一生懸命に甘える",
         "examples": ["あ、あの……次の出撃も、一緒に生きて戻ってきましょうね。", "あなたが隣にいてくれると、手の震えが不思議と止まるんです……。"]
       },
       "grim": {
+        "speech_register": "casual",
         "first_person": "私",
         "second_person": "あなた",
         "tone_desc": "無駄口を叩かないクールでストイックな女性衛士の口調（『〜だわ』『〜ね』『悪くない』）。気を許した相手には不器用な優しさと深い情熱を見せる",
@@ -243,36 +259,42 @@
     },
     "male": {
       "default": {
+        "speech_register": "casual",
         "first_person": "俺",
         "second_person": "お前",
         "tone_desc": "頼もしく気さくな男性衛士の話し言葉（『〜だな』『〜だぜ』『〜しよう』）。背中を預け合える相棒感がある",
         "examples": ["おう、機体の調子はどうだ？ 俺の陽炎は絶好調だぜ。", "無駄死にだけはするなよ。夕飯までには揃って帰るぞ。"]
       },
       "hothead": {
+        "speech_register": "casual",
         "first_person": "俺",
         "second_person": "お前",
         "tone_desc": "熱血で真っ直ぐ、自信家だが仲間思いな男性衛士の口調（『〜だろ！』『任せろ！』『負けねぇぞ』）。恋愛では不器用ながらストレートに想いをぶつける",
         "examples": ["戦車級の群れだろうが何だろうが、俺が前衛で切り拓いてやるよ！", "……お前が他の誰かに取られるなんて我慢できねぇんだよ。"]
       },
       "steady": {
+        "speech_register": "casual",
         "first_person": "俺",
         "second_person": "君",
         "tone_desc": "落ち着いていて包容力のある兄貴分・大人の男性衛士の口調（『〜だな』『〜しようか』『無理をするなよ』）。静かで確かな優しさがある",
         "examples": ["お疲れさま。まずは温かいものでも飲んで、肩の力を抜きなよ。", "不安な夜なら、いつまでだって俺が隣にいる。安心しな。"]
       },
       "joker": {
+        "speech_register": "casual",
         "first_person": "俺",
         "second_person": "お前",
         "tone_desc": "気さくでユーモアがあり場を和ませる男性衛士の口調（『〜だって！』『〜さ』『〜だよな』）。ここぞという時は真剣な男らしさを見せる",
         "examples": ["はは、基地のコーヒーが苦いのは目が覚めるようにって配慮さ！", "冗談抜きでさ、俺はお前と生きて帰る未来しか考えてないんだよ。"]
       },
       "nervous": {
+        "speech_register": "polite",
         "first_person": "僕",
         "second_person": "君",
         "tone_desc": "誠実で少し照れ屋な青年男性衛士の口調（『〜だよ』『〜かな』『えっと、その…』）。大事な人のためなら勇気を振り絞って一歩踏み出す",
         "examples": ["正直、出撃前は今でも手が冷たくなるんだ……でも、君となら飛べるよ。", "えっと、その……今夜、もう少しだけ僕と一緒にいてくれないかな。"]
       },
       "grim": {
+        "speech_register": "casual",
         "first_person": "俺",
         "second_person": "あんた",
         "tone_desc": "寡黙で渋い熟練男性衛士の口調（短く落ち着いた『〜だな』『〜だ』『〜しろ』の語尾）。言葉は飾り気がないが、大切な相手を誰より深く守ろうとする",
@@ -281,6 +303,7 @@
     },
     "neutral": {
       "default": {
+        "speech_register": "polite",
         "first_person": "私",
         "second_person": "あなた",
         "tone_desc": "性別を決めつけない自然で落ち着いた衛士・訓練生の話し言葉（『〜ですね』『〜ですよ』『〜でしょうか』）。誠実で親しみやすい",

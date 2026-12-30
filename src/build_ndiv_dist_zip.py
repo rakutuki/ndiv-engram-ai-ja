@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package `dist/NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.7.zip` with strict CRLF/ASCII, Zero-PII & Pure-Data Audit."""
+"""Package `dist/NDIV_Engram_MuvLuv_JA_Pack_v0.2.0-beta.1.zip` with strict CRLF/ASCII, Zero-PII & Pure-Data Audit."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ if str(POC_ROOT) not in sys.path:
 
 from ek_core.aimod_loader import AimodLoader
 
-PACK_VERSION = "v0.1.0-beta.7"
+PACK_VERSION = "v0.2.0-beta.1"
 ZIP_NAME = f"NDIV_Engram_MuvLuv_JA_Pack_{PACK_VERSION}.zip"
 
 
@@ -114,6 +114,7 @@ def build_dist_zip() -> dict[str, Any]:
         "NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.4.zip",
         "NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.5.zip",
         "NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.6.zip",
+        "NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.7.zip",
     ):
         old_zip = dist_dir / old_name
         if old_zip.is_file() and old_zip != zip_path:
