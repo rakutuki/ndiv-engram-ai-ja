@@ -1,0 +1,36 @@
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+Copyright 2026 rakutuki
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use the build scripts, launchers, or schema definitions in this
+repository except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+================================================================================
+NON-COMMERCIAL FAN-MADE DATA PACK & THIRD-PARTY IP NOTICE / 非公式ファンデータ免責事項
+================================================================================
+
+1. 本パッケージ（ndiv-engram-ai-ja / ndiv_muvluv_ja.aimod）は、ファンゲーム
+   『Never Die in Vain (NDIV)』（© 2026 Cigar-Frog Games）の標準 AI チャット接続機能
+   （サービス欄「その他」OpenAI 互換 API）向けに作成された、非公式・非商用の
+   純粋データ知識＆口調カートリッジです。
+2. 本プロジェクトは Cigar-Frog Games および株式会社 aNCHOR（『マブラヴ』シリーズ権利者）
+   とは一切関係がなく、公認・支援・監修を受けたものではありません。関連するすべての
+   作品名・設定・知的財産権は各権利者に帰属します。
+3. 本パッケージには『Never Die in Vain』のゲーム本体プログラム・暗号化アセット・
+   第三者製 MOD ファイル、および商用原作シナリオの複製テキストは一切含まれていません。
+4. 『Never Die in Vain』公式 [MODDING_KIT/CREDITS.txt] および [LICENSE.txt] の方針に準拠し、
+   本データパックの販売・有償配布・寄付の募集その他いかなる商用利用も厳禁とします。
+5. 各権利者またはゲーム開発者様からの要請があった場合、本リポジトリおよび配布物は
+   速やかに公開を停止・削除いたします。
