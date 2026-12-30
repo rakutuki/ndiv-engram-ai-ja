@@ -50,7 +50,20 @@ def _ensure_engram_poc_on_path(engram_root: Path) -> None:
 MOD_ID = "gamepack.ndiv.muvluv_ja"
 MODEL_ALIASES: tuple[str, ...] = ("ndiv_muvluv_ja", "ndiv-muvluv-ja")
 MOD_FOLDER_NAME = "ndiv_muvluv_ja.aimod"
+PACK_VERSION = "0.1.0-beta.2"
 DISPLAY_NAME = "NDIV Muv-Luv Tactical World & Eishi Dialogue (JA)"
+
+LAUNCHER_UI_CONFIG: dict[str, Any] = {
+    "schema_version": "1.0",
+    "window_title": "NDIV 日本語AI衛士会話ランチャー (v0.1.0-beta.2)",
+    "guide_text": "NDIVの「設定 ＞ AIチャット ＞ サービス：その他」へ以下をコピーしてください",
+    "primary_model_id": "ndiv_muvluv_ja",
+    "copy_rows": [
+        {"label": "アドレス", "value": "http://{host}:{port}/v1"},
+        {"label": "キー", "value": "engram-local"},
+        {"label": "モデル", "value": "ndiv_muvluv_ja"},
+    ],
+}
 DESCRIPTION = (
     "Never Die in Vain (NDIV) 向け日本語ロールプレイ世界観＆衛士口調カートリッジ。"
     "BETA・戦術機・跳躍ユニット・基地生活・GIDS（因果律異常）・XINBA技術ツリー用語（ja.po準拠）と、"
@@ -416,8 +429,12 @@ def build_ndiv_muvluv_aimod(
             keywords=ACTIVATION_KEYWORDS,
         )
 
-    # Copy pure-data persona_rules.json inside .aimod
+    # Copy pure-data persona_rules.json and write pure-data launcher_ui.json inside .aimod
     shutil.copy2(rules_src, target_dir / "persona_rules.json")
+    launcher_ui_txt = json.dumps(LAUNCHER_UI_CONFIG, ensure_ascii=False, indent=2) + "\n"
+    launcher_ui_cjk = audit_cjk_purity(launcher_ui_txt, target_lang="ja")
+    assert launcher_ui_cjk.clean, f"Simplified-CN found in launcher_ui.json: {launcher_ui_cjk}"
+    (target_dir / "launcher_ui.json").write_text(launcher_ui_txt, encoding="utf-8")
 
     # Compute dense trigger.vec for auto-recall & shelf discovery
     enc = HashedCharNgramEncoder256()
@@ -425,11 +442,11 @@ def build_ndiv_muvluv_aimod(
     trig_vec = enc(DISPLAY_NAME, seed_txt)
     np.asarray(trig_vec, dtype=np.float16).tofile(target_dir / "trigger.vec")
 
-    # Update manifest.json with mod_kind="roleplay_world", model_aliases, and persona_rules component
+    # Update manifest.json with mod_kind="roleplay_world", model_aliases, persona_rules, and launcher_ui
     mf_path = target_dir / "manifest.json"
     manifest = json.loads(mf_path.read_text(encoding="utf-8"))
     manifest["mod_id"] = MOD_ID
-    manifest["version"] = "0.1.0"
+    manifest["version"] = PACK_VERSION
     manifest["display_name"] = DISPLAY_NAME
     manifest["description"] = DESCRIPTION
     manifest["mod_kind"] = "roleplay_world"
@@ -451,6 +468,7 @@ def build_ndiv_muvluv_aimod(
     }
     comps = dict(manifest.get("components") or {})
     comps["persona_rules"] = {"path": "persona_rules.json", "schema_version": "1.0"}
+    comps["launcher_ui"] = {"path": "launcher_ui.json", "schema_version": "1.0"}
     manifest["components"] = comps
     manifest["conversation_meta"] = {
         "mod_kind": "roleplay_world",

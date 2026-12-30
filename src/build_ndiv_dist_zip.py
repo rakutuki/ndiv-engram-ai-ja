@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package `dist/NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.1.zip` with strict Zero-PII & Pure-Data Audit."""
+"""Package `dist/NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.2.zip` with strict Zero-PII & Pure-Data Audit."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ if str(POC_ROOT) not in sys.path:
 
 from ek_core.aimod_loader import AimodLoader
 
-PACK_VERSION = "v0.1.0-beta.1"
+PACK_VERSION = "v0.1.0-beta.2"
 ZIP_NAME = f"NDIV_Engram_MuvLuv_JA_Pack_{PACK_VERSION}.zip"
 
 
@@ -64,6 +64,10 @@ def build_dist_zip() -> dict[str, Any]:
             rel = p.relative_to(aimod_dir).as_posix()
             entries.append((p, f"mods_shelf/ndiv_muvluv_ja.aimod/{rel}"))
 
+    # Ensure launcher_ui.json is bundled inside .aimod
+    if not (aimod_dir / "launcher_ui.json").is_file():
+        raise FileNotFoundError(f"Missing launcher_ui.json inside '{aimod_dir}'; rebuild .aimod first.")
+
     # Audit every payload file for Zero-PII & Zero-RFC1918 before zipping
     for src_p, arcname in entries:
         raw_txt = src_p.read_bytes().decode("utf-8", errors="ignore")
@@ -74,10 +78,11 @@ def build_dist_zip() -> dict[str, Any]:
         for src_p, arcname in entries:
             zf.write(src_p, arcname=arcname)
 
-    # Remove superseded pre-beta unversioned ZIP if present so dist/ only holds the authoritative beta ZIP
-    old_zip = dist_dir / "NDIV_Engram_MuvLuv_JA_Pack_v0.1.0.zip"
-    if old_zip.is_file() and old_zip != zip_path:
-        old_zip.unlink()
+    # Remove superseded pre-beta/older ZIPs if present so dist/ holds the authoritative beta ZIP
+    for old_name in ("NDIV_Engram_MuvLuv_JA_Pack_v0.1.0.zip", "NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.1.zip"):
+        old_zip = dist_dir / old_name
+        if old_zip.is_file() and old_zip != zip_path:
+            old_zip.unlink()
 
     bad_exec_exts = {".exe", ".dll", ".pyd", ".ps1", ".bat", ".cmd", ".py", ".sh", ".vbs"}
     with zipfile.ZipFile(zip_path, "r") as zf:

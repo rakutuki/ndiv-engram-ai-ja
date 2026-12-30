@@ -4,14 +4,16 @@ chcp 65001 >nul
 
 cd /d "%~dp0"
 
-set "PACK_VER=v0.1.0-beta.1"
-set "REQUIRED_ENGRAM_TAG=v0.10.0"
+set "PACK_VER=v0.1.0-beta.2"
+set "REQUIRED_ENGRAM_TAG=v0.10.1"
 set "ENGRAM_ARCHIVE_URL=https://github.com/rakutuki/engram-kernel-ai/archive/refs/tags/%REQUIRED_ENGRAM_TAG%.tar.gz"
 set "PORT=18080"
 set "HOST=127.0.0.1"
 set "PACK_MOD=%~dp0mods_shelf\ndiv_muvluv_ja.aimod"
+set "PREFS_FILE=%~dp0launcher_prefs.json"
 set "ENGRAM_DIR="
 set "ENGINE_SOURCE_LABEL=auto-detected"
+set "NO_GUI=0"
 set "EXTRA_ARGS="
 
 :parse_args
@@ -29,19 +31,40 @@ if /I "%~1"=="--port" (
     shift
     goto parse_args
 )
+if /I "%~1"=="--no-gui" (
+    set "NO_GUI=1"
+    shift
+    goto parse_args
+)
 set "EXTRA_ARGS=!EXTRA_ARGS! %1"
 shift
 goto parse_args
 
 :find_engram
 if not "%ENGRAM_DIR%"=="" goto check_engram
-if exist "%~dp0engine\engram-kernel-ai\poc\ek_cli.py" (
+if exist "%~dp0engine\engram-kernel-ai-0.10.1\poc\ek_cli.py" (
+    set "ENGRAM_DIR=%~dp0engine\engram-kernel-ai-0.10.1"
+    set "ENGINE_SOURCE_LABEL=.\engine\engram-kernel-ai-0.10.1"
+)
+if "%ENGRAM_DIR%"=="" if exist "%~dp0engine\engram-kernel-ai\poc\ek_cli.py" (
     set "ENGRAM_DIR=%~dp0engine\engram-kernel-ai"
     set "ENGINE_SOURCE_LABEL=.\engine\engram-kernel-ai"
 )
-if "%ENGRAM_DIR%"=="" if exist "%~dp0engine\engram-kernel-ai-0.10.0\poc\ek_cli.py" (
-    set "ENGRAM_DIR=%~dp0engine\engram-kernel-ai-0.10.0"
-    set "ENGINE_SOURCE_LABEL=.\engine\engram-kernel-ai-0.10.0"
+if "%ENGRAM_DIR%"=="" (
+    for /d %%D in ("%~dp0engine\engram-kernel-ai*") do (
+        if exist "%%~fD\poc\poc_a_router\game_launcher_gui.py" (
+            set "ENGRAM_DIR=%%~fD"
+            set "ENGINE_SOURCE_LABEL=.\engine\%%~nxD"
+        )
+    )
+)
+if "%ENGRAM_DIR%"=="" (
+    for /d %%D in ("%~dp0engine\engram-kernel-ai*") do (
+        if exist "%%~fD\poc\ek_cli.py" (
+            set "ENGRAM_DIR=%%~fD"
+            set "ENGINE_SOURCE_LABEL=.\engine\%%~nxD"
+        )
+    )
 )
 if "%ENGRAM_DIR%"=="" if exist "%~dp0engram-kernel-ai\poc\ek_cli.py" (
     set "ENGRAM_DIR=%~dp0engram-kernel-ai"
@@ -85,30 +108,10 @@ if /I "!DL_CHOICE!"=="N" (
     goto check_engram
 )
 
-if not exist "%~dp0engine" mkdir "%~dp0engine"
-echo [1/2] engram-kernel-ai (%REQUIRED_ENGRAM_TAG%) をダウンロードしています...
-curl.exe -fL "%ENGRAM_ARCHIVE_URL%" -o "%~dp0engine\engram_release.tar.gz"
+call :download_engine
 if errorlevel 1 (
-    echo [エラー] ダウンロードに失敗しました。インターネット接続または公開リリース状態を確認してください。
-    echo          URL: %ENGRAM_ARCHIVE_URL%
     pause
     exit /b 1
-)
-
-echo [2/2] アーカイブを展開しています...
-tar.exe -xzf "%~dp0engine\engram_release.tar.gz" -C "%~dp0engine"
-if errorlevel 1 (
-    echo [エラー] アーカイブの展開に失敗しました。
-    pause
-    exit /b 1
-)
-del /q "%~dp0engine\engram_release.tar.gz" >nul 2>&1
-
-for /d %%D in ("%~dp0engine\engram-kernel-ai*") do (
-    if exist "%%~fD\poc\ek_cli.py" (
-        set "ENGRAM_DIR=%%~fD"
-        set "ENGINE_SOURCE_LABEL=.\engine\%%~nxD"
-    )
 )
 
 :check_engram
@@ -129,7 +132,37 @@ if not exist "%PACK_MOD%\manifest.json" (
     exit /b 1
 )
 
+if "%NO_GUI%"=="0" if not exist "%ENGRAM_DIR%\poc\poc_a_router\game_launcher_gui.py" (
+    echo ============================================================================
+    echo  [アップデート案内] GUI ランチャー対応版 engram-kernel-ai (%REQUIRED_ENGRAM_TAG%) へ更新できます
+    echo ============================================================================
+    echo  現在検出されたエンジン (!ENGINE_SOURCE_LABEL!) は旧バージョン（v0.10.0 等）のため、
+    echo  新機能「ネイティブ GUI ランチャー（NPU/GPU/CPU 手動切替・速度テスト・1クリックコピー）」が含まれていません。
+    echo.
+    set "UPG_CHOICE=Y"
+    set /p "UPG_CHOICE=.\engine\ へ %REQUIRED_ENGRAM_TAG% を自動アップデートしますか？ [Y/n]: "
+    if /I not "!UPG_CHOICE!"=="N" (
+        set "PREV_ENGRAM_DIR=%ENGRAM_DIR%"
+        call :download_engine
+        if errorlevel 1 (
+            echo [案内] 更新をスキップし、従来のコンソールモードで起動します。
+            set "ENGRAM_DIR=!PREV_ENGRAM_DIR!"
+            set "NO_GUI=1"
+        ) else (
+            if exist "!PREV_ENGRAM_DIR!\poc\.cache\ov_models" if not exist "!ENGRAM_DIR!\poc\.cache\ov_models" (
+                echo [引き継ぎ] 既存のモデル重みキャッシュを引き継いでいます...
+                mkdir "!ENGRAM_DIR!\poc\.cache" >nul 2>&1
+                xcopy /E /I /Y /Q "!PREV_ENGRAM_DIR!\poc\.cache\ov_models" "!ENGRAM_DIR!\poc\.cache\ov_models" >nul 2>&1
+            )
+        )
+    ) else (
+        echo [案内] 従来のコンソールモードで起動します。
+        set "NO_GUI=1"
+    )
+)
+
 set "PY_EXE=%ENGRAM_DIR%\poc\.venv\Scripts\python.exe"
+set "PYW_EXE=%ENGRAM_DIR%\poc\.venv\Scripts\pythonw.exe"
 if not exist "%PY_EXE%" (
     echo.
     echo [初回構築] Python 仮想環境と軽量 AI コアモデルを準備します（初回のみ数分かかります）...
@@ -163,9 +196,16 @@ if not exist "%MODEL_BAL%" (
     )
 )
 
+if "%NO_GUI%"=="0" if exist "%ENGRAM_DIR%\poc\poc_a_router\game_launcher_gui.py" (
+    set "LAUNCH_PY=%PYW_EXE%"
+    if not exist "!LAUNCH_PY!" set "LAUNCH_PY=%PY_EXE%"
+    start "" /D "%ENGRAM_DIR%" "!LAUNCH_PY!" "poc\ek_cli.py" game-gui --host %HOST% --port %PORT% --mod "%PACK_MOD%" --mod-shelf "%~dp0mods_shelf" --mod-shelf "%ENGRAM_DIR%\runtime\mods_shelf" --prefs-file "%PREFS_FILE%" %EXTRA_ARGS%
+    exit /b 0
+)
+
 echo.
 echo ============================================================================
-echo  Never Die in Vain (NDIV) 日本語AI衛士会話サーバー [%PACK_VER% 暫定テスト版]
+echo  Never Die in Vain (NDIV) 日本語AI衛士会話サーバー [%PACK_VER% コンソールモード]
 echo ============================================================================
 echo  エンジン参照先   : !ENGINE_SOURCE_LABEL! (プライバシー保護のためユーザー名非表示)
 echo  搭載カートリッジ : .\mods_shelf\ndiv_muvluv_ja.aimod (純粋データ 90チャンク + 男女口調定義)
@@ -179,7 +219,7 @@ echo    4. モデル                       : ndiv_muvluv_ja (「モデル検索�
 echo    5. 「テスト」を押して READY 表示を確認 ^> 「保存」
 echo ----------------------------------------------------------------------------
 echo  ※ ゲームプレイ中はこの黒いウィンドウを閉じずにそのままにしておいてください。
-echo  ※ スクリーンショットを共有しても Windows のユーザー名は表示されない設計です。
+echo  ※ GUI ランチャーを使う場合は --no-gui を外して実行してください。
 echo ============================================================================
 echo.
 
@@ -196,6 +236,42 @@ if not "%EXIT_CODE%"=="0" (
     pause
 )
 exit /b %EXIT_CODE%
+
+:download_engine
+if not exist "%~dp0engine" mkdir "%~dp0engine"
+echo [1/2] engram-kernel-ai (%REQUIRED_ENGRAM_TAG%) をダウンロードしています...
+curl.exe -fL "%ENGRAM_ARCHIVE_URL%" -o "%~dp0engine\engram_release.tar.gz"
+if errorlevel 1 (
+    echo [エラー] ダウンロードに失敗しました。インターネット接続または公開リリース状態を確認してください。
+    echo          URL: %ENGRAM_ARCHIVE_URL%
+    exit /b 1
+)
+
+echo [2/2] アーカイブを展開しています...
+tar.exe -xzf "%~dp0engine\engram_release.tar.gz" -C "%~dp0engine"
+if errorlevel 1 (
+    echo [エラー] アーカイブの展開に失敗しました。
+    exit /b 1
+)
+del /q "%~dp0engine\engram_release.tar.gz" >nul 2>&1
+
+set "ENGRAM_DIR="
+for /d %%D in ("%~dp0engine\engram-kernel-ai*") do (
+    if exist "%%~fD\poc\poc_a_router\game_launcher_gui.py" (
+        set "ENGRAM_DIR=%%~fD"
+        set "ENGINE_SOURCE_LABEL=.\engine\%%~nxD"
+    )
+)
+if "%ENGRAM_DIR%"=="" (
+    for /d %%D in ("%~dp0engine\engram-kernel-ai*") do (
+        if exist "%%~fD\poc\ek_cli.py" (
+            set "ENGRAM_DIR=%%~fD"
+            set "ENGINE_SOURCE_LABEL=.\engine\%%~nxD"
+        )
+    )
+)
+if "%ENGRAM_DIR%"=="" exit /b 1
+exit /b 0
 
 :ensure_system_python
 py -3.13 -c "import sys" >nul 2>&1 && exit /b 0

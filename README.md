@@ -1,56 +1,69 @@
 # Never Die in Vain (NDIV) 軽量ローカル日本語 AI 衛士会話パック (`ndiv_muvluv_ja.aimod`)
 
-> **ステータス：`v0.1.0-beta.1` 暫定テスト版（Public Beta / Pre-release）**  
-> ゲーム本体ファイル無改変・Ollama 不要・VRAM 0 MB（NPU / CPU 省スレッド動作）
+> **ステータス：`v0.1.0-beta.2` 暫定テスト版（Public Beta / Pre-release）**  
+> ゲーム本体ファイル無改変・Ollama 不要・黒いコンソール画面なし（専用ネイティブ GUI ランチャー）・VRAM 0 MB（NPU / CPU 省負荷動作）
 
-戦術機アクションファンゲーム **『Never Die in Vain (NDIV)』**（© 2026 Cigar-Frog Games）に標準搭載されている AI パイロット会話機能を、重いローカル LLM（Ollama 等）を使わずにマイクロカーネル型軽量 AI 基盤 **[`engram-kernel-ai`](https://github.com/rakutuki/engram-kernel-ai)**（約 `1.1 GB` RAM 常駐）で軽快に日本語化・ロールプレイ強化するための **純粋データ `.aimod` カートリッジ＆ワンクリック起動キット** です。
+戦術機アクションファンゲーム **『Never Die in Vain (NDIV)』**（© 2026 Cigar-Frog Games）に標準搭載されている AI パイロット会話機能を、重いローカル LLM（Ollama 等）を使わずにマイクロカーネル型軽量 AI 基盤 **[`engram-kernel-ai`](https://github.com/rakutuki/engram-kernel-ai)**（約 `1.1 GB` RAM 常駐）で軽快に日本語化・ロールプレイ強化するための **純粋データ `.aimod` カートリッジ＆専用 GUI ランチャーキット** です。
 
 非公式日本語化パッチ **[`never-die-in-vain-jp-patch`](https://github.com/rakutuki/never-die-in-vain-jp-patch)**（`user-dropbox/ja.po`）の訳語（戦術機名・BETA 種別・XINBA 技術ツリー兵装・因果律異常 GIDS 等）と 100% 表記を統一しています。
 
-*Unofficial, pure-data Japanese worldbuilding & NPC persona `.aimod` cartridge for Never Die in Vain (NDIV)'s built-in "Other (OpenAI-compatible)" AI chat setting, powered by [`engram-kernel-ai`](https://github.com/rakutuki/engram-kernel-ai) (`~1.1 GB` RAM, `0 MB` VRAM on NPU / thread-capped CPU). Zero game files modified or included.*
+*Unofficial, pure-data Japanese worldbuilding & NPC persona `.aimod` cartridge for Never Die in Vain (NDIV)'s built-in "Other (OpenAI-compatible)" AI chat setting, powered by [`engram-kernel-ai`](https://github.com/rakutuki/engram-kernel-ai) (`~1.1 GB` RAM, `0 MB` VRAM on NPU / thread-capped CPU) with a beginner-friendly native GUI launcher. Zero game files modified or included.*
+
+---
+
+## `v0.1.0-beta.2` の新機能（専用 GUI ランチャー）
+
+- **黒いコンソール画面なし！ダークテーマの高 DPI 専用 GUI ウィンドウ**
+  - 初回セットアップ完了後は、`START-ENGRAM-NDIV.bat` をダブルクリックするだけで見やすい専用ランチャー画面のみが起動します（ウィンドウを閉じると裏のサーバーも綺麗に終了します）。
+- **おまかせ自動 / NPU / GPU / CPU 省負荷 の手動切替 ＆ 自動記憶**
+  - デスクトップ版 Core Ultra 等の小型 NPU（11〜13 TOPS）で応答が遅い場合や、GeForce / Radeon 搭載 PC でも、ラジオボタン 1 つで **`CPU 省負荷モード（4〜6スレッド制限＋BelowNormal 優先度）`** や **`GPU モード`**・**`超軽量 24L モデル`** へすぐ切り替えられ、選んだ設定は次回以降も記憶されます。
+- **1 クリック「⚡ かんたん速度テスト」**
+  - 実際の日本語パイロット応答の待ち時間をボタン 1 つで実測し、NPU / GPU が遅い場合は `CPU 省負荷` への切替ヒントを自動表示します。
+- **NDIV ゲーム設定の 1 クリックコピー ＆ 個人パス自動マスク済ログコピー**
+  - `アドレス`・`キー`・`モデル` を手打ちせずワンクリックでコピー可能。不具合報告用の診断ログも Windows ユーザー名や LAN IP を自動マスクした状態でコピーできます。
 
 ---
 
 ## 主な特徴
 
 - **ゲーム中の FPS を奪わない省リソース設計（`--game-safe`）**
-  - **NPU 搭載 PC（Core Ultra 等 Copilot+ PC）**: NPU 常駐（3D GPU 負荷 `0%`・VRAM `0 MB`・平均約 `1.7 秒` 応答）。
-  - **GeForce / Radeon 搭載の一般的なゲーミング PC（NPU なし）**: 自動で **省スレッド CPU モード（`4〜6` スレッド制限＋プロセス優先度 `BelowNormal`・VRAM `0 MB`）** に切り替わり、BETA 大群との戦闘や基地動作を邪魔しません（Intel Arc / Iris Xe 機では GPU モードも自動利用可）。
+  - **高速 NPU 搭載 PC（Copilot+ PC 等）**: NPU 常駐（3D GPU 負荷 `0%`・VRAM `0 MB`・平均約 `1.7 秒` 応答）。
+  - **GeForce / Radeon 搭載 PC・小型 NPU デスクトップ PC**: **`CPU 省負荷モード（4〜6 スレッド制限＋プロセス優先度 BelowNormal・VRAM 0 MB）`** により、BETA 大群との戦闘や基地動作の FPS を保護しつつ安定動作します。
 - **戦術機・BETA 世界観常識のサイレント補完（純粋データ 90 チャンク）**
   - 光線級・重光線級による超低空（NOE）機動の鉄則、戦車級・要撃級・突撃級・要塞級の脅威、跳躍ユニットや 87式突撃砲・79式長刀・XINBA 支援兵装、戦友喪失後の「追悼の壁」や GIDS（因果律異常）まで、衛士の前提常識として会話へ自然に反映します。
 - **男女・階級・性格の自動演じ分け ＆ ロマンス対応**
   - ゲーム側が裏で送信する長文英語プロンプトを `< 1 ms` で日本語ロールプレイ指示へ圧縮変換。女性衛士・男性衛士・性別不明訓練生の一人称や口調を演じ分け、戦友としての雑談から好意アプローチ・親密な宿舎ロマンスまで自然な日本語（＋立ち絵表情タグ `[shy]` 等）で応答します。
 - **ゲーム本体フォルダへの変更ゼロ ＆ スクショ安心表示**
-  - ゲーム内の **設定 ＞ AIチャット ＞ サービス「その他」** にローカル URL を入力するだけで動作します。起動コンソールには Windows の OS ユーザー名を一切表示しないため、そのままスクリーンショットを共有しても安全です。
+  - ゲーム内の **設定 ＞ AIチャット ＞ サービス「その他」** にローカル URL を貼り付けるだけで動作します。UI・診断ログともに Windows の OS ユーザー名を表示しない設計です。
 
 ---
 
 ## かんたん導入手順（Git 不要）
 
-1. **[Releases ページ](https://github.com/rakutuki/ndiv-engram-ai-ja/releases)** から最新の **`NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.1.zip`** をダウンロードし、任意の空フォルダ（例：`C:\Games\NDIV_AI_Pack` 等、ゲーム本体とは別フォルダ推奨）へ展開します。
+1. **[Releases ページ](https://github.com/rakutuki/ndiv-engram-ai-ja/releases)** から最新の **`NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.2.zip`** をダウンロードし、任意の空フォルダ（例：`C:\Games\NDIV_AI_Pack` 等、ゲーム本体とは別フォルダ推奨）へ展開します。
 2. 展開先の **`START-ENGRAM-NDIV.bat`** をダブルクリックします。
-   - 初回のみ、動作エンジン `engram-kernel-ai (v0.10.0)` と軽量モデル重み（約 1.5 GB）の自動セットアップ案内が表示されるので `Enter`（`Y`）で進めます。
-   - `[ek_cli serve] Core ready` と表示されたら起動完了です（プレイ中はウィンドウを開いたままにします）。
-3. NDIV を起動し、**`設定` ＞ `AIチャット`** で以下のように設定します：
-   - **`サービス`**：`その他`
+   - 初回のみ、動作エンジン `engram-kernel-ai (v0.10.1)` と軽量モデル重み（約 1.5 GB）の自動セットアップ案内が表示されるので `Enter`（`Y`）で進めます（`beta.1` から更新の方も 1 キーで `v0.10.1` へ自動更新できます）。
+   - セットアップが終わると専用 GUI ランチャーが自動で開き、**`● 起動完了！（ゲーム内で会話できます）`** に変われば準備完了です。
+   - 必要なら **`⚡ かんたん速度テスト`** を押して応答速度を確認し、遅ければ **`CPU 省負荷モード`** に切り替えて **`↻ このモードに切り替えて再起動`** を押してください。
+3. NDIV を起動し、**`設定` ＞ `AIチャット`** で **`サービス：その他`** を選び、ランチャー画面の **`［コピー］`** ボタンから以下を貼り付けます：
    - **`アドレス`**：`http://127.0.0.1:18080/v1`
-   - **`キー`**：`engram-local`（空欄でも可）
-   - **`モデル`**：`ndiv_muvluv_ja`（`モデル検索` ボタンからも選択可）
+   - **`キー`**：`engram-local`
+   - **`モデル`**：`ndiv_muvluv_ja`
    - **`テスト`** を押して `READY` を確認し、**`保存`** をクリックします。
 
-詳しいオプションやトラブルシューティングは同梱の **[INSTALL_NDIV_JA.md](./templates/INSTALL_NDIV_JA.md)** をご覧ください。
+詳しいオプション（`--no-gui` コンソール起動・ポート変更等）やトラブルシューティングは同梱の **[INSTALL_NDIV_JA.md](./templates/INSTALL_NDIV_JA.md)** をご覧ください。
 
 ---
 
-## 暫定テスト版（`v0.1.0-beta.1`）フィードバックのお願い
+## 暫定テスト版（`v0.1.0-beta.2`）フィードバックのお願い
 
-本バージョンは実プレイヤー環境での動作・会話品質を確認するための **暫定テスト版** です。約 `1.1 GB` の極小 `1.7B INT4` モデルを使用しているため、まれに少し素朴・不思議な言い回しが混じることがあります。
+本バージョンは実プレイヤー環境での動作・会話品質・GUI の使いやすさを確認するための **暫定テスト版** です。約 `1.1 GB` の極小 `1.7B INT4` モデルを使用しているため、まれに少し素朴・不思議な言い回しが混じることがあります。
 
 試していただいた方は、ぜひ **[Issues（テスト報告フォーム）](https://github.com/rakutuki/ndiv-engram-ai-ja/issues/new/choose)** 等で以下をお知らせいただけると助かります！
-1. 動作モード（NPU / Intel GPU / GeForce・Radeon 機の CPU モード）と応答速度の体感
+1. 動作モード（NPU / GPU / CPU 省負荷）と **`⚡ かんたん速度テスト`** の実測秒数
 2. ゲームプレイ中の軽さ（FPS 低下やカクつきの有無）
 3. ラウンジ会話での立ち絵表情の切り替わり具合
-4. 違和感のあったセリフや口調ズレの例
+4. 違和感のあったセリフや口調ズレの例（ランチャー右下の **`ログをコピー`** もご活用ください）
 
 ---
 
