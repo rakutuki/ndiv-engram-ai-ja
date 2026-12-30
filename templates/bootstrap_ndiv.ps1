@@ -1,4 +1,4 @@
-﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.1.0-beta.3)
+﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.1.0-beta.4)
 # Saved as UTF-8 with BOM + CRLF so Windows PowerShell 5.1 renders Japanese cleanly
 # while pure-ASCII CRLF .bat trampolines avoid cmd.exe UTF-8 byte-seek corruption.
 
@@ -8,8 +8,8 @@ try {
     [Console]::InputEncoding  = [System.Text.UTF8Encoding]::new($false)
 } catch {}
 
-$PACK_VER = "v0.1.0-beta.3"
-$REQUIRED_ENGRAM_TAG = "v0.10.2"
+$PACK_VER = "v0.1.0-beta.4"
+$REQUIRED_ENGRAM_TAG = "v0.10.3"
 $ENGRAM_ARCHIVE_URL = "https://github.com/rakutuki/engram-kernel-ai/archive/refs/tags/$REQUIRED_ENGRAM_TAG.tar.gz"
 $PACK_RELEASE_ZIP_URL = "https://github.com/rakutuki/ndiv-engram-ai-ja/releases/download/$PACK_VER/NDIV_Engram_MuvLuv_JA_Pack_$PACK_VER.zip"
 
@@ -270,10 +270,27 @@ function Download-EngramEngine {
     return $null
 }
 
+function Format-WindowsArgString([string[]]$ArgArray) {
+    $parts = New-Object System.Collections.Generic.List[string]
+    foreach ($raw in $ArgArray) {
+        $s = [string]$raw
+        if ($s.Length -eq 0) {
+            $parts.Add('""')
+        } elseif ($s -match '[\s"]') {
+            $escaped = ($s -replace '(\\*)"', '$1$1\"') -replace '(\\+)$', '$1$1'
+            $parts.Add('"' + $escaped + '"')
+        } else {
+            $parts.Add($s)
+        }
+    }
+    return ($parts -join " ")
+}
+
 function Test-EngineSupportsTorchFreeRuntime([string]$Dir) {
     if (-not $Dir) { return $false }
     $sockInit = Join-Path $Dir "poc\poc_b_socket\__init__.py"
     $studioPy = Join-Path $Dir "poc\poc_a_router\studio_service.py"
+    $guiPy    = Join-Path $Dir "poc\poc_a_router\game_launcher_gui.py"
     if (-not (Test-Path -LiteralPath $sockInit)) { return $false }
     $sockTxt = Get-Content -LiteralPath $sockInit -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
     if (-not $sockTxt -or $sockTxt -notmatch "def __getattr__") { return $false }
@@ -281,13 +298,17 @@ function Test-EngineSupportsTorchFreeRuntime([string]$Dir) {
         $studioTxt = Get-Content -LiteralPath $studioPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
         if ($studioTxt -and $studioTxt -match "poc_b_socket\.run_stage3_sidecar_and_cvec") { return $false }
     }
+    if (Test-Path -LiteralPath $guiPy) {
+        $guiTxt = Get-Content -LiteralPath $guiPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+        if (-not $guiTxt -or $guiTxt -notmatch "def _bring_to_front") { return $false }
+    }
     return $true
 }
 
 # --- Step 1: Locate engram-kernel-ai ---
 if (-not $EngramDir) {
     $probeList = @(
-        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai-0.10.2"); Label = ".\engine\engram-kernel-ai-0.10.2" },
+        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai-0.10.3"); Label = ".\engine\engram-kernel-ai-0.10.3" },
         @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai");        Label = ".\engine\engram-kernel-ai" }
     )
     $engParent = Join-Path $PackRoot "engine"
@@ -365,8 +386,8 @@ if ((-not $NoGui -and -not $HasGui) -or (-not $HasTorchFree)) {
         Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧バージョンのため、"
         Write-Host " ネイティブ GUI ランチャー（NPU/GPU/CPU 手動切替・速度テスト・1クリックコピー）が含まれていません。"
     } else {
-        Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧版（v0.10.1 以前）のため、"
-        Write-Host " 軽量ランタイム環境で torch 未導入エラーが出る不具合修正（$REQUIRED_ENGRAM_TAG）が必要です。"
+        Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧版（v0.10.2 以前）のため、"
+        Write-Host " GUI 起動堅牢化・前面表示・軽量ランタイム修正（$REQUIRED_ENGRAM_TAG）へ更新できます。"
     }
     Write-Host " ※ 既存の軽量モデル重みキャッシュ（約 1.5 GB）は自動で引き継がれます。"
     Write-Host ""
@@ -513,8 +534,54 @@ if (-not $NoGui -and (Test-Path -LiteralPath $GuiScript)) {
     if ($NoAutostart) { $guiArgs += "--no-autostart" }
     foreach ($ex in $ExtraArgs) { $guiArgs += $ex }
 
-    Start-Process -FilePath $LaunchPy -WorkingDirectory $EngramDir -ArgumentList $guiArgs
-    exit 0
+    $argLine = Format-WindowsArgString $guiArgs
+    Write-Host ""
+    Write-Host "[起動中] NDIV 専用 GUI ランチャーを起動しています..."
+    Write-Host "         （ウィンドウが表示されるまで 5〜10 秒ほどかかる場合があります）"
+
+    $crashLog = Join-Path $PackRoot "launcher_crash.log"
+    if (Test-Path -LiteralPath $crashLog) {
+        Remove-Item -LiteralPath $crashLog -Force -ErrorAction SilentlyContinue
+    }
+
+    $guiProc = Start-Process -FilePath $LaunchPy -WorkingDirectory $EngramDir -ArgumentList $argLine -PassThru
+
+    $exitedEarly = $false
+    for ($w = 0; $w -lt 12; $w++) {
+        Start-Sleep -Milliseconds 200
+        if ($guiProc.HasExited) {
+            $exitedEarly = $true
+            break
+        }
+    }
+
+    if (-not $exitedEarly) {
+        exit 0
+    }
+
+    $guiRc = $guiProc.ExitCode
+    if ($guiRc -eq 0) {
+        exit 0
+    }
+
+    Write-Host ""
+    Write-Host "[警告] GUI ランチャーが起動直後に終了しました（終了コード: $guiRc）。"
+    if (Test-Path -LiteralPath $crashLog) {
+        Write-Host "--- launcher_crash.log ---"
+        Get-Content -LiteralPath $crashLog -Encoding UTF8 | Select-Object -Last 25 | ForEach-Object { Write-Host $_ }
+        Write-Host "--------------------------"
+    }
+    if ($LaunchPy -ieq $VenvPyw -and (Test-Path -LiteralPath $VenvPy)) {
+        Write-Host "[再試行] python.exe 経由で GUI ランチャーを起動します..."
+        Push-Location -LiteralPath $EngramDir
+        try {
+            & $VenvPy @guiArgs
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+        } finally {
+            Pop-Location
+        }
+    }
+    Write-Host "[フォールバック] コンソールモードでサーバーを起動します..."
 }
 
 Write-Host ""
