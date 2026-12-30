@@ -1,4 +1,4 @@
-﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.1.0-beta.6)
+﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.1.0-beta.7)
 # Saved as UTF-8 with BOM + CRLF so Windows PowerShell 5.1 renders Japanese cleanly
 # while pure-ASCII CRLF .bat trampolines avoid cmd.exe UTF-8 byte-seek corruption.
 
@@ -8,8 +8,8 @@ try {
     [Console]::InputEncoding  = [System.Text.UTF8Encoding]::new($false)
 } catch {}
 
-$PACK_VER = "v0.1.0-beta.6"
-$REQUIRED_ENGRAM_TAG = "v0.10.5"
+$PACK_VER = "v0.1.0-beta.7"
+$REQUIRED_ENGRAM_TAG = "v0.10.6"
 $ENGRAM_ARCHIVE_URL = "https://github.com/rakutuki/engram-kernel-ai/archive/refs/tags/$REQUIRED_ENGRAM_TAG.tar.gz"
 $PACK_RELEASE_ZIP_URL = "https://github.com/rakutuki/ndiv-engram-ai-ja/releases/download/$PACK_VER/NDIV_Engram_MuvLuv_JA_Pack_$PACK_VER.zip"
 
@@ -310,7 +310,7 @@ function Test-EngineSupportsTorchFreeRuntime([string]$Dir) {
     }
     if (Test-Path -LiteralPath $rpPy) {
         $rpTxt = Get-Content -LiteralPath $rpPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
-        if (-not $rpTxt -or $rpTxt -notmatch "self_repetition:exact") { return $false }
+        if (-not $rpTxt -or $rpTxt -notmatch "register_drift:feminine_on_male") { return $false }
     }
     return $true
 }
@@ -318,7 +318,7 @@ function Test-EngineSupportsTorchFreeRuntime([string]$Dir) {
 # --- Step 1: Locate engram-kernel-ai ---
 if (-not $EngramDir) {
     $probeList = @(
-        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai-0.10.5"); Label = ".\engine\engram-kernel-ai-0.10.5" },
+        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai-0.10.6"); Label = ".\engine\engram-kernel-ai-0.10.6" },
         @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai");        Label = ".\engine\engram-kernel-ai" }
     )
     $engParent = Join-Path $PackRoot "engine"
@@ -396,8 +396,8 @@ if ((-not $NoGui -and -not $HasGui) -or (-not $HasTorchFree)) {
         Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧バージョンのため、"
         Write-Host " ネイティブ GUI ランチャー（NPU/GPU/CPU 手動切替・速度テスト・1クリックコピー）が含まれていません。"
     } else {
-        Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧版（v0.10.4 以前）のため、"
-        Write-Host " 連続セリフループ防止・口調判定改善・小型 NPU 自動回避（$REQUIRED_ENGRAM_TAG）へ更新できます。"
+        Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧版（v0.10.5 以前）のため、"
+        Write-Host " 生成 NPC 口調自動推定・ト書き／英単語除去・語尾ブレ防止（$REQUIRED_ENGRAM_TAG）へ更新できます。"
     }
     Write-Host " ※ 既存の軽量モデル重みキャッシュ（約 1.5 GB）は自動で引き継がれます。"
     Write-Host ""
