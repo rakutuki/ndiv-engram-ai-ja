@@ -1,10 +1,10 @@
 # Never Die in Vain (NDIV) 軽量ローカル日本語 AI 衛士会話パック (`ndiv_muvluv_ja.aimod`)
 
 > [!TIP]
-> **導入用ファイルは右側の [Releases ページ](https://github.com/rakutuki/ndiv-engram-ai-ja/releases) から `NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.2.zip` をダウンロードしてください。**  
+> **導入用ファイルは右側の [Releases ページ](https://github.com/rakutuki/ndiv-engram-ai-ja/releases) から `NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.3.zip` をダウンロードしてください。**  
 > （誤って緑の `<> Code -> Download ZIP` からソース一式を落とした場合でも、直下の `START-ENGRAM-NDIV.bat` が `.aimod` を自動補完してそのまま起動できます）
 
-> **ステータス：`v0.1.0-beta.2` 暫定テスト版（Public Beta / Pre-release）**  
+> **ステータス：`v0.1.0-beta.3` 暫定テスト版（Public Beta / Pre-release）**  
 > ゲーム本体ファイル無改変・Ollama 不要・黒いコンソール画面なし（専用ネイティブ GUI ランチャー）・VRAM 0 MB（NPU / CPU 省負荷動作）
 
 戦術機アクションファンゲーム **『Never Die in Vain (NDIV)』**（© 2026 Cigar-Frog Games）に標準搭載されている AI パイロット会話機能を、重いローカル LLM（Ollama 等）を使わずにマイクロカーネル型軽量 AI 基盤 **[`engram-kernel-ai`](https://github.com/rakutuki/engram-kernel-ai)**（約 `1.1 GB` RAM 常駐）で軽快に日本語化・ロールプレイ強化するための **純粋データ `.aimod` カートリッジ＆専用 GUI ランチャーキット** です。
@@ -15,7 +15,10 @@
 
 ---
 
-## `v0.1.0-beta.2` の新機能（専用 GUI ランチャー）
+## `v0.1.0-beta.3` の主な機能・修正（専用 GUI ランチャー＆軽量環境起動修正）
+
+- **PyTorch 未導入のクリーン環境での起動修正（`engram-kernel-ai v0.10.2` 対応）**
+  - 初回自動構築直後に `ModuleNotFoundError: No module named 'torch'` で停止する不具合を `engram-kernel-ai v0.10.2` の遅延インポート化により根本修正しました（`beta.1` / `beta.2` からの更新時もモデル重みキャッシュを引き継いで 1 キー自動更新できます）。
 
 - **黒いコンソール画面なし！ダークテーマの高 DPI 専用 GUI ウィンドウ**
   - 初回セットアップ完了後は、`START-ENGRAM-NDIV.bat` をダブルクリックするだけで見やすい専用ランチャー画面のみが起動します（ウィンドウを閉じると裏のサーバーも綺麗に終了します）。
@@ -44,9 +47,9 @@
 
 ## かんたん導入手順（Git 不要）
 
-1. **[Releases ページ](https://github.com/rakutuki/ndiv-engram-ai-ja/releases)** から最新の **`NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.2.zip`** をダウンロードし、任意の空フォルダ（例：`C:\Games\NDIV_AI_Pack` 等、ゲーム本体とは別フォルダ推奨）へ展開します。
+1. **[Releases ページ](https://github.com/rakutuki/ndiv-engram-ai-ja/releases)** から最新の **`NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.3.zip`** をダウンロードし、任意の空フォルダ（例：`C:\Games\NDIV_AI_Pack` 等、ゲーム本体とは別フォルダ推奨）へ展開します。
 2. 展開先の **`START-ENGRAM-NDIV.bat`** をダブルクリックします。
-   - 初回のみ、動作エンジン `engram-kernel-ai (v0.10.1)` と軽量モデル重み（約 1.5 GB）の自動セットアップ案内が表示されるので `Enter`（`Y`）で進めます（`beta.1` から更新の方も 1 キーで `v0.10.1` へ自動更新できます）。
+   - 初回のみ、動作エンジン `engram-kernel-ai (v0.10.2)` と軽量モデル重み（約 1.5 GB）の自動セットアップ案内が表示されるので `Enter`（`Y`）で進めます（`beta.1` / `beta.2` から更新の方も 1 キーで `v0.10.2` へ自動更新できます）。
    - セットアップが終わると専用 GUI ランチャーが自動で開き、**`● 起動完了！（ゲーム内で会話できます）`** に変われば準備完了です。
    - 必要なら **`⚡ かんたん速度テスト`** を押して応答速度を確認し、遅ければ **`CPU 省負荷モード`** に切り替えて **`↻ このモードに切り替えて再起動`** を押してください。
 3. NDIV を起動し、**`設定` ＞ `AIチャット`** で **`サービス：その他`** を選び、ランチャー画面の **`［コピー］`** ボタンから以下を貼り付けます：
@@ -59,7 +62,7 @@
 
 ---
 
-## 暫定テスト版（`v0.1.0-beta.2`）フィードバックのお願い
+## 暫定テスト版（`v0.1.0-beta.3`）フィードバックのお願い
 
 本バージョンは実プレイヤー環境での動作・会話品質・GUI の使いやすさを確認するための **暫定テスト版** です。約 `1.1 GB` の極小 `1.7B INT4` モデルを使用しているため、まれに少し素朴・不思議な言い回しが混じることがあります。
 

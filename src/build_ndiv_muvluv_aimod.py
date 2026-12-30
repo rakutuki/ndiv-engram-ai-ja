@@ -50,12 +50,12 @@ def _ensure_engram_poc_on_path(engram_root: Path) -> None:
 MOD_ID = "gamepack.ndiv.muvluv_ja"
 MODEL_ALIASES: tuple[str, ...] = ("ndiv_muvluv_ja", "ndiv-muvluv-ja")
 MOD_FOLDER_NAME = "ndiv_muvluv_ja.aimod"
-PACK_VERSION = "0.1.0-beta.2"
+PACK_VERSION = "0.1.0-beta.3"
 DISPLAY_NAME = "NDIV Muv-Luv Tactical World & Eishi Dialogue (JA)"
 
 LAUNCHER_UI_CONFIG: dict[str, Any] = {
     "schema_version": "1.0",
-    "window_title": "NDIV 日本語AI衛士会話ランチャー (v0.1.0-beta.2)",
+    "window_title": "NDIV 日本語AI衛士会話ランチャー (v0.1.0-beta.3)",
     "guide_text": "NDIVの「設定 ＞ AIチャット ＞ サービス：その他」へ以下をコピーしてください",
     "primary_model_id": "ndiv_muvluv_ja",
     "copy_rows": [

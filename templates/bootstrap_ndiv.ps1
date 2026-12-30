@@ -1,4 +1,4 @@
-﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.1.0-beta.2)
+﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.1.0-beta.3)
 # Saved as UTF-8 with BOM + CRLF so Windows PowerShell 5.1 renders Japanese cleanly
 # while pure-ASCII CRLF .bat trampolines avoid cmd.exe UTF-8 byte-seek corruption.
 
@@ -8,8 +8,8 @@ try {
     [Console]::InputEncoding  = [System.Text.UTF8Encoding]::new($false)
 } catch {}
 
-$PACK_VER = "v0.1.0-beta.2"
-$REQUIRED_ENGRAM_TAG = "v0.10.1"
+$PACK_VER = "v0.1.0-beta.3"
+$REQUIRED_ENGRAM_TAG = "v0.10.2"
 $ENGRAM_ARCHIVE_URL = "https://github.com/rakutuki/engram-kernel-ai/archive/refs/tags/$REQUIRED_ENGRAM_TAG.tar.gz"
 $PACK_RELEASE_ZIP_URL = "https://github.com/rakutuki/ndiv-engram-ai-ja/releases/download/$PACK_VER/NDIV_Engram_MuvLuv_JA_Pack_$PACK_VER.zip"
 
@@ -252,7 +252,11 @@ function Download-EngramEngine {
     }
     Remove-Item -LiteralPath $tarPath -Force -ErrorAction SilentlyContinue
 
-    $dirs = Get-ChildItem -LiteralPath $engParent -Directory -Filter "engram-kernel-ai*" -ErrorAction SilentlyContinue
+    $expectedDir = Join-Path $engParent ("engram-kernel-ai-" + $REQUIRED_ENGRAM_TAG.TrimStart("v"))
+    if (Test-Path -LiteralPath (Join-Path $expectedDir "poc\ek_cli.py")) {
+        return $expectedDir
+    }
+    $dirs = Get-ChildItem -LiteralPath $engParent -Directory -Filter "engram-kernel-ai*" -ErrorAction SilentlyContinue | Sort-Object Name -Descending
     foreach ($d in $dirs) {
         if (Test-Path -LiteralPath (Join-Path $d.FullName "poc\poc_a_router\game_launcher_gui.py")) {
             return $d.FullName
@@ -266,15 +270,34 @@ function Download-EngramEngine {
     return $null
 }
 
+function Test-EngineSupportsTorchFreeRuntime([string]$Dir) {
+    if (-not $Dir) { return $false }
+    $sockInit = Join-Path $Dir "poc\poc_b_socket\__init__.py"
+    $studioPy = Join-Path $Dir "poc\poc_a_router\studio_service.py"
+    if (-not (Test-Path -LiteralPath $sockInit)) { return $false }
+    $sockTxt = Get-Content -LiteralPath $sockInit -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+    if (-not $sockTxt -or $sockTxt -notmatch "def __getattr__") { return $false }
+    if (Test-Path -LiteralPath $studioPy) {
+        $studioTxt = Get-Content -LiteralPath $studioPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+        if ($studioTxt -and $studioTxt -match "poc_b_socket\.run_stage3_sidecar_and_cvec") { return $false }
+    }
+    return $true
+}
+
 # --- Step 1: Locate engram-kernel-ai ---
 if (-not $EngramDir) {
     $probeList = @(
-        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai-0.10.1"); Label = ".\engine\engram-kernel-ai-0.10.1" },
+        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai-0.10.2"); Label = ".\engine\engram-kernel-ai-0.10.2" },
         @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai");        Label = ".\engine\engram-kernel-ai" }
     )
     $engParent = Join-Path $PackRoot "engine"
     if (Test-Path -LiteralPath $engParent) {
-        $subDirs = Get-ChildItem -LiteralPath $engParent -Directory -Filter "engram-kernel-ai*" -ErrorAction SilentlyContinue
+        $subDirs = Get-ChildItem -LiteralPath $engParent -Directory -Filter "engram-kernel-ai*" -ErrorAction SilentlyContinue | Sort-Object Name -Descending
+        foreach ($d in $subDirs) {
+            if ((Test-Path -LiteralPath (Join-Path $d.FullName "poc\poc_a_router\game_launcher_gui.py")) -and (Test-EngineSupportsTorchFreeRuntime $d.FullName)) {
+                $probeList += @{ Path = $d.FullName; Label = ".\engine\$($d.Name)" }
+            }
+        }
         foreach ($d in $subDirs) {
             if (Test-Path -LiteralPath (Join-Path $d.FullName "poc\poc_a_router\game_launcher_gui.py")) {
                 $probeList += @{ Path = $d.FullName; Label = ".\engine\$($d.Name)" }
@@ -330,14 +353,22 @@ if (-not $EngramDir -or -not (Test-Path -LiteralPath (Join-Path $EngramDir "poc\
     exit 1
 }
 
-# Offer 1-key upgrade if an older v0.10.0 engine lacks game_launcher_gui.py
+# Offer 1-key upgrade if an older v0.10.0/v0.10.1 engine lacks GUI launcher or torch-free lazy imports
 $GuiScript = Join-Path $EngramDir "poc\poc_a_router\game_launcher_gui.py"
-if (-not $NoGui -and -not (Test-Path -LiteralPath $GuiScript)) {
+$HasGui = Test-Path -LiteralPath $GuiScript
+$HasTorchFree = Test-EngineSupportsTorchFreeRuntime $EngramDir
+if ((-not $NoGui -and -not $HasGui) -or (-not $HasTorchFree)) {
     Write-Host "============================================================================"
-    Write-Host " [アップデート案内] GUI ランチャー対応版 engram-kernel-ai ($REQUIRED_ENGRAM_TAG) へ更新できます"
+    Write-Host " [アップデート案内] 修正版 engram-kernel-ai ($REQUIRED_ENGRAM_TAG) へ更新できます"
     Write-Host "============================================================================"
-    Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧バージョンのため、"
-    Write-Host " ネイティブ GUI ランチャー（NPU/GPU/CPU 手動切替・速度テスト・1クリックコピー）が含まれていません。"
+    if (-not $HasGui) {
+        Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧バージョンのため、"
+        Write-Host " ネイティブ GUI ランチャー（NPU/GPU/CPU 手動切替・速度テスト・1クリックコピー）が含まれていません。"
+    } else {
+        Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧版（v0.10.1 以前）のため、"
+        Write-Host " 軽量ランタイム環境で torch 未導入エラーが出る不具合修正（$REQUIRED_ENGRAM_TAG）が必要です。"
+    }
+    Write-Host " ※ 既存の軽量モデル重みキャッシュ（約 1.5 GB）は自動で引き継がれます。"
     Write-Host ""
     $upg = Read-Host ".\engine\ へ $REQUIRED_ENGRAM_TAG を自動アップデートしますか？ [Y/n]"
     if (-not $upg -or $upg.Trim().ToUpper() -ne "N") {
@@ -354,11 +385,11 @@ if (-not $NoGui -and -not (Test-Path -LiteralPath $GuiScript)) {
             $EngramDir = $newDir
             $EngineSourceLabel = ".\engine\$(Split-Path -Leaf $newDir)"
             $GuiScript = Join-Path $EngramDir "poc\poc_a_router\game_launcher_gui.py"
-        } else {
+        } elseif (-not $HasGui) {
             Write-Host "[案内] 更新をスキップし、従来のコンソールモードで起動します。"
             $NoGui = $true
         }
-    } else {
+    } elseif (-not $HasGui) {
         Write-Host "[案内] 従来のコンソールモードで起動します。"
         $NoGui = $true
     }
