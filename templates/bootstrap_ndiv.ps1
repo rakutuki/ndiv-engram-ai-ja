@@ -1,4 +1,4 @@
-﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.1.0-beta.5)
+﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.1.0-beta.6)
 # Saved as UTF-8 with BOM + CRLF so Windows PowerShell 5.1 renders Japanese cleanly
 # while pure-ASCII CRLF .bat trampolines avoid cmd.exe UTF-8 byte-seek corruption.
 
@@ -8,8 +8,8 @@ try {
     [Console]::InputEncoding  = [System.Text.UTF8Encoding]::new($false)
 } catch {}
 
-$PACK_VER = "v0.1.0-beta.5"
-$REQUIRED_ENGRAM_TAG = "v0.10.4"
+$PACK_VER = "v0.1.0-beta.6"
+$REQUIRED_ENGRAM_TAG = "v0.10.5"
 $ENGRAM_ARCHIVE_URL = "https://github.com/rakutuki/engram-kernel-ai/archive/refs/tags/$REQUIRED_ENGRAM_TAG.tar.gz"
 $PACK_RELEASE_ZIP_URL = "https://github.com/rakutuki/ndiv-engram-ai-ja/releases/download/$PACK_VER/NDIV_Engram_MuvLuv_JA_Pack_$PACK_VER.zip"
 
@@ -303,9 +303,14 @@ function Test-EngineSupportsTorchFreeRuntime([string]$Dir) {
         $guiTxt = Get-Content -LiteralPath $guiPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
         if (-not $guiTxt -or $guiTxt -notmatch "def _bring_to_front") { return $false }
     }
+    $rpPy     = Join-Path $Dir "poc\poc_a_router\roleplay_engine.py"
     if (Test-Path -LiteralPath $halPy) {
         $halTxt = Get-Content -LiteralPath $halPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
         if (-not $halTxt -or $halTxt -notmatch "_render_qwen3_chatml_fallback") { return $false }
+    }
+    if (Test-Path -LiteralPath $rpPy) {
+        $rpTxt = Get-Content -LiteralPath $rpPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+        if (-not $rpTxt -or $rpTxt -notmatch "self_repetition:exact") { return $false }
     }
     return $true
 }
@@ -313,7 +318,7 @@ function Test-EngineSupportsTorchFreeRuntime([string]$Dir) {
 # --- Step 1: Locate engram-kernel-ai ---
 if (-not $EngramDir) {
     $probeList = @(
-        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai-0.10.4"); Label = ".\engine\engram-kernel-ai-0.10.4" },
+        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai-0.10.5"); Label = ".\engine\engram-kernel-ai-0.10.5" },
         @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai");        Label = ".\engine\engram-kernel-ai" }
     )
     $engParent = Join-Path $PackRoot "engine"
@@ -391,8 +396,8 @@ if ((-not $NoGui -and -not $HasGui) -or (-not $HasTorchFree)) {
         Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧バージョンのため、"
         Write-Host " ネイティブ GUI ランチャー（NPU/GPU/CPU 手動切替・速度テスト・1クリックコピー）が含まれていません。"
     } else {
-        Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧版（v0.10.3 以前）のため、"
-        Write-Host " 速度テスト HTTP 500 修正（jinja2 同梱＆ChatML フォールバック: $REQUIRED_ENGRAM_TAG）へ更新できます。"
+        Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧版（v0.10.4 以前）のため、"
+        Write-Host " 連続セリフループ防止・口調判定改善・小型 NPU 自動回避（$REQUIRED_ENGRAM_TAG）へ更新できます。"
     }
     Write-Host " ※ 既存の軽量モデル重みキャッシュ（約 1.5 GB）は自動で引き継がれます。"
     Write-Host ""

@@ -118,7 +118,7 @@
     },
     "nervous": {
       "label": "少し緊張しやすいが誠実で優しい気質",
-      "keywords": ["nervous", "scared", "shy", "anxious", "early", "hesitant", "quiet", "緊張", "神経質", "照れ"]
+      "keywords": ["nervous", "scared", "shy", "anxious", "hesitant", "quiet", "緊張", "神経質", "照れ"]
     },
     "grim": {
       "label": "寡黙・現実主義で内に深い情を秘める気質",
@@ -159,10 +159,10 @@
       "ずっと一緒", "甘えて", "約束の品", "記念写真", "離さない", "部屋に来て"
     ],
     "2": [
-      "dating", "stage: close", "close to you", "romance", "romantic", "flirt",
-      "warmed", "affection", "pending", "好きだ", "好きです", "好きなんだ",
+      "stage: dating", "stage: close", "dating", "close to you", "romance_stage: close",
+      "flirt", "affection", "好きだ", "好きです", "好きなんだ",
       "大好き", "デート", "可愛い", "綺麗", "かっこいい", "ドキドキ",
-      "特別な存在", "手を繋", "手をつな", "隣に", "照れ", "もっと近く",
+      "特別な存在", "手を繋", "手をつな", "隣に", "もっと近く",
       "いつでも頼って", "頼れ"
     ],
     "1": [
