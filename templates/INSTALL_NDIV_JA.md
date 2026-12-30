@@ -9,7 +9,8 @@
 
 ## 1. 同梱ファイル
 
-- `START-ENGRAM-NDIV.bat` — ワンクリック起動＆初回自動セットアップ用ランチャー（セットアップ後は黒いコンソールを自動で閉じ、専用 GUI ウィンドウのみを表示）
+- `START-ENGRAM-NDIV.bat` — ワンクリック起動用ランチャー（セットアップ後は黒いコンソールを自動で閉じ、専用 GUI ウィンドウのみを表示）
+- `templates\bootstrap_ndiv.ps1` — 初回自動セットアップ・`py -0p` / `uv` 互換 Python 検出・ソース ZIP 自動補完を行う PowerShell 起動スクリプト
 - `mods_shelf\ndiv_muvluv_ja.aimod\` — 純粋データ世界観＆男女衛士口調カートリッジ（実行ファイル `0` 件・90チャンク＋`persona_rules.json`＋`launcher_ui.json`）
 - `INSTALL_NDIV_JA.md` — 本導入ガイド
 - `LICENSE.txt` — ライセンスおよび非公式・非商用ファンデータ免責事項

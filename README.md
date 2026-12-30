@@ -1,5 +1,9 @@
 # Never Die in Vain (NDIV) 軽量ローカル日本語 AI 衛士会話パック (`ndiv_muvluv_ja.aimod`)
 
+> [!TIP]
+> **導入用ファイルは右側の [Releases ページ](https://github.com/rakutuki/ndiv-engram-ai-ja/releases) から `NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.2.zip` をダウンロードしてください。**  
+> （誤って緑の `<> Code -> Download ZIP` からソース一式を落とした場合でも、直下の `START-ENGRAM-NDIV.bat` が `.aimod` を自動補完してそのまま起動できます）
+
 > **ステータス：`v0.1.0-beta.2` 暫定テスト版（Public Beta / Pre-release）**  
 > ゲーム本体ファイル無改変・Ollama 不要・黒いコンソール画面なし（専用ネイティブ GUI ランチャー）・VRAM 0 MB（NPU / CPU 省負荷動作）
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package `dist/NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.2.zip` with strict Zero-PII & Pure-Data Audit."""
+"""Package `dist/NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.2.zip` with strict CRLF/ASCII, Zero-PII & Pure-Data Audit."""
 
 from __future__ import annotations
 
@@ -32,14 +32,36 @@ PACK_VERSION = "v0.1.0-beta.2"
 ZIP_NAME = f"NDIV_Engram_MuvLuv_JA_Pack_{PACK_VERSION}.zip"
 
 
+def _normalize_crlf_bytes(raw: bytes, *, ascii_only: bool = False, utf8_bom: bool = False) -> bytes:
+    if utf8_bom:
+        text = raw.decode("utf-8-sig")
+        norm = text.replace("\r\n", "\n").replace("\r", "\n").replace("\n", "\r\n")
+        out = norm.encode("utf-8-sig")
+        assert out.startswith(b"\xef\xbb\xbf"), "UTF-8 BOM missing after normalization"
+    else:
+        out = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n").replace(b"\n", b"\r\n")
+    assert b"\n" not in out.replace(b"\r\n", b""), "Bare LF byte remained after CRLF normalization"
+    assert out.count(b"\r\n") > 0, "Expected at least one CRLF line ending"
+    if ascii_only:
+        assert all(b < 128 for b in out), "Non-ASCII byte detected in Windows .bat payload"
+    return out
+
+
 def build_dist_zip() -> dict[str, Any]:
     aimod_dir = (PACK_ROOT / "build" / "ndiv_muvluv_ja.aimod").resolve()
-    bat_src = (PACK_ROOT / "templates" / "START-ENGRAM-NDIV.bat").resolve()
+    bat_src = (PACK_ROOT / "START-ENGRAM-NDIV.bat").resolve()
+    ps1_src = (PACK_ROOT / "templates" / "bootstrap_ndiv.ps1").resolve()
     guide_src = (PACK_ROOT / "templates" / "INSTALL_NDIV_JA.md").resolve()
     lic_src = (PACK_ROOT / "LICENSE").resolve()
 
     if not (aimod_dir / "manifest.json").is_file():
         raise FileNotFoundError(f"Built .aimod missing at '{aimod_dir}'; run build_ndiv_muvluv_aimod.py first.")
+    if not (aimod_dir / "launcher_ui.json").is_file():
+        raise FileNotFoundError(f"Missing launcher_ui.json inside '{aimod_dir}'; rebuild .aimod first.")
+    if not bat_src.is_file():
+        raise FileNotFoundError(f"Root START-ENGRAM-NDIV.bat missing at '{bat_src}'.")
+    if not ps1_src.is_file():
+        raise FileNotFoundError(f"bootstrap_ndiv.ps1 missing at '{ps1_src}'.")
     if not lic_src.is_file():
         raise FileNotFoundError(f"LICENSE missing at '{lic_src}'.")
     AimodLoader.verify_pure_data_safety(aimod_dir)
@@ -56,6 +78,7 @@ def build_dist_zip() -> dict[str, Any]:
 
     entries: list[tuple[Path, str]] = [
         (bat_src, "START-ENGRAM-NDIV.bat"),
+        (ps1_src, "templates/bootstrap_ndiv.ps1"),
         (guide_src, "INSTALL_NDIV_JA.md"),
         (lic_src, "LICENSE.txt"),
     ]
@@ -63,10 +86,6 @@ def build_dist_zip() -> dict[str, Any]:
         if p.is_file():
             rel = p.relative_to(aimod_dir).as_posix()
             entries.append((p, f"mods_shelf/ndiv_muvluv_ja.aimod/{rel}"))
-
-    # Ensure launcher_ui.json is bundled inside .aimod
-    if not (aimod_dir / "launcher_ui.json").is_file():
-        raise FileNotFoundError(f"Missing launcher_ui.json inside '{aimod_dir}'; rebuild .aimod first.")
 
     # Audit every payload file for Zero-PII & Zero-RFC1918 before zipping
     for src_p, arcname in entries:
@@ -76,7 +95,15 @@ def build_dist_zip() -> dict[str, Any]:
 
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         for src_p, arcname in entries:
-            zf.write(src_p, arcname=arcname)
+            ext = Path(arcname).suffix.lower()
+            if ext in (".bat", ".cmd"):
+                payload = _normalize_crlf_bytes(src_p.read_bytes(), ascii_only=True, utf8_bom=False)
+                zf.writestr(arcname, payload)
+            elif ext == ".ps1":
+                payload = _normalize_crlf_bytes(src_p.read_bytes(), ascii_only=False, utf8_bom=True)
+                zf.writestr(arcname, payload)
+            else:
+                zf.write(src_p, arcname=arcname)
 
     # Remove superseded pre-beta/older ZIPs if present so dist/ holds the authoritative beta ZIP
     for old_name in ("NDIV_Engram_MuvLuv_JA_Pack_v0.1.0.zip", "NDIV_Engram_MuvLuv_JA_Pack_v0.1.0-beta.1.zip"):
@@ -89,9 +116,17 @@ def build_dist_zip() -> dict[str, Any]:
         assert zf.testzip() is None, "ZIP CRC integrity check failed"
         names = zf.namelist()
         for nm in names:
+            ext = Path(nm).suffix.lower()
             if nm.startswith("mods_shelf/ndiv_muvluv_ja.aimod/"):
-                ext = Path(nm).suffix.lower()
                 assert ext not in bad_exec_exts, f"Forbidden executable inside .aimod in ZIP: {nm}"
+            if ext in (".bat", ".cmd"):
+                raw = zf.read(nm)
+                assert raw.count(b"\r\n") > 0 and b"\n" not in raw.replace(b"\r\n", b""), f"Bare LF in ZIP {nm}"
+                assert all(b < 128 for b in raw), f"Non-ASCII byte in ZIP {nm}"
+            elif ext == ".ps1":
+                raw = zf.read(nm)
+                assert raw.startswith(b"\xef\xbb\xbf"), f"Missing UTF-8 BOM in ZIP {nm}"
+                assert raw.count(b"\r\n") > 0 and b"\n" not in raw.replace(b"\r\n", b""), f"Bare LF in ZIP {nm}"
 
     return {
         "status": "ok",
@@ -103,6 +138,7 @@ def build_dist_zip() -> dict[str, Any]:
         "files": names,
         "pii_hits": 0,
         "rfc1918_hits": 0,
+        "bat_crlf_ascii_verified": True,
         "pure_data_aimod_verified": True,
     }
 
