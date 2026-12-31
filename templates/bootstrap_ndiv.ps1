@@ -1,4 +1,4 @@
-﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.2.0-beta.1)
+﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.2.0-beta.2)
 # Saved as UTF-8 with BOM + CRLF so Windows PowerShell 5.1 renders Japanese cleanly
 # while pure-ASCII CRLF .bat trampolines avoid cmd.exe UTF-8 byte-seek corruption.
 
@@ -8,8 +8,8 @@ try {
     [Console]::InputEncoding  = [System.Text.UTF8Encoding]::new($false)
 } catch {}
 
-$PACK_VER = "v0.2.0-beta.1"
-$REQUIRED_ENGRAM_TAG = "v0.11.0"
+$PACK_VER = "v0.2.0-beta.2"
+$REQUIRED_ENGRAM_TAG = "v0.12.0"
 $ENGRAM_ARCHIVE_URL = "https://github.com/rakutuki/engram-kernel-ai/archive/refs/tags/$REQUIRED_ENGRAM_TAG.tar.gz"
 $PACK_RELEASE_ZIP_URL = "https://github.com/rakutuki/ndiv-engram-ai-ja/releases/download/$PACK_VER/NDIV_Engram_MuvLuv_JA_Pack_$PACK_VER.zip"
 
@@ -26,7 +26,7 @@ if ((Split-Path -Leaf $ScriptDir) -ieq "templates" -and (
 }
 
 $HostAddr = "127.0.0.1"
-$Port = 18080
+$Port = 18088
 $EngramDir = ""
 $EngineSourceLabel = "auto-detected"
 $NoGui = $false
@@ -315,15 +315,18 @@ function Test-EngineSupportsTorchFreeRuntime([string]$Dir) {
     $daemonPy = Join-Path $Dir "poc\poc_a_router\ek_daemon.py"
     if (Test-Path -LiteralPath $daemonPy) {
         $daemonTxt = Get-Content -LiteralPath $daemonPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
-        if (-not $daemonTxt -or $daemonTxt -notmatch "_resolve_roleplay_mod_lora_spec_locked") { return $false }
+        if (-not $daemonTxt -or $daemonTxt -notmatch "_resolve_roleplay_mod_lora_spec_locked" -or $daemonTxt -notmatch "startup_nonce") { return $false }
     }
+    $dbPy = Join-Path $Dir "poc\poc_a_router\dialogue_bank.py"
+    $ubPy = Join-Path $Dir "poc\poc_a_router\utterance_bridge.py"
+    if (-not (Test-Path -LiteralPath $dbPy) -or -not (Test-Path -LiteralPath $ubPy)) { return $false }
     return $true
 }
 
 # --- Step 1: Locate engram-kernel-ai ---
 if (-not $EngramDir) {
     $probeList = @(
-        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai-0.10.6"); Label = ".\engine\engram-kernel-ai-0.10.6" },
+        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai-0.12.0"); Label = ".\engine\engram-kernel-ai-0.12.0" },
         @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai");        Label = ".\engine\engram-kernel-ai" }
     )
     $engParent = Join-Path $PackRoot "engine"
@@ -402,7 +405,7 @@ if ((-not $NoGui -and -not $HasGui) -or (-not $HasTorchFree)) {
         Write-Host " ネイティブ GUI ランチャー（NPU/GPU/CPU 手動切替・速度テスト・1クリックコピー）が含まれていません。"
     } else {
         Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧版のため、"
-        Write-Host " RoleplayEngine OpenVINO LoRA 配線・PersonaBridge 精密抽出対応版（$REQUIRED_ENGRAM_TAG）へ更新できます。"
+        Write-Host " ハイブリッド対話バンク・UtteranceBridge・5サブルート・:18088分離対応版（$REQUIRED_ENGRAM_TAG）へ更新できます。"
     }
     Write-Host " ※ 既存の軽量モデル重みキャッシュ（約 1.5 GB）は自動で引き継がれます。"
     Write-Host ""
@@ -637,7 +640,7 @@ try {
 if ($exitCode -ne 0) {
     Write-Host ""
     Write-Host "[停止] サーバーが終了しました（コード: $exitCode）。"
-    Write-Host "[ヒント] ポート $Port が使用中の場合は START-ENGRAM-NDIV.bat --port 18085 を試し、"
-    Write-Host "         ゲーム側のアドレスを http://127.0.0.1:18085/v1 に変更してください。"
+    Write-Host "[ヒント] ポート $Port が使用中の場合は START-ENGRAM-NDIV.bat --port 18089 を試し、"
+    Write-Host "         ゲーム側のアドレスを http://127.0.0.1:18089/v1 に変更してください。"
 }
 exit $exitCode

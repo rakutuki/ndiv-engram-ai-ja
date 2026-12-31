@@ -1,0 +1,1598 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "ndiv_muvluv_ja",
+  "game_version": "0.8.0-alpha",
+  "license_notice": "Pure-data UI dialogue choice & short greeting EN->JA translation lookup table for Never Die in Vain (NDIV) 0.8.0-alpha. Derived from official MODDING_KIT/ndiv.pot keys and unofficial user-dropbox/ja.po translations (strictly excludes long-form dossiers, lore essays, and game code/assets). Non-commercial fan use only; credit to Cigar-Frog Games (NDIV, CC BY-NC 4.0 original writing) and respective Muv-Luv rights holders.",
+  "summary": {
+    "total_entries": 194,
+    "player_exact_count": 44,
+    "player_template_count": 11,
+    "npc_greeting_exact_count": 121,
+    "npc_greeting_template_count": 18,
+    "untranslated_count": 0,
+    "coverage_pct": 100.0,
+    "by_category": {
+      "npc:characters_canned_greeting_fallback": 30,
+      "npc:characters_greet": 23,
+      "npc:lounge_approach_npc_opener": 15,
+      "npc:pilot_moods_greet": 26,
+      "npc:pilot_pool_greet": 15,
+      "npc:romance_gen_greet": 14,
+      "npc:romance_zero_wing_greet": 16,
+      "player:ask_about_button": 6,
+      "player:ask_about_sent": 6,
+      "player:char_chat_quick": 3,
+      "player:chat_topics_say": 6,
+      "player:lounge_approach_player_choice": 10,
+      "player:romance_player": 17,
+      "player:system_trigger_user": 2
+    },
+    "placeholder_expansion_count": 5
+  },
+  "player_utterances": {
+    "exact": {
+      "(I come back from the sortie and find you waiting for me.)": {
+        "ja": "（出撃から戻ると、君が私を待っていた。）",
+        "category": "system_trigger_user",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "(i come back from the sortie and find you waiting for me.)"
+      },
+      "(You see the pilot across the lounge and walk over.)": {
+        "ja": "（ラウンジの向こうにその衛士の姿を見つけ、歩み寄った。）",
+        "category": "system_trigger_user",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "(you see the pilot across the lounge and walk over.)"
+      },
+      "...And?": {
+        "ja": "……それで？",
+        "category": "romance_player",
+        "source_ref": "data/romance.json:choice_answer",
+        "normalized_key": "...and?"
+      },
+      "Any advice for the next sortie?": {
+        "ja": "次の出撃に向けて、何かアドバイスはあるか？",
+        "category": "char_chat_quick",
+        "source_ref": "scripts/char_chat.gd, data/chat_topics.json:topics.3.say",
+        "normalized_key": "any advice for the next sortie?"
+      },
+      "Are we... okay?": {
+        "ja": "俺たち……大丈夫かな？",
+        "category": "chat_topics_say",
+        "source_ref": "data/chat_topics.json:topics.7.say",
+        "normalized_key": "are we... okay?"
+      },
+      "Ask her out": {
+        "ja": "交際を申し込む",
+        "category": "romance_player",
+        "source_ref": "data/romance.json:choice_ask",
+        "normalized_key": "ask her out"
+      },
+      "Ask her to promise": {
+        "ja": "約束してほしいと頼む",
+        "category": "romance_player",
+        "source_ref": "data/romance.json:choice_promise",
+        "normalized_key": "ask her to promise"
+      },
+      "Can it wait? Later, I promise.": {
+        "ja": "少し待ってくれる？ あとで必ず話すから。",
+        "category": "lounge_approach_player_choice",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "can it wait? later, i promise."
+      },
+      "Come with me": {
+        "ja": "一緒に来てくれ",
+        "category": "romance_player",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "come with me"
+      },
+      "Heard anything on the radio? The war news, I mean.": {
+        "ja": "ラジオで何か聞いたか？ 戦況のニュースのことだが。",
+        "category": "ask_about_sent",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "heard anything on the radio? the war news, i mean."
+      },
+      "Heard the news?": {
+        "ja": "ニュースは聞いたか？",
+        "category": "ask_about_button",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "heard the news?"
+      },
+      "How are you holding up?": {
+        "ja": "調子はどうだ？",
+        "category": "char_chat_quick",
+        "source_ref": "scripts/char_chat.gd, data/chat_topics.json:topics.0.say",
+        "normalized_key": "how are you holding up?"
+      },
+      "How's your family? Heard anything from home?": {
+        "ja": "家族はどうしてる？ 実家から何か便りはあったか？",
+        "category": "ask_about_sent",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "how's your family? heard anything from home?"
+      },
+      "How's your machine holding up?": {
+        "ja": "機体の調子はどうだ？ 持ちこたえているか？",
+        "category": "ask_about_sent",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "how's your machine holding up?"
+      },
+      "How's your machine?": {
+        "ja": "愛機の調子はどうだ？",
+        "category": "ask_about_button",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "how's your machine?"
+      },
+      "I think we should stop.": {
+        "ja": "もう、終わりにすべきだと思う。",
+        "category": "romance_player",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "i think we should stop."
+      },
+      "I think we should stop. Us. ...I'm sorry.": {
+        "ja": "もう終わりにしよう。二人のことは。……すまない。",
+        "category": "romance_player",
+        "source_ref": "data/romance.json:breakup_say",
+        "normalized_key": "i think we should stop. us. ...i'm sorry."
+      },
+      "I want to ask you something, properly. Whatever happens out there... will you promise yourself to me? You and me.": {
+        "ja": "ちゃんと聞いておきたいことがある。この先、外で何が起きようと……特別な約束をしてくれないか？ 二人きりの約束だ。",
+        "category": "romance_player",
+        "source_ref": "data/romance.json:promise_ask",
+        "normalized_key": "i want to ask you something, properly. whatever happens out there... will you promise yourself to me? you and me."
+      },
+      "I was worried about you out there.": {
+        "ja": "戦場で、あなたのことが心配だった。",
+        "category": "chat_topics_say",
+        "source_ref": "data/chat_topics.json:topics.4.say",
+        "normalized_key": "i was worried about you out there."
+      },
+      "I'd like that.": {
+        "ja": "いいね、そうするよ。",
+        "category": "lounge_approach_player_choice",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "i'd like that."
+      },
+      "I'm fine. Leave it.": {
+        "ja": "平気だから。もういいよ。",
+        "category": "lounge_approach_player_choice",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "i'm fine. leave it."
+      },
+      "I'm listening.": {
+        "ja": "聞いてるよ。",
+        "category": "romance_player",
+        "source_ref": "data/romance.json:choice_close, scripts/lounge_romance.gd",
+        "normalized_key": "i'm listening."
+      },
+      "Later.": {
+        "ja": "また後で。",
+        "category": "romance_player",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "later."
+      },
+      "Later? I've got something first.": {
+        "ja": "あとでもいい？ 先に済ませたい用事があって。",
+        "category": "lounge_approach_player_choice",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "later? i've got something first."
+      },
+      "Not now.": {
+        "ja": "今はちょっと。",
+        "category": "lounge_approach_player_choice",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "not now."
+      },
+      "Not today.": {
+        "ja": "今日はやめとくよ。",
+        "category": "lounge_approach_player_choice",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "not today."
+      },
+      "Sure. Talk to me.": {
+        "ja": "ああ、いいよ。話してみて。",
+        "category": "lounge_approach_player_choice",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "sure. talk to me."
+      },
+      "Talk later": {
+        "ja": "また後で話そう",
+        "category": "romance_player",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "talk later"
+      },
+      "Tell me about home.": {
+        "ja": "故郷のことを教えて。",
+        "category": "chat_topics_say",
+        "source_ref": "data/chat_topics.json:topics.1.say",
+        "normalized_key": "tell me about home."
+      },
+      "Tell me about yourself.": {
+        "ja": "君自身のことを教えてくれ。",
+        "category": "char_chat_quick",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "tell me about yourself."
+      },
+      "Thank you.": {
+        "ja": "ありがとう。",
+        "category": "lounge_approach_player_choice",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "thank you."
+      },
+      "Thank you. It's going up in my cockpit.": {
+        "ja": "ありがとう。コックピットに飾っておくよ。",
+        "category": "romance_player",
+        "source_ref": "data/romance.json:choice_keepsake",
+        "normalized_key": "thank you. it's going up in my cockpit."
+      },
+      "Thanks. I'm okay, really. Later?": {
+        "ja": "ありがとう。本当に大丈夫だから。またあとでね？",
+        "category": "lounge_approach_player_choice",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "thanks. i'm okay, really. later?"
+      },
+      "Thanks. Sit with me?": {
+        "ja": "ありがとう。一緒に座らない？",
+        "category": "lounge_approach_player_choice",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "thanks. sit with me?"
+      },
+      "That last sortie...": {
+        "ja": "さっきの出撃のことだけど……",
+        "category": "chat_topics_say",
+        "source_ref": "data/chat_topics.json:topics.2.say",
+        "normalized_key": "that last sortie..."
+      },
+      "We came back": {
+        "ja": "生きて戻った",
+        "category": "ask_about_button",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "we came back"
+      },
+      "We need to talk": {
+        "ja": "話があるんだ",
+        "category": "romance_player",
+        "source_ref": "data/romance.json:choice_breakup",
+        "normalized_key": "we need to talk"
+      },
+      "What'll you do when the war's over?": {
+        "ja": "戦争が終わったら、何をするつもり？",
+        "category": "chat_topics_say",
+        "source_ref": "data/chat_topics.json:topics.6.say",
+        "normalized_key": "what'll you do when the war's over?"
+      },
+      "Will you promise yourself to me?": {
+        "ja": "生涯を共にすると約束してくれるか？",
+        "category": "romance_player",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "will you promise yourself to me?"
+      },
+      "Would you go out with me?": {
+        "ja": "俺と付き合ってくれないか？",
+        "category": "romance_player",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "would you go out with me?"
+      },
+      "Would you... go out with me? Properly, I mean. When we're not on the clock.": {
+        "ja": "その……付き合ってくれないか？ ちゃんとした意味で、任務を離れてさ。",
+        "category": "romance_player",
+        "source_ref": "data/romance.json:ask",
+        "normalized_key": "would you... go out with me? properly, i mean. when we're not on the clock."
+      },
+      "You can head back": {
+        "ja": "もう戻っていいぞ",
+        "category": "romance_player",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "you can head back"
+      },
+      "You look good today.": {
+        "ja": "今日は素敵だね。",
+        "category": "chat_topics_say",
+        "source_ref": "data/chat_topics.json:topics.5.say",
+        "normalized_key": "you look good today."
+      },
+      "Your family? Any word?": {
+        "ja": "家族から何か連絡は？",
+        "category": "ask_about_button",
+        "source_ref": "scripts/char_chat.gd",
+        "normalized_key": "your family? any word?"
+      }
+    },
+    "templates": [
+      {
+        "en": "About %s...",
+        "ja": "%sのことなんだが……",
+        "en_body": "About %s...",
+        "ja_body": "%sのことなんだが……",
+        "regex": "^About\\ (?P<arg0>.+?)\\.\\.\\.$",
+        "ja_template": "{arg0}のことなんだが……",
+        "placeholders": [
+          "%s"
+        ],
+        "category": "ask_about_button",
+        "source_ref": "scripts/char_chat.gd"
+      },
+      {
+        "en": "Your family in %s?",
+        "ja": "%sの家族は？",
+        "en_body": "Your family in %s?",
+        "ja_body": "%sの家族は？",
+        "regex": "^Your\\ family\\ in\\ (?P<arg0>.+?)\\?$",
+        "ja_template": "{arg0}の家族は？",
+        "placeholders": [
+          "%s"
+        ],
+        "category": "ask_about_button",
+        "source_ref": "scripts/char_chat.gd"
+      },
+      {
+        "en": "About %s. How are you with it?",
+        "ja": "%sのことだが。気持ちの整理はついたか？",
+        "en_body": "About %s. How are you with it?",
+        "ja_body": "%sのことだが。気持ちの整理はついたか？",
+        "regex": "^About\\ (?P<arg0>.+?)\\.\\ How\\ are\\ you\\ with\\ it\\?$",
+        "ja_template": "{arg0}のことだが。気持ちの整理はついたか？",
+        "placeholders": [
+          "%s"
+        ],
+        "category": "ask_about_sent",
+        "source_ref": "scripts/char_chat.gd"
+      },
+      {
+        "en": "How's your family in %s? Any word?",
+        "ja": "%sにいる家族はどうしてる？ 何か連絡はあったか？",
+        "en_body": "How's your family in %s? Any word?",
+        "ja_body": "%sにいる家族はどうしてる？ 何か連絡はあったか？",
+        "regex": "^How's\\ your\\ family\\ in\\ (?P<arg0>.+?)\\?\\ Any\\ word\\?$",
+        "ja_template": "{arg0}にいる家族はどうしてる？ 何か連絡はあったか？",
+        "placeholders": [
+          "%s"
+        ],
+        "category": "ask_about_sent",
+        "source_ref": "scripts/char_chat.gd"
+      },
+      {
+        "en": "I keep thinking about %s. You knew them.",
+        "ja": "%sのことを思い出してしまうんだ。君も知っていたはずだ。",
+        "en_body": "I keep thinking about %s. You knew them.",
+        "ja_body": "%sのことを思い出してしまうんだ。君も知っていたはずだ。",
+        "regex": "^I\\ keep\\ thinking\\ about\\ (?P<arg0>.+?)\\.\\ You\\ knew\\ them\\.$",
+        "ja_template": "{arg0}のことを思い出してしまうんだ。君も知っていたはずだ。",
+        "placeholders": [
+          "%s"
+        ],
+        "category": "ask_about_sent",
+        "source_ref": "scripts/char_chat.gd"
+      },
+      {
+        "en": "Ask {them} out",
+        "ja": "デートに誘う",
+        "en_body": "Ask {them} out",
+        "ja_body": "デートに誘う",
+        "regex": "^Ask\\ (?P<them>.+?)\\ out$",
+        "ja_template": "デートに誘う",
+        "placeholders": [
+          "{them}"
+        ],
+        "category": "romance_player",
+        "source_ref": "data/romance_gen.json:choice_ask"
+      },
+      {
+        "en": "About %s...",
+        "ja": "%sのことなんだが……",
+        "en_body": "About %s...",
+        "ja_body": "%sのことなんだが……",
+        "regex": "^(?P<arg0>.+?)のことなんだが(?:……|\\.\\.\\.)$",
+        "ja_template": "{arg0}のことなんだが……",
+        "placeholders": [
+          "%s"
+        ],
+        "category": "ask_about_button_ja",
+        "topic_id": "memorial_comrade",
+        "source_ref": "user-dropbox/ja.po:scripts/char_chat.gd"
+      },
+      {
+        "en": "Your family in %s?",
+        "ja": "%sの家族は？",
+        "en_body": "Your family in %s?",
+        "ja_body": "%sの家族は？",
+        "regex": "^(?P<arg0>.+?)の家族は[？?]$",
+        "ja_template": "{arg0}の家族は？",
+        "placeholders": [
+          "%s"
+        ],
+        "category": "ask_about_button_ja",
+        "topic_id": "family_home",
+        "source_ref": "user-dropbox/ja.po:scripts/char_chat.gd"
+      },
+      {
+        "en": "About %s. How are you with it?",
+        "ja": "%sのことだが。気持ちの整理はついたか？",
+        "en_body": "About %s. How are you with it?",
+        "ja_body": "%sのことだが。気持ちの整理はついたか？",
+        "regex": "^(?P<arg0>.+?)のことだが。\\s*気持ちの整理はついたか[？?]$",
+        "ja_template": "{arg0}のことだが。気持ちの整理はついたか？",
+        "placeholders": [
+          "%s"
+        ],
+        "category": "ask_about_sent_ja",
+        "topic_id": "memorial_comrade",
+        "source_ref": "user-dropbox/ja.po:scripts/char_chat.gd"
+      },
+      {
+        "en": "How's your family in %s? Any word?",
+        "ja": "%sにいる家族はどうしてる？ 何か連絡はあったか？",
+        "en_body": "How's your family in %s? Any word?",
+        "ja_body": "%sにいる家族はどうしてる？ 何か連絡はあったか？",
+        "regex": "^(?P<arg0>.+?)にいる家族はどうしてる[？?]\\s*何か連絡はあったか[？?]$",
+        "ja_template": "{arg0}にいる家族はどうしてる？ 何か連絡はあったか？",
+        "placeholders": [
+          "%s"
+        ],
+        "category": "ask_about_sent_ja",
+        "topic_id": "family_home",
+        "source_ref": "user-dropbox/ja.po:scripts/char_chat.gd"
+      },
+      {
+        "en": "I keep thinking about %s. You knew them.",
+        "ja": "%sのことを思い出してしまうんだ。君も知っていたはずだ。",
+        "en_body": "I keep thinking about %s. You knew them.",
+        "ja_body": "%sのことを思い出してしまうんだ。君も知っていたはずだ。",
+        "regex": "^(?P<arg0>.+?)のことを思い出してしまうんだ。\\s*君も知っていたはずだ。$",
+        "ja_template": "{arg0}のことを思い出してしまうんだ。君も知っていたはずだ。",
+        "placeholders": [
+          "%s"
+        ],
+        "category": "ask_about_sent_ja",
+        "topic_id": "memorial_comrade",
+        "source_ref": "user-dropbox/ja.po:scripts/char_chat.gd"
+      }
+    ]
+  },
+  "npc_greetings": {
+    "exact": {
+      "...After the sortie. If we're both still here.": {
+        "ja": "……出撃の後で。お互い、無事に生きて戻れたらな。",
+        "ja_body": "……出撃の後で。お互い、無事に生きて戻れたらな。",
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.pending_greet.grim.0.0.1",
+        "normalized_key": "...after the sortie. if we're both still here."
+      },
+      "...Don't ask. After the sortie. I said I'd tell you.": {
+        "ja": "……聞かないで。出撃の後よ。その時に答えるって言ったでしょ。",
+        "ja_body": "……聞かないで。出撃の後よ。その時に答えるって言ったでしょ。",
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.tsukikage.pending_greet.0.1",
+        "normalized_key": "...don't ask. after the sortie. i said i'd tell you."
+      },
+      "...Good luck out there.": {
+        "ja": "……お互い、無事でな。",
+        "ja_body": "……お互い、無事でな。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s7.canned.3",
+        "normalized_key": "...good luck out there."
+      },
+      "...I wanted to see how you're doing, that's all.": {
+        "ja": "……様子を見に来ただけ。それだけだよ。",
+        "ja_body": "……様子を見に来ただけ。それだけだよ。",
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "...i wanted to see how you're doing, that's all."
+      },
+      "...I'm fine.": {
+        "ja": "……大丈夫だ。",
+        "ja_body": "……大丈夫だ。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s7.canned.2",
+        "normalized_key": "...i'm fine."
+      },
+      "...It's just a patrol.": {
+        "ja": "……ただの哨戒任務だ。",
+        "ja_body": "……ただの哨戒任務だ。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s4.canned.3",
+        "normalized_key": "...it's just a patrol."
+      },
+      "...Oh. It's you. Good. Sit.": {
+        "ja": "……ああ、あなた。ちょうどいい、座って。",
+        "ja_body": "……ああ、あなた。ちょうどいい、座って。",
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.tsukikage.dating_greet.0.1",
+        "normalized_key": "...oh. it's you. good. sit."
+      },
+      "...Rice back home'll be ready to harvest about now.": {
+        "ja": "……実家の稲も、そろそろ刈り入れ時だな。",
+        "ja_body": "……実家の稲も、そろそろ刈り入れ時だな。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s7.canned.1",
+        "normalized_key": "...rice back home'll be ready to harvest about now."
+      },
+      "...What.": {
+        "ja": "……何だ。",
+        "ja_body": "……何だ。",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.grim.greet.0",
+        "normalized_key": "...what."
+      },
+      "...You came back. Good. Sit.": {
+        "ja": "……戻ってきたか。よし、座れ。",
+        "ja_body": "……戻ってきたか。よし、座れ。",
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.dating_greet.grim.0.0.1",
+        "normalized_key": "...you came back. good. sit."
+      },
+      "Another new face. Try to keep it.": {
+        "ja": "また新顔か。その顔、失くさないことだな。",
+        "ja_body": "また新顔か。その顔、失くさないことだな。",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.grim.greet.1",
+        "normalized_key": "another new face. try to keep it."
+      },
+      "Are you all right? Honestly?": {
+        "ja": "大丈夫？ 本当のところ。",
+        "ja_body": "大丈夫？ 本当のところ。",
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "are you all right? honestly?"
+      },
+      "Asakura, Hotaru-8! The fun one.": {
+        "ja": "ホタル8の朝倉だよ！ 楽しい担当！",
+        "ja_body": "ホタル8の朝倉だよ！ 楽しい担当！",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s8.canned.0",
+        "normalized_key": "asakura, hotaru-8! the fun one."
+      },
+      "At ease. What is it?": {
+        "ja": "休め。何用だ？",
+        "ja_body": "休め。何用だ？",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.kurenai.greet.1",
+        "normalized_key": "at ease. what is it?"
+      },
+      "Ayy, it's my favourite wingman. Don't tell the others.": {
+        "ja": "よぉ、俺のお気に入りの僚機じゃないか。他の連中には内緒だぞ。",
+        "ja_body": "よぉ、俺のお気に入りの僚機じゃないか。他の連中には内緒だぞ。",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.joker.greet.0",
+        "normalized_key": "ayy, it's my favourite wingman. don't tell the others."
+      },
+      "Bet I outscore the lot of you.": {
+        "ja": "お前ら全員より稼いでみせるさ、賭けてもいいぜ。",
+        "ja_body": "お前ら全員より稼いでみせるさ、賭けてもいいぜ。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s3.canned.2",
+        "normalized_key": "bet i outscore the lot of you."
+      },
+      "Can I sit? I keep thinking about something.": {
+        "ja": "隣に座ってもいい？ ずっと考えていることがあって。",
+        "ja_body": "隣に座ってもいい？ ずっと考えていることがあって。",
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "can i sit? i keep thinking about something."
+      },
+      "Check your harness straps, okay?": {
+        "ja": "ハーネスの締め忘れがないか、確認してくださいね？",
+        "ja_body": "ハーネスの締め忘れがないか、確認してくださいね？",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s2.canned.1",
+        "normalized_key": "check your harness straps, okay?"
+      },
+      "Checked your machine yet? Do it twice.": {
+        "ja": "機体の点検は済んだか？ 二度やれ。",
+        "ja_body": "機体の点検は済んだか？ 二度やれ。",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.steady.greet.1",
+        "normalized_key": "checked your machine yet? do it twice."
+      },
+      "Checking the ceiling numbers again. Habit.": {
+        "ja": "また上限高度の数値を確かめていた。ただの癖だ。",
+        "ja_body": "また上限高度の数値を確かめていた。ただの癖だ。",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.tsukikage.greet.1",
+        "normalized_key": "checking the ceiling numbers again. habit."
+      },
+      "Checking the ceiling numbers. ...You can stay. I like the company.": {
+        "ja": "雲高の数値を確認してたの。……そこにいていいわ。誰かがいると落ち着くから。",
+        "ja_body": "雲高の数値を確認してたの。……そこにいていいわ。誰かがいると落ち着くから。",
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.tsukikage.dating_greet.1.1",
+        "normalized_key": "checking the ceiling numbers. ...you can stay. i like the company."
+      },
+      "Class rep's orders: nobody does anything stupid today.": {
+        "ja": "委員長命令！　今日は誰も無茶をしないこと。",
+        "ja_body": "委員長命令！　今日は誰も無茶をしないこと。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s2.canned.3",
+        "normalized_key": "class rep's orders: nobody does anything stupid today."
+      },
+      "Comms down? Fine. Kills are points either way.": {
+        "ja": "通信がダウン？ 結構。どうせ撃破数はポイントなんだしな。",
+        "ja_body": "通信がダウン？ 結構。どうせ撃破数はポイントなんだしな。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s3.canned.0",
+        "normalized_key": "comms down? fine. kills are points either way."
+      },
+      "Don't ask. I'm still thinking. After the sortie.": {
+        "ja": "聞くな。まだ考えてる最中だ。出撃の後にしろ。",
+        "ja_body": "聞くな。まだ考えてる最中だ。出撃の後にしろ。",
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.pending_greet.hothead.0.0.1",
+        "normalized_key": "don't ask. i'm still thinking. after the sortie."
+      },
+      "Don't stand so close.": {
+        "ja": "あまり近くに寄るな。",
+        "ja_body": "あまり近くに寄るな。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s5.canned.3",
+        "normalized_key": "don't stand so close."
+      },
+      "Don't! Don't ask. I'm still thinking. After the sortie!": {
+        "ja": "待って！　まだ聞かないで。考え中なんだ。出撃の後にして！",
+        "ja_body": "待って！　まだ聞かないで。考え中なんだ。出撃の後にして！",
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.hayabusa.pending_greet.0.1",
+        "normalized_key": "don't! don't ask. i'm still thinking. after the sortie!"
+      },
+      "First live patrol! Let's GO!": {
+        "ja": "初の実戦哨戒だよ！ 行っくよーっ！",
+        "ja_body": "初の実戦哨戒だよ！ 行っくよーっ！",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s8.canned.2",
+        "normalized_key": "first live patrol! let's go!"
+      },
+      "Five yen says the PEEPMASTER eats your coin.": {
+        "ja": "PEEPMASTERがお前の硬貨を飲み込む方に5円賭けるぜ。",
+        "ja_body": "PEEPMASTERがお前の硬貨を飲み込む方に5円賭けるぜ。",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.joker.greet.1",
+        "normalized_key": "five yen says the peepmaster eats your coin."
+      },
+      "Get some rest. You'll need it.": {
+        "ja": "休んでおけ。どうせ必要になる。",
+        "ja_body": "休んでおけ。どうせ必要になる。",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.steady.greet.2",
+        "normalized_key": "get some rest. you'll need it."
+      },
+      "Good day. Do mind the floor, it was polished for people with better posture.": {
+        "ja": "ごきげんよう。足元にはお気をつけになって。姿勢のよい方のために磨き上げられた床ですので。",
+        "ja_body": "ごきげんよう。足元にはお気をつけになって。姿勢のよい方のために磨き上げられた床ですので。",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.shirasagi.greet.0",
+        "normalized_key": "good day. do mind the floor, it was polished for people with better posture."
+      },
+      "Good timing. I could use a break from these after-action reports, and you look like you've got a question.": {
+        "ja": "ちょうどいいところに来たわね。戦果報告の整理から少し息抜きしたかったの。それに、何か聞きたいことがある顔をしているわよ。",
+        "ja_body": "ちょうどいいところに来たわね。戦果報告の整理から少し息抜きしたかったの。それに、何か聞きたいことがある顔をしているわよ。",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.yashiro.greet.2",
+        "normalized_key": "good timing. i could use a break from these after-action reports, and you look like you've got a question."
+      },
+      "Have you eaten? You look as if you haven't eaten.": {
+        "ja": "ねえ、ご飯ちゃんと食べた？ なんだか食べてないみたいな顔してるよ。",
+        "ja_body": "ねえ、ご飯ちゃんと食べた？ なんだか食べてないみたいな顔してるよ。",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.ibuki.greet.0",
+        "normalized_key": "have you eaten? you look as if you haven't eaten."
+      },
+      "Have you eaten? You'll fly better.": {
+        "ja": "ご飯は食べましたか？ その方がうまく飛べますよ。",
+        "ja_body": "ご飯は食べましたか？ その方がうまく飛べますよ。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s2.canned.0",
+        "normalized_key": "have you eaten? you'll fly better."
+      },
+      "Hayabusa's been at the COFEFE again. Brace yourself.": {
+        "ja": "ハヤブサがまたCOFEFEに手を出したぞ。覚悟しておけ。",
+        "ja_body": "ハヤブサがまたCOFEFEに手を出したぞ。覚悟しておけ。",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.tsukikage.greet.2",
+        "normalized_key": "hayabusa's been at the cofefe again. brace yourself."
+      },
+      "Heard you scored a couple last time. Cute.": {
+        "ja": "前回、二、三匹落としたらしいな。可愛いもんだ。",
+        "ja_body": "前回、二、三匹落としたらしいな。可愛いもんだ。",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.hothead.greet.1",
+        "normalized_key": "heard you scored a couple last time. cute."
+      },
+      "Here. A photo. For your cockpit.": {
+        "ja": "はい、これ。写真だよ。コックピット用に。",
+        "ja_body": "はい、これ。写真だよ。コックピット用に。",
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "here. a photo. for your cockpit."
+      },
+      "Here. The PEEPMASTER gave me two for once. One's yours.": {
+        "ja": "はい、これ。PEEPMASTERから珍しく2つ出てきたんだ。1つはあげるよ。",
+        "ja_body": "はい、これ。PEEPMASTERから珍しく2つ出てきたんだ。1つはあげるよ。",
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "here. the peepmaster gave me two for once. one's yours."
+      },
+      "Hey you. ...Yeah, I'm smiling. Shut up.": {
+        "ja": "よお、お前か。……ああ、笑ってるよ。黙ってろ。",
+        "ja_body": "よお、お前か。……ああ、笑ってるよ。黙ってろ。",
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.dating_greet.joker.1.0.1",
+        "normalized_key": "hey you. ...yeah, i'm smiling. shut up."
+      },
+      "Hey! Have you seen what they've done to the jump units on these trainers? Criminal!": {
+        "ja": "おい！ 見たか、この訓練機の跳躍ユニットのいじりようを！ 犯罪だぞこんなの！",
+        "ja_body": "おい！ 見たか、この訓練機の跳躍ユニットのいじりようを！ 犯罪だぞこんなの！",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.kogarashi.greet.0",
+        "normalized_key": "hey! have you seen what they've done to the jump units on these trainers? criminal!"
+      },
+      "Hey, you. ...Mine. Sit down before I say something soppy.": {
+        "ja": "なあ。……お前は譲らないぞ。クサいことを言い出す前に、さっさと座れ。",
+        "ja_body": "なあ。……お前は譲らないぞ。クサいことを言い出す前に、さっさと座れ。",
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.hayabusa.promised_greet.0.1",
+        "normalized_key": "hey, you. ...mine. sit down before i say something soppy."
+      },
+      "Hey. ...I saved you a seat. Don't make it a thing.": {
+        "ja": "よう。……席、空けといたぞ。変な意味にとるなよ。",
+        "ja_body": "よう。……席、空けといたぞ。変な意味にとるなよ。",
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.hayabusa.dating_greet.1.1",
+        "normalized_key": "hey. ...i saved you a seat. don't make it a thing."
+      },
+      "Hey. Got a minute? There's something on my mind.": {
+        "ja": "ねえ、ちょっといい？ 気になることがあって。",
+        "ja_body": "ねえ、ちょっといい？ 気になることがあって。",
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "hey. got a minute? there's something on my mind."
+      },
+      "Hey. I saw the board after we got back.": {
+        "ja": "ねえ、戻ってから掲示板を見たんだ。",
+        "ja_body": "ねえ、戻ってから掲示板を見たんだ。",
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "hey. i saw the board after we got back."
+      },
+      "I don't get you to myself much.": {
+        "ja": "二人きりになれる時間って、あんまりないから。",
+        "ja_body": "二人きりになれる時間って、あんまりないから。",
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "i don't get you to myself much."
+      },
+      "I was hoping it'd be you.": {
+        "ja": "来てくれたのが、あなただったらいいなって思ってたんです。",
+        "ja_body": "来てくれたのが、あなただったらいいなって思ってたんです。",
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.dating_greet.nervous.1.0.1",
+        "normalized_key": "i was hoping it'd be you."
+      },
+      "I'm fine. Totally fine. Are you fine?": {
+        "ja": "大丈夫です。全然平気です。そちらは大丈夫ですか？",
+        "ja_body": "大丈夫です。全然平気です。そちらは大丈夫ですか？",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.nervous.greet.2",
+        "normalized_key": "i'm fine. totally fine. are you fine?"
+      },
+      "I'm still thinking! A lot. After the sortie, I promise.": {
+        "ja": "まだ考え中なの！ すごくね。出撃が終わったら必ず答えるから。",
+        "ja_body": "まだ考え中なの！ すごくね。出撃が終わったら必ず答えるから。",
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.pending_greet.nervous.0.0.1",
+        "normalized_key": "i'm still thinking! a lot. after the sortie, i promise."
+      },
+      "I-I read the ARCHIVE twice. Is that enough?": {
+        "ja": "あ、アーカイブは二度読みました。これだけで足りますかね？",
+        "ja_body": "あ、アーカイブは二度読みました。これだけで足りますかね？",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s6.canned.3",
+        "normalized_key": "i-i read the archive twice. is that enough?"
+      },
+      "I... I was just checking my notes. You can look, if you'd like.": {
+        "ja": "そ、その……ノートを見直していただけなんです。よろしければ、ご覧になりますか？",
+        "ja_body": "そ、その……ノートを見直していただけなんです。よろしければ、ご覧になりますか？",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.shigure.greet.1",
+        "normalized_key": "i... i was just checking my notes. you can look, if you'd like."
+      },
+      "If the Lieutenant asks, I was never here.": {
+        "ja": "中尉に聞かれたら、私はここにはいなかったってことで。",
+        "ja_body": "中尉に聞かれたら、私はここにはいなかったってことで。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s8.canned.3",
+        "normalized_key": "if the lieutenant asks, i was never here."
+      },
+      "If this is about my locker, Tsukikage's lying.": {
+        "ja": "ロッカーの話なら、月影のやつ嘘ついてるからな。",
+        "ja_body": "ロッカーの話なら、月影のやつ嘘ついてるからな。",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.hayabusa.greet.2",
+        "normalized_key": "if this is about my locker, tsukikage's lying."
+      },
+      "Is it true about the laser ceiling? It drops that fast?": {
+        "ja": "レーザーの射線高度の話って本当ですか？ あんなに急激に下がってくるんですか？",
+        "ja_body": "レーザーの射線高度の話って本当ですか？ あんなに急激に下がってくるんですか？",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.nervous.greet.1",
+        "normalized_key": "is it true about the laser ceiling? it drops that fast?"
+      },
+      "It's just a patrol. It's just a patrol.": {
+        "ja": "ただの哨戒だ。ただの哨戒なんだから……",
+        "ja_body": "ただの哨戒だ。ただの哨戒なんだから……",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s6.canned.1",
+        "normalized_key": "it's just a patrol. it's just a patrol."
+      },
+      "Just us. Just for a bit.": {
+        "ja": "二人だけで。ほんの少しだけでいいから。",
+        "ja_body": "二人だけで。ほんの少しだけでいいから。",
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "just us. just for a bit."
+      },
+      "Kirishima. Hotaru-4.": {
+        "ja": "霧島だ。ホタル4。",
+        "ja_body": "霧島だ。ホタル4。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s4.canned.0",
+        "normalized_key": "kirishima. hotaru-4."
+      },
+      "My brother flew with the Lieutenant.": {
+        "ja": "俺の兄は、中尉と一緒に飛んでいたんだ。",
+        "ja_body": "俺の兄は、中尉と一緒に飛んでいたんだ。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s4.canned.2",
+        "normalized_key": "my brother flew with the lieutenant."
+      },
+      "My favourite wingman! Don't tell the others. Actually, tell them.": {
+        "ja": "私のお気に入りの僚機が来た！ 他のみんなには内緒ね。……いや、やっぱり言いふらしていいよ。",
+        "ja_body": "私のお気に入りの僚機が来た！ 他のみんなには内緒ね。……いや、やっぱり言いふらしていいよ。",
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.dating_greet.joker.0.0.1",
+        "normalized_key": "my favourite wingman! don't tell the others. actually, tell them."
+      },
+      "My hands are cold. Are your hands cold?": {
+        "ja": "手が冷たいんです。そちらも手、冷たいですか？",
+        "ja_body": "手が冷たいんです。そちらも手、冷たいですか？",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s6.canned.2",
+        "normalized_key": "my hands are cold. are your hands cold?"
+      },
+      "Next sortie I'm beating your kill count. Watch me.": {
+        "ja": "次の出撃じゃお前の撃破数を抜いてやる。見てろよ。",
+        "ja_body": "次の出撃じゃお前の撃破数を抜いてやる。見てろよ。",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.hothead.greet.2",
+        "normalized_key": "next sortie i'm beating your kill count. watch me."
+      },
+      "No spoilers! You'll get your answer after the sortie.": {
+        "ja": "ネタバレはなし！ 答えは出撃の後で教えてあげる。",
+        "ja_body": "ネタバレはなし！ 答えは出撃の後で教えてあげる。",
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.pending_greet.joker.0.0.1",
+        "normalized_key": "no spoilers! you'll get your answer after the sortie."
+      },
+      "Ogata's top of the class. For now.": {
+        "ja": "緒方が同期の首席だ。今のところはな。",
+        "ja_body": "緒方が同期の首席だ。今のところはな。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s4.canned.1",
+        "normalized_key": "ogata's top of the class. for now."
+      },
+      "Oh! It's you. Good. I mean, hi. Good.": {
+        "ja": "あっ！ あなたでしたか。よかった。いえ、その、こんにちは。よかったです。",
+        "ja_body": "あっ！ あなたでしたか。よかった。いえ、その、こんにちは。よかったです。",
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.dating_greet.nervous.0.0.1",
+        "normalized_key": "oh! it's you. good. i mean, hi. good."
+      },
+      "Oh! Um. Hello. Sorry. Did you need something?": {
+        "ja": "あっ！ えっと、こんにちは。すみません。何かご用でしたか？",
+        "ja_body": "あっ！ えっと、こんにちは。すみません。何かご用でしたか？",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.shigure.greet.0",
+        "normalized_key": "oh! um. hello. sorry. did you need something?"
+      },
+      "Oh! Um. Hi. Sorry, I was just... checking the board again.": {
+        "ja": "あ！ えっと、こんにちは。すみません、ちょっと……また掲示板を確認してただけで。",
+        "ja_body": "あ！ えっと、こんにちは。すみません、ちょっと……また掲示板を確認してただけで。",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.nervous.greet.0",
+        "normalized_key": "oh! um. hi. sorry, i was just... checking the board again."
+      },
+      "Oh, good, company! I saved half a rice ball. Well, I saved some of it.": {
+        "ja": "わあ、話し相手だ！ おにぎり半分取っておいたんだよ。……まあ、正確には半分よりちょっと少ないかもだけど。",
+        "ja_body": "わあ、話し相手だ！ おにぎり半分取っておいたんだよ。……まあ、正確には半分よりちょっと少ないかもだけど。",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.ibuki.greet.1",
+        "normalized_key": "oh, good, company! i saved half a rice ball. well, i saved some of it."
+      },
+      "Oh, hello. Come in, come in. The kettle's still warm if you'd like some tea.": {
+        "ja": "あら、こんにちは。どうぞ入って。お茶を淹れるなら、まだお湯が沸いているわよ。",
+        "ja_body": "あら、こんにちは。どうぞ入って。お茶を淹れるなら、まだお湯が沸いているわよ。",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.yashiro.greet.0",
+        "normalized_key": "oh, hello. come in, come in. the kettle's still warm if you'd like some tea."
+      },
+      "Pilot. Make it quick, I've got reports to finish.": {
+        "ja": "衛士。手短にしろ。報告書を仕上げねばならんのだ。",
+        "ja_body": "衛士。手短にしろ。報告書を仕上げねばならんのだ。",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.kurenai.greet.0",
+        "normalized_key": "pilot. make it quick, i've got reports to finish."
+      },
+      "Pilot. Need something?": {
+        "ja": "衛士か。何か用か？",
+        "ja_body": "衛士か。何か用か？",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.steady.greet.0",
+        "normalized_key": "pilot. need something?"
+      },
+      "Questions? Save them for the briefing.": {
+        "ja": "質問か？ 作戦説明の場までしまっておけ。",
+        "ja_body": "質問か？ 作戦説明の場までしまっておけ。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s1.canned.0",
+        "normalized_key": "questions? save them for the briefing."
+      },
+      "Read the manual. Then read it again.": {
+        "ja": "教本を読め。それから、もう一度読み直せ。",
+        "ja_body": "教本を読め。それから、もう一度読み直せ。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s5.canned.1",
+        "normalized_key": "read the manual. then read it again."
+      },
+      "Shun counts his kills on his fingers. True story.": {
+        "ja": "駿って、撃破数を指折り数えてるんだよ。ホントの話！",
+        "ja_body": "駿って、撃破数を指折り数えてるんだよ。ホントの話！",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s8.canned.1",
+        "normalized_key": "shun counts his kills on his fingers. true story."
+      },
+      "Sit down a minute. How are you holding up?": {
+        "ja": "少し座りなさい。調子はどう？",
+        "ja_body": "少し座りなさい。調子はどう？",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.kagari.greet.1",
+        "normalized_key": "sit down a minute. how are you holding up?"
+      },
+      "So you've got me with you out there.": {
+        "ja": "戦場でも、私がそばにいられるようにね。",
+        "ja_body": "戦場でも、私がそばにいられるようにね。",
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "so you've got me with you out there."
+      },
+      "Stay close to me out there and you'll be fine.": {
+        "ja": "空では私の近くを離れないで。そうすれば大丈夫だから。",
+        "ja_body": "空では私の近くを離れないで。そうすれば大丈夫だから。",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.kagari.greet.2",
+        "normalized_key": "stay close to me out there and you'll be fine."
+      },
+      "Straighten up, pilot. You're one of us now.": {
+        "ja": "背筋を伸ばせ、衛士。お前も今日から俺たちの仲間だ。",
+        "ja_body": "背筋を伸ばせ、衛士。お前も今日から俺たちの仲間だ。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s1.canned.3",
+        "normalized_key": "straighten up, pilot. you're one of us now."
+      },
+      "Talking won't make the BETA any smaller.": {
+        "ja": "喋ったところでBETAが小さくなるわけじゃない。",
+        "ja_body": "喋ったところでBETAが小さくなるわけじゃない。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s5.canned.2",
+        "normalized_key": "talking won't make the beta any smaller."
+      },
+      "The comms are down? Is that bad? That's bad, isn't it?": {
+        "ja": "通信が途絶えてる？ それってまずいのか？ まずいよな、やっぱり？",
+        "ja_body": "通信が途絶えてる？ それってまずいのか？ まずいよな、やっぱり？",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s6.canned.0",
+        "normalized_key": "the comms are down? is that bad? that's bad, isn't it?"
+      },
+      "There you are. I was just marking up tomorrow's lecture. Did something from today not make sense?": {
+        "ja": "あら、そこにいたのね。ちょうど明日の講義の準備をしていたところよ。今日の授業で分からないところでもあった？",
+        "ja_body": "あら、そこにいたのね。ちょうど明日の講義の準備をしていたところよ。今日の授業で分からないところでもあった？",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.yashiro.greet.1",
+        "normalized_key": "there you are. i was just marking up tomorrow's lecture. did something from today not make sense?"
+      },
+      "There you are. Mine, and late. Sit down.": {
+        "ja": "やっと来たわね。私のものになったくせに遅刻よ。ほら、座って。",
+        "ja_body": "やっと来たわね。私のものになったくせに遅刻よ。ほら、座って。",
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.kagari.promised_greet.0.1",
+        "normalized_key": "there you are. mine, and late. sit down."
+      },
+      "There you are. Sit with me a minute.": {
+        "ja": "来たのね。少しだけでいいから、隣に座って。",
+        "ja_body": "来たのね。少しだけでいいから、隣に座って。",
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.dating_greet.steady.0.0.1",
+        "normalized_key": "there you are. sit with me a minute."
+      },
+      "There you are. Sit with me a minute. The wing can wait.": {
+        "ja": "そこにいたのね。少し隣に座って。中隊のことは待たせておけばいい。",
+        "ja_body": "そこにいたのね。少し隣に座って。中隊のことは待たせておけばいい。",
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.kagari.dating_greet.0.1",
+        "normalized_key": "there you are. sit with me a minute. the wing can wait."
+      },
+      "There you are. Took you long enough. Sit.": {
+        "ja": "やっと来たか。遅かったな。ほら、座れ。",
+        "ja_body": "やっと来たか。遅かったな。ほら、座れ。",
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.dating_greet.hothead.0.0.1",
+        "normalized_key": "there you are. took you long enough. sit."
+      },
+      "Top of the class. Just saying.": {
+        "ja": "首席卒業なんでね。一応言っておくけど。",
+        "ja_body": "首席卒業なんでね。一応言っておくけど。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s3.canned.1",
+        "normalized_key": "top of the class. just saying."
+      },
+      "Ugh. Another briefing. What do you want?": {
+        "ja": "うげ、またブリーフィングかよ。何の用だ？",
+        "ja_body": "うげ、またブリーフィングかよ。何の用だ？",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.hayabusa.greet.1",
+        "normalized_key": "ugh. another briefing. what do you want?"
+      },
+      "Wall's getting crowded. Don't add to it.": {
+        "ja": "慰霊碑の壁も手狭になってきた。名を増やすなよ。",
+        "ja_body": "慰霊碑の壁も手狭になってきた。名を増やすなよ。",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.grim.greet.2",
+        "normalized_key": "wall's getting crowded. don't add to it."
+      },
+      "We'll all be back for dinner. I'll save the seats.": {
+        "ja": "夕飯までには全員で戻ってくるよ。席、取っておくからね。",
+        "ja_body": "夕飯までには全員で戻ってくるよ。席、取っておくからね。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s2.canned.2",
+        "normalized_key": "we'll all be back for dinner. i'll save the seats."
+      },
+      "What? You here to talk or to fly?": {
+        "ja": "何だ？ しゃべりに来たのか、それとも飛ぶのか？",
+        "ja_body": "何だ？ しゃべりに来たのか、それとも飛ぶのか？",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.hothead.greet.0",
+        "normalized_key": "what? you here to talk or to fly?"
+      },
+      "You fly the way I taught you. Nothing fancy.": {
+        "ja": "私が教えた通りに飛べ。余計な真似はするな。",
+        "ja_body": "私が教えた通りに飛べ。余計な真似はするな。",
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s1.canned.2",
+        "normalized_key": "you fly the way i taught you. nothing fancy."
+      },
+      "You look like someone who needs to hear about thrust ratios. Sit down!": {
+        "ja": "お前、推力重量比についての講義を聴きたそうな顔してるな。ほら座れよ！",
+        "ja_body": "お前、推力重量比についての講義を聴きたそうな顔してるな。ほら座れよ！",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.kogarashi.greet.1",
+        "normalized_key": "you look like someone who needs to hear about thrust ratios. sit down!"
+      },
+      "You look like you need a joke. Or a nap. Both?": {
+        "ja": "冗談が必要な顔してるな。それとも昼寝か？ 両方か？",
+        "ja_body": "冗談が必要な顔してるな。それとも昼寝か？ 両方か？",
+        "category": "pilot_pool_greet",
+        "source_ref": "data/pilot_pool.json:personalities.joker.greet.2",
+        "normalized_key": "you look like you need a joke. or a nap. both?"
+      },
+      "You look like you've got a question. Ask it.": {
+        "ja": "質問があるような顔だな。言ってみろ。",
+        "ja_body": "質問があるような顔だな。言ってみろ。",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.kurenai.greet.2",
+        "normalized_key": "you look like you've got a question. ask it."
+      },
+      "You may sit, if you wish. I don't bite. I simply disapprove.": {
+        "ja": "お望みでしたらお掛けになっても構いませんわ。噛みつきはいたしません。ただ、軽蔑するだけですの。",
+        "ja_body": "お望みでしたらお掛けになっても構いませんわ。噛みつきはいたしません。ただ、軽蔑するだけですの。",
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.shirasagi.greet.1",
+        "normalized_key": "you may sit, if you wish. i don't bite. i simply disapprove."
+      },
+      "You said later. It's later.": {
+        "ja": "「あとで」って言ったよな。もうその時間だ。",
+        "ja_body": "「あとで」って言ったよな。もうその時間だ。",
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd",
+        "normalized_key": "you said later. it's later."
+      },
+      "You're late. I counted. ...Sit with me.": {
+        "ja": "遅い。数えてたんだから。……隣に座って。",
+        "ja_body": "遅い。数えてたんだから。……隣に座って。",
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.tsukikage.promised_greet.0.1",
+        "normalized_key": "you're late. i counted. ...sit with me."
+      },
+      "You're still here. ...I'm glad.": {
+        "ja": "まだここにいるんだな。……よかったよ。",
+        "ja_body": "まだここにいるんだな。……よかったよ。",
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.dating_greet.grim.1.0.1",
+        "normalized_key": "you're still here. ...i'm glad."
+      },
+      "[happy] Did you see us out there? Like a real wing. Like the recruiting posters.": {
+        "ja": "[happy] さっきの連携見たか？本物の中隊みたいだったな。衛士募集のポスターそのままだよ。",
+        "ja_body": "さっきの連携見たか？本物の中隊みたいだったな。衛士募集のポスターそのままだよ。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.buoyant.1",
+        "normalized_key": "did you see us out there? like a real wing. like the recruiting posters.",
+        "mood_tag": "happy",
+        "en_body": "Did you see us out there? Like a real wing. Like the recruiting posters."
+      },
+      "[happy] Everyone came home. Everyone! Don't say it out loud, you'll jinx the next one.": {
+        "ja": "[happy] 全員帰ってきた。全員だ！……おっと、口に出すなよ、次の出撃に障るからな。",
+        "ja_body": "全員帰ってきた。全員だ！……おっと、口に出すなよ、次の出撃に障るからな。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.buoyant.0",
+        "normalized_key": "everyone came home. everyone! don't say it out loud, you'll jinx the next one.",
+        "mood_tag": "happy",
+        "en_body": "Everyone came home. Everyone! Don't say it out loud, you'll jinx the next one."
+      },
+      "[happy] Funny. Same war, same rations. Somehow everything's lighter.": {
+        "ja": "[happy] 不思議だな。戦争も配給も同じはずなのに、なんだか世界が少し軽く見える。",
+        "ja_body": "不思議だな。戦争も配給も同じはずなのに、なんだか世界が少し軽く見える。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.happy.2",
+        "normalized_key": "funny. same war, same rations. somehow everything's lighter.",
+        "mood_tag": "happy",
+        "en_body": "Funny. Same war, same rations. Somehow everything's lighter."
+      },
+      "[happy] I'm in a good mood. Don't ask why. ...Okay, you can guess.": {
+        "ja": "[happy] なんだか機嫌がいいんだ。理由は聞かないで。……まあ、察しはつくかもしれないけど。",
+        "ja_body": "なんだか機嫌がいいんだ。理由は聞かないで。……まあ、察しはつくかもしれないけど。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.happy.0",
+        "normalized_key": "i'm in a good mood. don't ask why. ...okay, you can guess.",
+        "mood_tag": "happy",
+        "en_body": "I'm in a good mood. Don't ask why. ...Okay, you can guess."
+      },
+      "[happy] Tonight even the synthetic curry tastes good.": {
+        "ja": "[happy] 今夜は合成カレーまで美味く感じるな。",
+        "ja_body": "今夜は合成カレーまで美味く感じるな。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.buoyant.2",
+        "normalized_key": "tonight even the synthetic curry tastes good.",
+        "mood_tag": "happy",
+        "en_body": "Tonight even the synthetic curry tastes good."
+      },
+      "[neutral] Back to rations and drills. It helps, the routine.": {
+        "ja": "[neutral] また配給飯と訓練の日々だ。でも、決まった日課があるのは悪くない。",
+        "ja_body": "また配給飯と訓練の日々だ。でも、決まった日課があるのは悪くない。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.subdued.1",
+        "normalized_key": "back to rations and drills. it helps, the routine.",
+        "mood_tag": "neutral",
+        "en_body": "Back to rations and drills. It helps, the routine."
+      },
+      "[neutral] I sleep fine. I just don't sleep much.": {
+        "ja": "[neutral] 眠れてはいるよ。ただ、睡眠時間が短いだけだ。",
+        "ja_body": "眠れてはいるよ。ただ、睡眠時間が短いだけだ。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.haunted.3",
+        "normalized_key": "i sleep fine. i just don't sleep much.",
+        "mood_tag": "neutral",
+        "en_body": "I sleep fine. I just don't sleep much."
+      },
+      "[neutral] I'm alright. Just... tired.": {
+        "ja": "[neutral] 大丈夫だ。ただ……少し疲れただけ。",
+        "ja_body": "大丈夫だ。ただ……少し疲れただけ。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.sad.2",
+        "normalized_key": "i'm alright. just... tired.",
+        "mood_tag": "neutral",
+        "en_body": "I'm alright. Just... tired."
+      },
+      "[neutral] I'm getting there. Some days are better.": {
+        "ja": "[neutral] 少しずつ立ち直ってるよ。調子のいい日も増えてきた。",
+        "ja_body": "少しずつ立ち直ってるよ。調子のいい日も増えてきた。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.subdued.0",
+        "normalized_key": "i'm getting there. some days are better.",
+        "mood_tag": "neutral",
+        "en_body": "I'm getting there. Some days are better."
+      },
+      "[neutral] I'm okay. I'm okay. I just need a minute. Or a week.": {
+        "ja": "[neutral] 平気、平気だから。ちょっと時間が必要なだけ。……一週間くらいはかかるかも。",
+        "ja_body": "平気、平気だから。ちょっと時間が必要なだけ。……一週間くらいはかかるかも。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.shaken.3",
+        "normalized_key": "i'm okay. i'm okay. i just need a minute. or a week.",
+        "mood_tag": "neutral",
+        "en_body": "I'm okay. I'm okay. I just need a minute. Or a week."
+      },
+      "[neutral] Let's not talk about the last sortie. Not yet.": {
+        "ja": "[neutral] 先日の出撃の話はやめよう。まだその気になれない。",
+        "ja_body": "先日の出撃の話はやめよう。まだその気になれない。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.sad.6",
+        "normalized_key": "let's not talk about the last sortie. not yet.",
+        "mood_tag": "neutral",
+        "en_body": "Let's not talk about the last sortie. Not yet."
+      },
+      "[neutral] Sorry, I'm quiet lately. Ask me again in a few days.": {
+        "ja": "[neutral] 最近無口でごめん。あと数日したら、また話しかけてくれ。",
+        "ja_body": "最近無口でごめん。あと数日したら、また話しかけてくれ。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.subdued.3",
+        "normalized_key": "sorry, i'm quiet lately. ask me again in a few days.",
+        "mood_tag": "neutral",
+        "en_body": "Sorry, I'm quiet lately. Ask me again in a few days."
+      },
+      "[sad] ...Not now. Please.": {
+        "ja": "[sad] ……今は話したくない。頼む。",
+        "ja_body": "……今は話したくない。頼む。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.grieving.0",
+        "normalized_key": "...not now. please.",
+        "mood_tag": "sad",
+        "en_body": "...Not now. Please."
+      },
+      "[sad] Another name for the wall. I hate how used to it I'm getting.": {
+        "ja": "[sad] また壁に名前が一つ増えた。こんなことに慣れていく自分が嫌になる。",
+        "ja_body": "また壁に名前が一つ増えた。こんなことに慣れていく自分が嫌になる。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.sad.3",
+        "normalized_key": "another name for the wall. i hate how used to it i'm getting.",
+        "mood_tag": "sad",
+        "en_body": "Another name for the wall. I hate how used to it I'm getting."
+      },
+      "[sad] I didn't even say goodbye properly. You never think you need to.": {
+        "ja": "[sad] まともに別れも言えなかった。まさか必要になるなんて、思ってもみないからな。",
+        "ja_body": "まともに別れも言えなかった。まさか必要になるなんて、思ってもみないからな。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.grieving.7",
+        "normalized_key": "i didn't even say goodbye properly. you never think you need to.",
+        "mood_tag": "sad",
+        "en_body": "I didn't even say goodbye properly. You never think you need to."
+      },
+      "[sad] The barracks feel bigger lately. Emptier.": {
+        "ja": "[sad] 最近、兵舎がやけに広く感じる。がらんとしてるよ。",
+        "ja_body": "最近、兵舎がやけに広く感じる。がらんとしてるよ。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.sad.5",
+        "normalized_key": "the barracks feel bigger lately. emptier.",
+        "mood_tag": "sad",
+        "en_body": "The barracks feel bigger lately. Emptier."
+      },
+      "[sad] Why me? Why did I come back and not them?": {
+        "ja": "[sad] どうして自分なんだ？どうしてあの人たちじゃなく、自分だけが戻ってきたんだ？",
+        "ja_body": "どうして自分なんだ？どうしてあの人たちじゃなく、自分だけが戻ってきたんだ？",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.haunted.0",
+        "normalized_key": "why me? why did i come back and not them?",
+        "mood_tag": "sad",
+        "en_body": "Why me? Why did I come back and not them?"
+      },
+      "[serious] Don't call it luck. Please.": {
+        "ja": "[serious] 運が良かったなんて言わないでくれ。頼むから。",
+        "ja_body": "運が良かったなんて言わないでくれ。頼むから。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.haunted.1",
+        "normalized_key": "don't call it luck. please.",
+        "mood_tag": "serious",
+        "en_body": "Don't call it luck. Please."
+      },
+      "[serious] I heard the laser warning and I thought, that's it. That's me.": {
+        "ja": "[serious] レーザー照射警報が鳴った瞬間、ああ、これで終わりだと思った。死ぬのは自分だって。",
+        "ja_body": "レーザー照射警報が鳴った瞬間、ああ、これで終わりだと思った。死ぬのは自分だって。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.shaken.1",
+        "normalized_key": "i heard the laser warning and i thought, that's it. that's me.",
+        "mood_tag": "serious",
+        "en_body": "I heard the laser warning and I thought, that's it. That's me."
+      },
+      "[serious] I'm fine. I'll fly. Don't look at me like that.": {
+        "ja": "[serious] 平気だ。飛べる。そんな目で見るな。",
+        "ja_body": "平気だ。飛べる。そんな目で見るな。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.grieving.3",
+        "normalized_key": "i'm fine. i'll fly. don't look at me like that.",
+        "mood_tag": "serious",
+        "en_body": "I'm fine. I'll fly. Don't look at me like that."
+      },
+      "[serious] If you want to help, talk about anything else. Anything.": {
+        "ja": "[serious] 気遣ってくれるなら、別の話をしてくれ。何でもいいから。",
+        "ja_body": "気遣ってくれるなら、別の話をしてくれ。何でもいいから。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.grieving.6",
+        "normalized_key": "if you want to help, talk about anything else. anything.",
+        "mood_tag": "serious",
+        "en_body": "If you want to help, talk about anything else. Anything."
+      },
+      "[shy] Having someone to come back to changes how you fly. You fly to come home.": {
+        "ja": "[shy] 待っていてくれる人がいると、飛び方まで変わるんだね。「帰るために」飛ぶようになる。",
+        "ja_body": "待っていてくれる人がいると、飛び方まで変わるんだね。「帰るために」飛ぶようになる。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.happy.3",
+        "normalized_key": "having someone to come back to changes how you fly. you fly to come home.",
+        "mood_tag": "shy",
+        "en_body": "Having someone to come back to changes how you fly. You fly to come home."
+      },
+      "[shy] I won't say we're lucky. But I'm going to sit in the same chair tomorrow.": {
+        "ja": "[shy] 運が良かったとは言わないでおくよ。でも、明日も同じ椅子に座るつもり。",
+        "ja_body": "運が良かったとは言わないでおくよ。でも、明日も同じ椅子に座るつもり。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.buoyant.4",
+        "normalized_key": "i won't say we're lucky. but i'm going to sit in the same chair tomorrow.",
+        "mood_tag": "shy",
+        "en_body": "I won't say we're lucky. But I'm going to sit in the same chair tomorrow."
+      },
+      "[shy] Someone saved me the last real orange. I'm not saying who.": {
+        "ja": "[shy] 最後の本物のミカンを取っておいてくれた人がいるんだ。誰とは言わないけどね。",
+        "ja_body": "最後の本物のミカンを取っておいてくれた人がいるんだ。誰とは言わないけどね。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.happy.1",
+        "normalized_key": "someone saved me the last real orange. i'm not saying who.",
+        "mood_tag": "shy",
+        "en_body": "Someone saved me the last real orange. I'm not saying who."
+      },
+      "[surprised] I keep replaying it. If I'd hopped a second later...": {
+        "ja": "[surprised] あの瞬間が何度も頭に浮かぶ。跳躍があと1秒遅れていたら……。",
+        "ja_body": "あの瞬間が何度も頭に浮かぶ。跳躍があと1秒遅れていたら……。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.shaken.2",
+        "normalized_key": "i keep replaying it. if i'd hopped a second later...",
+        "mood_tag": "surprised",
+        "en_body": "I keep replaying it. If I'd hopped a second later..."
+      },
+      "[surprised] That was close out there. Too close. My hands still won't stop.": {
+        "ja": "[surprised] さっきのは危なかった。危なすぎたよ。まだ手の震えが止まらないんだ。",
+        "ja_body": "さっきのは危なかった。危なすぎたよ。まだ手の震えが止まらないんだ。",
+        "category": "pilot_moods_greet",
+        "source_ref": "data/pilot_moods.json:lines.mood.shaken.0",
+        "normalized_key": "that was close out there. too close. my hands still won't stop.",
+        "mood_tag": "surprised",
+        "en_body": "That was close out there. Too close. My hands still won't stop."
+      }
+    },
+    "templates": [
+      {
+        "en": "Comms are down, {you}. Check your straps and your checklist.",
+        "ja": "通信が落ちているぞ、{you}。ハーネスとチェックリストを確認しろ。",
+        "en_body": "Comms are down, {you}. Check your straps and your checklist.",
+        "ja_body": "通信が落ちているぞ、{you}。ハーネスとチェックリストを確認しろ。",
+        "regex": "^Comms\\ are\\ down,\\ (?P<you>.+?)\\.\\ Check\\ your\\ straps\\ and\\ your\\ checklist\\.$",
+        "ja_template": "通信が落ちているぞ、{you}。ハーネスとチェックリストを確認しろ。",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s1.canned.1"
+      },
+      {
+        "en": "Relax, {you}. I'll leave you a couple.",
+        "ja": "落ち着けよ、{you}。二、三体は残しておいてやるさ。",
+        "en_body": "Relax, {you}. I'll leave you a couple.",
+        "ja_body": "落ち着けよ、{you}。二、三体は残しておいてやるさ。",
+        "regex": "^Relax,\\ (?P<you>.+?)\\.\\ I'll\\ leave\\ you\\ a\\ couple\\.$",
+        "ja_template": "落ち着けよ、{you}。二、三体は残しておいてやるさ。",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "characters_canned_greeting_fallback",
+        "source_ref": "data/characters.json:characters.s3.canned.3"
+      },
+      {
+        "en": "...Oh. {you}. Did you need something?",
+        "ja": "……ああ、{you}か。何か用があったのか？",
+        "en_body": "...Oh. {you}. Did you need something?",
+        "ja_body": "……ああ、{you}か。何か用があったのか？",
+        "regex": "^\\.\\.\\.Oh\\.\\ (?P<you>.+?)\\.\\ Did\\ you\\ need\\ something\\?$",
+        "ja_template": "……ああ、{you}か。何か用があったのか？",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.tsukikage.greet.0"
+      },
+      {
+        "en": "{you}! Tell me you brought food.",
+        "ja": "{you}！ 食料を持ってきたって言ってくれよ！",
+        "en_body": "{you}! Tell me you brought food.",
+        "ja_body": "{you}！ 食料を持ってきたって言ってくれよ！",
+        "regex": "^(?P<you>.+?)!\\ Tell\\ me\\ you\\ brought\\ food\\.$",
+        "ja_template": "{you}！ 食料を持ってきたって言ってくれよ！",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.hayabusa.greet.0"
+      },
+      {
+        "en": "{you}. Rested? Good. We'll need you sharp.",
+        "ja": "{you}。休めたか？ よし、お前の鋭い動きが必要になるぞ。",
+        "en_body": "{you}. Rested? Good. We'll need you sharp.",
+        "ja_body": "{you}。休めたか？ よし、お前の鋭い動きが必要になるぞ。",
+        "regex": "^(?P<you>.+?)\\.\\ Rested\\?\\ Good\\.\\ We'll\\ need\\ you\\ sharp\\.$",
+        "ja_template": "{you}。休めたか？ よし、お前の鋭い動きが必要になるぞ。",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "characters_greet",
+        "source_ref": "data/characters.json:characters.kagari.greet.0"
+      },
+      {
+        "en": "Are you busy? I thought we could {spot}.",
+        "ja": "今忙しい？ 一緒に{spot}でもと思って。",
+        "en_body": "Are you busy? I thought we could {spot}.",
+        "ja_body": "今忙しい？ 一緒に{spot}でもと思って。",
+        "regex": "^Are\\ you\\ busy\\?\\ I\\ thought\\ we\\ could\\ (?P<spot>.+?)\\.$",
+        "ja_template": "今忙しい？ 一緒に{spot}でもと思って。",
+        "placeholders": [
+          "{spot}"
+        ],
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd"
+      },
+      {
+        "en": "Come on. Let's {spot}.",
+        "ja": "ほら、一緒に{spot}しよう。",
+        "en_body": "Come on. Let's {spot}.",
+        "ja_body": "ほら、一緒に{spot}しよう。",
+        "regex": "^Come\\ on\\.\\ Let's\\ (?P<spot>.+?)\\.$",
+        "ja_template": "ほら、一緒に{spot}しよう。",
+        "placeholders": [
+          "{spot}"
+        ],
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd"
+      },
+      {
+        "en": "Did you hear? %s",
+        "ja": "聞いた？ %s",
+        "en_body": "Did you hear? %s",
+        "ja_body": "聞いた？ %s",
+        "regex": "^Did\\ you\\ hear\\?\\ (?P<arg0>.+?)$",
+        "ja_template": "聞いた？ {arg0}",
+        "placeholders": [
+          "%s"
+        ],
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd"
+      },
+      {
+        "en": "I keep thinking about %s.",
+        "ja": "%sのことがずっと頭から離れないんだ。",
+        "en_body": "I keep thinking about %s.",
+        "ja_body": "%sのことがずっと頭から離れないんだ。",
+        "regex": "^I\\ keep\\ thinking\\ about\\ (?P<arg0>.+?)\\.$",
+        "ja_template": "{arg0}のことがずっと頭から離れないんだ。",
+        "placeholders": [
+          "%s"
+        ],
+        "category": "lounge_approach_npc_opener",
+        "source_ref": "scripts/lounge_romance.gd"
+      },
+      {
+        "en": "{you}. I haven't forgotten. After the next sortie, alright?",
+        "ja": "{you}。忘れてないからな。次の出撃の後だ、いいな？",
+        "en_body": "{you}. I haven't forgotten. After the next sortie, alright?",
+        "ja_body": "{you}。忘れてないからな。次の出撃の後だ、いいな？",
+        "regex": "^(?P<you>.+?)\\.\\ I\\ haven't\\ forgotten\\.\\ After\\ the\\ next\\ sortie,\\ alright\\?$",
+        "ja_template": "{you}。忘れてないからな。次の出撃の後だ、いいな？",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.pending_greet.steady.0.0.1"
+      },
+      {
+        "en": "{you}. I was hoping you'd come by.",
+        "ja": "{you}。来てくれるんじゃないかと思ってたんだ。",
+        "en_body": "{you}. I was hoping you'd come by.",
+        "ja_body": "{you}。来てくれるんじゃないかと思ってたんだ。",
+        "regex": "^(?P<you>.+?)\\.\\ I\\ was\\ hoping\\ you'd\\ come\\ by\\.$",
+        "ja_template": "{you}。来てくれるんじゃないかと思ってたんだ。",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "romance_gen_greet",
+        "source_ref": "data/romance_gen.json:outcomes.dating_greet.steady.1.0.1"
+      },
+      {
+        "en": "{you}! Sit, sit. I saved you the good chair. It's a bad chair.",
+        "ja": "{you}！　座れ、座れ。特等席をとっておいたぞ。ボロい椅子だけどな。",
+        "en_body": "{you}! Sit, sit. I saved you the good chair. It's a bad chair.",
+        "ja_body": "{you}！　座れ、座れ。特等席をとっておいたぞ。ボロい椅子だけどな。",
+        "regex": "^(?P<you>.+?)!\\ Sit,\\ sit\\.\\ I\\ saved\\ you\\ the\\ good\\ chair\\.\\ It's\\ a\\ bad\\ chair\\.$",
+        "ja_template": "{you}！　座れ、座れ。特等席をとっておいたぞ。ボロい椅子だけどな。",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.hayabusa.close_greet.0.1"
+      },
+      {
+        "en": "{you}! You brought food? No? ...Fine, you can stay anyway.",
+        "ja": "{you}！　差し入れ持ってきた？　ないの？　……まあいい、ここにいていいよ。",
+        "en_body": "{you}! You brought food? No? ...Fine, you can stay anyway.",
+        "ja_body": "{you}！　差し入れ持ってきた？　ないの？　……まあいい、ここにいていいよ。",
+        "regex": "^(?P<you>.+?)!\\ You\\ brought\\ food\\?\\ No\\?\\ \\.\\.\\.Fine,\\ you\\ can\\ stay\\ anyway\\.$",
+        "ja_template": "{you}！　差し入れ持ってきた？　ないの？　……まあいい、ここにいていいよ。",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.hayabusa.dating_greet.0.1"
+      },
+      {
+        "en": "{you}. ...Every time, remember. That's the deal.",
+        "ja": "{you}。……毎回よ、忘れないで。それが約束だから。",
+        "en_body": "{you}. ...Every time, remember. That's the deal.",
+        "ja_body": "{you}。……毎回よ、忘れないで。それが約束だから。",
+        "regex": "^(?P<you>.+?)\\.\\ \\.\\.\\.Every\\ time,\\ remember\\.\\ That's\\ the\\ deal\\.$",
+        "ja_template": "{you}。……毎回よ、忘れないで。それが約束だから。",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.kagari.promised_greet.1.1"
+      },
+      {
+        "en": "{you}. ...I haven't forgotten. After the next sortie, alright?",
+        "ja": "{you}。……忘れてないよ。次の出撃の後で、ね？",
+        "en_body": "{you}. ...I haven't forgotten. After the next sortie, alright?",
+        "ja_body": "{you}。……忘れてないよ。次の出撃の後で、ね？",
+        "regex": "^(?P<you>.+?)\\.\\ \\.\\.\\.I\\ haven't\\ forgotten\\.\\ After\\ the\\ next\\ sortie,\\ alright\\?$",
+        "ja_template": "{you}。……忘れてないよ。次の出撃の後で、ね？",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.kagari.pending_greet.0.1"
+      },
+      {
+        "en": "{you}. ...I was hoping you'd come by.",
+        "ja": "{you}。……来てくれると思っていたわ。",
+        "en_body": "{you}. ...I was hoping you'd come by.",
+        "ja_body": "{you}。……来てくれると思っていたわ。",
+        "regex": "^(?P<you>.+?)\\.\\ \\.\\.\\.I\\ was\\ hoping\\ you'd\\ come\\ by\\.$",
+        "ja_template": "{you}。……来てくれると思っていたわ。",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.kagari.dating_greet.1.1"
+      },
+      {
+        "en": "{you}. ...Sit. Quietly, please. Just here.",
+        "ja": "{you}。……座って。静かにしてて。ただ、ここに。",
+        "en_body": "{you}. ...Sit. Quietly, please. Just here.",
+        "ja_body": "{you}。……座って。静かにしてて。ただ、ここに。",
+        "regex": "^(?P<you>.+?)\\.\\ \\.\\.\\.Sit\\.\\ Quietly,\\ please\\.\\ Just\\ here\\.$",
+        "ja_template": "{you}。……座って。静かにしてて。ただ、ここに。",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.tsukikage.close_greet.0.1"
+      },
+      {
+        "en": "{you}. Sit. ...I'm glad it's you I get to talk to.",
+        "ja": "{you}、座って。……話せる相手があなたでよかった。",
+        "en_body": "{you}. Sit. ...I'm glad it's you I get to talk to.",
+        "ja_body": "{you}、座って。……話せる相手があなたでよかった。",
+        "regex": "^(?P<you>.+?)\\.\\ Sit\\.\\ \\.\\.\\.I'm\\ glad\\ it's\\ you\\ I\\ get\\ to\\ talk\\ to\\.$",
+        "ja_template": "{you}、座って。……話せる相手があなたでよかった。",
+        "placeholders": [
+          "{you}"
+        ],
+        "category": "romance_zero_wing_greet",
+        "source_ref": "data/romance.json:characters.kagari.close_greet.0.1"
+      }
+    ]
+  },
+  "placeholder_expansions": {
+    "lounge_spot": {
+      "sit together on the sofa for a while": "ソファに並んでしばらく座る",
+      "watch whatever's on the TV together": "一緒にテレビでやっている番組を見る",
+      "play a hand of cards at the mess table": "食堂のテーブルでトランプを一勝負する",
+      "get some air outside the hangar doors": "格納庫の扉の外で少し風に当たる",
+      "sit by the jukebox and pick something that isn't the same song again": "ジュークボックスのそばに座り、いつもの曲以外を選ぶ"
+    }
+  }
+}

@@ -50,12 +50,12 @@ def _ensure_engram_poc_on_path(engram_root: Path) -> None:
 MOD_ID = "gamepack.ndiv.muvluv_ja"
 MODEL_ALIASES: tuple[str, ...] = ("ndiv_muvluv_ja", "ndiv-muvluv-ja")
 MOD_FOLDER_NAME = "ndiv_muvluv_ja.aimod"
-PACK_VERSION = "0.2.0-beta.1"
+PACK_VERSION = "0.2.0-beta.2"
 DISPLAY_NAME = "NDIV Muv-Luv Tactical World & Eishi Dialogue (JA)"
 
 LAUNCHER_UI_CONFIG: dict[str, Any] = {
     "schema_version": "1.0",
-    "window_title": "NDIV 日本語AI衛士会話ランチャー (v0.2.0-beta.1)",
+    "window_title": "NDIV 日本語AI衛士会話ランチャー (v0.2.0-beta.2)",
     "guide_text": "NDIVの「設定 ＞ AIチャット ＞ サービス：その他」へ以下をコピーしてください",
     "primary_model_id": "ndiv_muvluv_ja",
     "copy_rows": [
@@ -401,7 +401,7 @@ def build_ndiv_muvluv_aimod(
         cjk_rep = audit_cjk_purity(body, target_lang="ja")
         assert cjk_rep.clean, f"Simplified-CN found in {fname}: {cjk_rep}"
 
-    # Verify persona_rules.json exists & is CJK-clean
+    # Verify persona_rules.json & ndiv_en_ja_utterances.json exist & are CJK-clean
     rules_src = PACK_ROOT / "data" / "persona_rules.json"
     if not rules_src.is_file():
         raise FileNotFoundError(f"Missing persona_rules.json at '{rules_src}'")
@@ -409,6 +409,24 @@ def build_ndiv_muvluv_aimod(
     rules_cjk = audit_cjk_purity(rules_txt, target_lang="ja")
     assert rules_cjk.clean, f"Simplified-CN found in persona_rules.json: {rules_cjk}"
     json.loads(rules_txt)  # Validate JSON syntax
+
+    utterances_src = PACK_ROOT / "data" / "ndiv_en_ja_utterances.json"
+    if not utterances_src.is_file():
+        raise FileNotFoundError(f"Missing ndiv_en_ja_utterances.json at '{utterances_src}'")
+    utterances_txt = utterances_src.read_text(encoding="utf-8")
+    utterances_cjk = audit_cjk_purity(utterances_txt, target_lang="ja")
+    assert utterances_cjk.clean, f"Simplified-CN found in ndiv_en_ja_utterances.json: {utterances_cjk}"
+    utterances_obj = json.loads(utterances_txt)  # Validate JSON syntax
+
+    dialogue_bank_src = PACK_ROOT / "data" / "dialogue_bank.json"
+    if not dialogue_bank_src.is_file():
+        raise FileNotFoundError(
+            f"Missing dialogue_bank.json at '{dialogue_bank_src}'; run build_ndiv_dialogue_bank.py first."
+        )
+    dialogue_bank_txt = dialogue_bank_src.read_text(encoding="utf-8")
+    dialogue_bank_cjk = audit_cjk_purity(dialogue_bank_txt, target_lang="ja")
+    assert dialogue_bank_cjk.clean, f"Simplified-CN found in dialogue_bank.json: {dialogue_bank_cjk}"
+    dialogue_bank_obj = json.loads(dialogue_bank_txt)  # Validate JSON syntax
 
     with tempfile.TemporaryDirectory(prefix="ndiv_aimod_src_") as tmp:
         src_dir = Path(tmp)
@@ -430,8 +448,10 @@ def build_ndiv_muvluv_aimod(
             keywords=ACTIVATION_KEYWORDS,
         )
 
-    # Copy pure-data persona_rules.json and write pure-data launcher_ui.json inside .aimod
+    # Copy pure-data persona_rules.json, utterance_bridge.json, dialogue_bank.json, and write launcher_ui.json inside .aimod
     shutil.copy2(rules_src, target_dir / "persona_rules.json")
+    shutil.copy2(utterances_src, target_dir / "utterance_bridge.json")
+    shutil.copy2(dialogue_bank_src, target_dir / "dialogue_bank.json")
     launcher_ui_txt = json.dumps(LAUNCHER_UI_CONFIG, ensure_ascii=False, indent=2) + "\n"
     launcher_ui_cjk = audit_cjk_purity(launcher_ui_txt, target_lang="ja")
     assert launcher_ui_cjk.clean, f"Simplified-CN found in launcher_ui.json: {launcher_ui_cjk}"
@@ -490,13 +510,32 @@ def build_ndiv_muvluv_aimod(
 
     comps = dict(manifest.get("components") or {})
     comps["persona_rules"] = {"path": "persona_rules.json", "schema_version": "1.0"}
+    comps["utterance_bridge"] = {
+        "path": "utterance_bridge.json",
+        "schema_version": str(utterances_obj.get("schema_version") or "1.0"),
+        "total_entries": int((utterances_obj.get("summary") or {}).get("total_entries", 189)),
+    }
+    comps["dialogue_bank"] = {
+        "path": "dialogue_bank.json",
+        "mode": str(dialogue_bank_obj.get("default_mode") or "auto"),
+        "schema_version": str(dialogue_bank_obj.get("schema_version") or "1.0"),
+        "total_entries": int((dialogue_bank_obj.get("summary") or {}).get("total_entries", len(dialogue_bank_obj.get("entries") or []))),
+    }
     comps["launcher_ui"] = {"path": "launcher_ui.json", "schema_version": "1.0"}
     if bundled_lora_families:
+        from poc_b_socket.ov_lora_runtime import inspect_peft_lora_layers
+
+        detected_lora_layers = 4
+        for fam_name in bundled_lora_families:
+            lyrs = inspect_peft_lora_layers(target_dir / "adapters" / fam_name / "peft_lora.safetensors")
+            if len(lyrs) > detected_lora_layers:
+                detected_lora_layers = len(lyrs)
         comps["sidecar_lora"] = {
             "slot_role": "base_lang",
             "isolate_slots": True,
             "rank": 16,
-            "default_alpha": 0.70,
+            "lora_layers": detected_lora_layers,
+            "default_alpha": 0.55,
             "peft_filename": "peft_lora.safetensors",
             "supported_core_families": bundled_lora_families,
         }

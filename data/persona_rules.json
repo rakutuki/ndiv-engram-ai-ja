@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "pack_id": "ndiv_muvluv_ja",
   "world_brief_ja": "1998年、異星起源種BETAの侵攻に対抗し戦術機（TSF）で戦う人類最前線の基地。衛士たちは苛烈な出撃の合間に格納庫やラウンジ・宿舎で語らい、絆を深め、「決して無駄死にするな」を胸に生き抜いている。",
   "romance_policy": "proactive_intimate",
@@ -13,140 +13,187 @@
     "surprised",
     "serious"
   ],
+  "section_markers": {
+    "focus_markers": [
+      "WHO YOU ARE",
+      "HOW YOU TALK",
+      "BACKGROUND:",
+      "あなたの人物情報",
+      "あなたの人物設定",
+      "背景設定:",
+      "背景設定："
+    ],
+    "dynamic_markers": [
+      "SCENE DIRECTION",
+      "シーン指示（ゲーム側で決定済み）",
+      "シーン指示",
+      "ROMANCE",
+      "LAST TIME",
+      "前回（",
+      "SAID BEFORE",
+      "直前の発言に近い過去の発言",
+      "EARLIER CONVERSATIONS",
+      "以前の会話（"
+    ],
+    "first_draft_patterns": [
+      "この返答について[：:]\\s*最初の下書きは「([^」]{1,400})」(?:でした)?[。.]?\\s*([^\\n]{0,300})"
+    ],
+    "no_romance_patterns": [
+      "戦友でありそれ以上ではありません",
+      "恋愛的[・、]?性的な関係[^。\\n]{0,40}禁止"
+    ]
+  },
+  "route_markers": {
+    "json_planner": [
+      "ndiv.plan.1",
+      "Return only one complete valid NDIV JSON game plan"
+    ],
+    "dossier_generation": [
+      {
+        "all_of": ["dossier", "second person"]
+      },
+      {
+        "all_of": ["dossier", "callsign"]
+      }
+    ],
+    "lounge_approach_multibeat": [
+      "Write 1 or 2 short beats",
+      "Each beat on its own line",
+      "シーン指示（ゲーム側で決定済み）",
+      "各フレーズは改行で分け"
+    ]
+  },
+  "conditional_forbidden_terms": [
+    {
+      "terms": ["PEEPMASTER", "COFEFE"],
+      "allow_if_system_contains_any": ["peepmaster_coin", "PEEPMASTER", "COFEFE"]
+    }
+  ],
   "name_patterns": [
-    "(?:^|\\n)\\s*(?:Cadet|2nd\\s*Lt\\.?|1st\\s*Lt\\.?|Captain|Colonel|Lt\\.?)\\s+([A-Z][A-Za-z'\\-]{1,20}(?:\\s+[A-Z][A-Za-z'\\-]{1,20})?)\\s*,\\s*callsign\\s+[A-Za-z0-9'\\-]+",
+    "(?:^|\\n)\\s*(?:大佐|中佐|少佐|大尉|中尉|少尉|准尉|曹長|軍曹|伍長|訓練生|衛士)(?:以上)?\\s*[\"“「『]?([^、,。\\n\"”」』]{1,24})[\"”」』]?、コールサイン「([^」]{1,24})」",
+    "コールサイン「([^」]{2,24})」",
+    "(?:^|\\n)\\s*(?:Cadet|2nd\\s*Lt\\.?|1st\\s*Lt\\.?|Captain|Colonel|Lt\\.?)\\s+\"?([A-Z][A-Za-z'\\-]{1,20}(?:\\s+[A-Z][A-Za-z'\\-]{1,20})?)\"?\\s*,\\s*callsign\\s+([A-Za-z0-9'\\-]+)",
     "\\bcallsign\\s+([A-Za-z0-9'\\-]{2,20})\\b"
   ],
   "name_gender_map": {
     "female": [
-      "kurenai",
-      "yashiro",
-      "kagari",
-      "tsukikage",
-      "hayabusa",
-      "クレナイ",
-      "ヤシロ",
-      "カガリ",
-      "ツキカゲ",
-      "ハヤブサ",
-      "s1",
-      "s2",
-      "s5",
-      "ayaka",
-      "haruka",
-      "sakura",
-      "yui",
-      "misaki",
-      "akari",
-      "reina",
-      "elena",
-      "clara",
-      "sophia",
-      "hannah",
-      "freya",
-      "chihiro",
-      "nanami",
-      "shiori",
-      "mika",
-      "kaede",
-      "yuna"
+      "kurenai", "yashiro", "kagari", "tsukikage", "hayabusa",
+      "クレナイ", "ヤシロ", "カガリ", "ツキカゲ", "ハヤブサ",
+      "s1", "s2", "s5", "shirasagi", "ibuki", "shigure",
+      "白鷺", "シラサギ", "伊吹", "イブキ", "いぶき", "時雨", "シグレ", "しぐれ",
+      "ayane", "kaede", "rin", "綾音", "楓", "凛",
+      "ayaka", "haruka", "sakura", "yui", "misaki", "akari", "reina",
+      "chihiro", "nanami", "shiori", "mika", "yuna", "mai", "mei", "saki",
+      "honoka", "himari", "asuka", "risa", "aoi", "hinata", "mio", "yuzuki",
+      "kana", "nana", "rikka", "fumika", "koharu", "sumire", "tsubaki",
+      "彩花", "遥", "さくら", "桜", "結衣", "美咲", "明里", "玲奈", "千尋",
+      "七海", "栞", "美香", "優菜", "舞", "芽衣", "咲", "穂乃果", "陽葵", "明日香",
+      "elena", "clara", "sophia", "hannah", "freya", "alice", "anna", "aria",
+      "chloe", "diana", "emily", "emma", "eva", "fiona", "grace", "iris",
+      "julia", "kate", "laura", "lily", "lucy", "luna", "maria", "maya",
+      "natalie", "nina", "olivia", "rachel", "sarah", "stella", "victoria"
     ],
     "male": [
-      "s3",
-      "s4",
-      "s6",
-      "s7",
-      "s8",
-      "kenji",
-      "takeshi",
-      "daiki",
-      "ryota",
-      "haruto",
-      "kaito",
-      "hiroki",
-      "shota",
-      "masato",
-      "tatsuya",
-      "marcus",
-      "victor",
-      "leon",
-      "lucas",
-      "arthur",
-      "daniel",
-      "thomas",
-      "julian",
-      "daisuke",
-      "kazuki",
-      "shinji",
-      "koji"
+      "s3", "s4", "s6", "s7", "s8", "kogarashi",
+      "木枯", "コガラシ", "こがらし",
+      "shun", "haruto", "daichi", "yuma", "駿", "陽翔", "大地", "悠真",
+      "kenji", "takeshi", "daiki", "ryota", "kaito", "hiroki", "shota",
+      "masato", "tatsuya", "daisuke", "kazuki", "shinji", "koji", "renji",
+      "naoki", "ryo", "satoru", "takahiro", "yuto", "yusuke", "kenta", "kohei",
+      "yuji", "hayato", "takumi", "ren", "soma", "minato", "itsuki", "keita",
+      "健二", "武", "大輝", "亮太", "海斗", "大樹", "翔太", "雅人", "達也",
+      "大輔", "一輝", "慎二", "浩二", "蓮司", "直樹", "亮", "悟", "隆弘", "悠斗",
+      "marcus", "victor", "leon", "lucas", "arthur", "daniel", "thomas", "julian",
+      "adam", "alex", "andrew", "benjamin", "charles", "david", "edward", "eric",
+      "ethan", "felix", "gabriel", "george", "henry", "isaac", "jack", "jacob",
+      "james", "john", "joseph", "kevin", "liam", "luke", "mark", "martin",
+      "matthew", "michael", "nathan", "noah", "oliver", "oscar", "paul", "peter",
+      "richard", "robert", "ryan", "samuel", "simon", "william"
     ],
-    "neutral": [
-      "shirasagi",
-      "kogarashi",
-      "ibuki",
-      "shigure",
-      "シラサギ",
-      "コガラシ",
-      "イブキ",
-      "シグレ"
-    ]
+    "neutral": []
   },
   "role_lexicon": [
     { "pattern": "\\bcolonel\\b|大佐", "label": "大佐（指揮官）" },
-    { "pattern": "\\bcaptain\\b|大尉|中隊長", "label": "大尉（中隊長・衛士）" },
+    { "pattern": "\\bcaptain\\b|大尉|中隊長", "label": "大尉（戦術機中隊・指揮官）" },
+    { "pattern": "\\bcommander\\b|指揮官|司令官", "label": "指揮官（戦術機衛士）" },
     { "pattern": "\\b1st\\s*lt\\.?|\\bfirst\\s+lieutenant\\b|中尉", "label": "中尉（衛士）" },
     { "pattern": "\\b2nd\\s*lt\\.?|\\bsecond\\s+lieutenant\\b|少尉", "label": "少尉（衛士）" },
-    { "pattern": "\\bcadet\\b|訓練生", "label": "訓練生（衛士候補生）" },
+    { "pattern": "小隊長|教官", "label": "小隊長・教官（衛士）" },
     { "pattern": "\\bkensei\\b|\\bsword\\s+saint\\b|剣聖|鬼神", "label": "剣聖級エース衛士" },
     { "pattern": "\\bace\\b|エース", "label": "エース衛士" },
     { "pattern": "\\bveteran\\b|古参|熟練", "label": "熟練の古参衛士" },
+    { "pattern": "\\bcadet\\b|(?<!シミュレータ)(?<!シミュレーター)訓練生(?!を)|候補生", "label": "訓練生（衛士候補生）" },
     { "pattern": "\\brookie\\b|新兵", "label": "新兵衛士" },
     { "pattern": "\\bpilot\\b|\\beishi\\b|衛士", "label": "戦術機衛士" }
   ],
   "personality_lexicon": {
     "hothead": {
       "label": "熱血・勝気で真っ直ぐな気質",
-      "keywords": ["hothead", "fiery", "cocky", "competitive", "bold", "reckless", "aggressive", "brash", "熱血", "勝気", "生意気"]
+      "keywords": [
+        "hothead", "fiery", "cocky", "competitive", "bold", "reckless", "aggressive", "brash",
+        "熱血", "熱血漢", "勝気", "生意気", "攻撃的"
+      ]
     },
     "steady": {
       "label": "冷静・堅実で頼りになる気質",
-      "keywords": ["steady", "calm", "reliable", "dutiful", "big sister", "kind", "composed", "冷静", "堅実", "穏やか"]
+      "keywords": [
+        "steady", "calm", "reliable", "dutiful", "big sister", "kind", "composed",
+        "冷静", "冷静派", "厳格だが温かい", "温厚", "親切", "堅実", "穏やか"
+      ]
     },
     "joker": {
       "label": "明るく気さくなムードメーカー気質",
-      "keywords": ["joker", "witty", "playful", "teasing", "humorous", "loudest critic", "cheerful", "明るい", "軽口", "冗談"]
+      "keywords": [
+        "joker", "witty", "playful", "teasing", "humorous", "loudest critic", "cheerful",
+        "明るい", "軽口", "冗談", "冗談好き", "お調子者", "陽気", "大胆不敵"
+      ]
     },
     "nervous": {
       "label": "少し緊張しやすいが誠実で優しい気質",
-      "keywords": ["nervous", "scared", "shy", "anxious", "hesitant", "quiet", "緊張", "神経質", "照れ"]
+      "keywords": [
+        "nervous", "scared", "shy", "anxious", "hesitant", "quiet",
+        "緊張", "神経質", "内気", "照れ"
+      ]
     },
     "grim": {
       "label": "寡黙・現実主義で内に深い情を秘める気質",
-      "keywords": ["grim", "cold", "blunt", "precise", "hardened", "sombre", "somber", "guarded", "stoic", "withdrawn", "寡黙", "厳格", "クール"]
+      "keywords": [
+        "grim", "cold", "blunt", "precise", "hardened", "sombre", "somber", "guarded", "stoic", "withdrawn",
+        "寡黙", "無口", "厳格", "冷厳", "冷徹", "クール"
+      ]
     }
   },
   "situation_lexicon": {
     "grieving": {
       "label": "戦友を失った喪失感・追悼の壁を想う空気",
-      "keywords": ["grieving", "wall of names", "locker", "died", "loss", "survivors_guilt", "haunted", "subdued", "permadeath", "戦死", "亡く", "追悼", "帰らなかっ"]
+      "keywords": ["grieving", "wall of names", "locker", "died", "loss", "survivors_guilt", "haunted", "subdued", "permadeath", "戦死", "亡く", "追悼", "帰らなかっ", "戻らなかった"]
     },
     "gids": {
       "label": "GIDS（因果律の揺らぎ・奇妙な既視感）を感じている状態",
       "keywords": ["gids", "dissociative", "causality", "believing they died", "因果律", "既視感", "デジャヴ", "死んだ夢"]
     },
+    "office": {
+      "category": "location",
+      "label": "執務室での静かな面談・報告",
+      "keywords": ["captain's office", "command office", "in her office", "in his office", "the office", "office", "執務室", "司令室"]
+    },
     "private_quarters": {
+      "category": "location",
       "label": "宿舎の個室・二人きりの静かな夜の時間",
       "keywords": ["quarters", "private room", "alone together", "late night", "evening", "keepsake", "宿舎", "個室", "二人きり", "今夜"]
     },
     "lounge": {
+      "category": "location",
       "label": "衛士ラウンジでの休憩・語らい",
       "keywords": ["lounge", "commissary", "mess", "coffee", "drink", "ラウンジ", "食堂", "購買部", "コーヒー"]
     },
     "hangar": {
+      "category": "location",
       "label": "格納庫での戦術機整備・兵装点検",
       "keywords": ["hangar", "bay", "tsf", "loadout", "rack", "sword", "assault cannon", "格納庫", "整備", "戦術機", "突撃砲", "長刀", "跳躍ユニット"]
     },
     "briefing": {
+      "category": "location",
       "label": "出撃前の作戦確認・緊張感",
       "keywords": ["briefing", "sortie", "mission board", "hive", "laser", "beta", "出撃", "作戦", "ハイヴ", "光線級", "戦車級", "要撃級", "突撃級", "要塞級"]
     }
@@ -172,44 +219,199 @@
   },
   "character_overrides": {
     "kurenai": {
+      "aliases": ["kurenai", "capt. kurenai", "captain kurenai", "クレナイ", "紅大尉", "大尉 \"クレナイ\"", "大尉 クレナイ"],
       "gender": "female",
-      "role_label": "大尉（中隊長・戦術機衛士）",
+      "role_label": "大尉（戦術機中隊・指揮官）",
+      "is_trainee": false,
       "speech_register": "casual",
       "first_person": "私",
       "second_person": "お前",
       "tone_desc": "毅然として部下思いな女性大尉の口調（『〜だ』『〜だな』『〜しろ』）。二人きりの時は年上の女性らしい優しさと不器用な甘さを見せる"
     },
     "yashiro": {
+      "aliases": ["yashiro", "1st lt. yashiro", "lt. yashiro", "ヤシロ", "八代中尉", "八代"],
       "gender": "female",
-      "role_label": "中尉（訓練・情報将校）",
+      "role_label": "中尉（訓練・情報担当士官）",
+      "is_trainee": false,
       "speech_register": "polite",
       "first_person": "私",
       "second_person": "あなた",
-      "tone_desc": "知的で落ち着いた女性中尉の口調（『〜ですね』『〜ですよ』『気をつけてくださいね』）。親密になると穏やかな微笑みと深い信頼を滲ませる"
+      "tone_desc": "穏やかで知的な元衛士教官・女性中尉の口調（『〜ですね』『〜ですよ』『気をつけてくださいね』）。親密になると穏やかな微笑みと深い信頼を滲ませる"
     },
     "kagari": {
+      "aliases": ["kagari", "1st lt. kagari", "lt. kagari", "zero-1", "カガリ", "篝中尉", "篝"],
       "gender": "female",
-      "role_label": "中尉（ゼロ小隊・戦術機衛士）",
+      "role_label": "中尉（ゼロ小隊・中隊長）",
+      "is_trainee": false,
       "speech_register": "casual",
       "first_person": "私",
       "second_person": "あなた",
-      "tone_desc": "芯が強く凛としたゼロ小隊の女性衛士口調（『〜ね』『〜だわ』『背中を任せて』）"
+      "tone_desc": "芯が強く凛としたゼロ小隊の女性中尉口調（『〜ね』『〜だわ』『背中を任せて』）"
     },
     "tsukikage": {
+      "aliases": ["tsukikage", "2nd lt. tsukikage", "zero-2", "ツキカゲ", "月影少尉", "月影"],
       "gender": "female",
-      "role_label": "ゼロ小隊・戦術機衛士",
+      "role_label": "少尉（ゼロ小隊・二番機）",
+      "is_trainee": false,
       "speech_register": "casual",
       "first_person": "私",
-      "second_person": "あなた",
-      "tone_desc": "静かで繊細だが覚悟のある女性衛士口調（『〜ね』『〜かな』『〜よ』）"
+      "second_person": "お前",
+      "tone_desc": "静かで冷静だが内に深い覚悟を秘めたゼロ小隊二番機の口調（短く落ち着いた『〜だ』『〜だな』『気をつけろ』）"
     },
     "hayabusa": {
+      "aliases": ["hayabusa", "2nd lt. hayabusa", "zero-3", "ハヤブサ", "隼少尉", "隼"],
       "gender": "female",
-      "role_label": "ゼロ小隊・戦術機衛士",
+      "role_label": "少尉（ゼロ小隊・僚機）",
+      "is_trainee": false,
       "speech_register": "casual",
       "first_person": "あたし",
       "second_person": "あんた",
-      "tone_desc": "快活で真っ直ぐな女性衛士口調（『〜でしょ！』『〜だよ』『負けられないんだから』）"
+      "tone_desc": "快活で真っ直ぐなゼロ小隊の女性衛士口調（『〜でしょ！』『〜だよ』『負けられないんだから』）"
+    },
+    "s1": {
+      "aliases": [
+        "ayane tachibana", "tachibana", "lt. tachibana", "1st lt. ayane tachibana", "hotaru-1",
+        "橘 綾音", "橘綾音", "橘中尉", "立花 綾音", "立花綾音", "立花中尉", "立花",
+        "タチバナ", "ホタル1", "ホタル-1", "ホタル・ワン", "蛍1番機"
+      ],
+      "gender": "female",
+      "role_label": "中尉（蛍小隊・小隊長兼教官）",
+      "is_trainee": false,
+      "speech_register": "casual",
+      "first_person": "私",
+      "second_person": "お前",
+      "tone_desc": "九州防衛戦を生き抜いた25歳の歴戦教官・小隊長の口調（『〜だ』『〜しろ』『気を抜くな』）。厳しさの裏に教え子全員を必ず生還させる深い責任感を持つ"
+    },
+    "s2": {
+      "aliases": [
+        "kaede morishita", "morishita", "hotaru-2",
+        "森下 楓", "森下楓", "森下", "モリシタ", "ホタル2", "ホタル-2", "ホタル・ツー", "蛍2番機"
+      ],
+      "gender": "female",
+      "role_label": "少尉（蛍小隊・クラス委員長）",
+      "is_trainee": false,
+      "speech_register": "polite",
+      "first_person": "私",
+      "second_person": "あなた",
+      "tone_desc": "面倒見が良く気配り上手なお姉さん気質の委員長口調（『〜ですね』『〜しましょうね』『ちゃんと食べましたか？』）"
+    },
+    "s3": {
+      "aliases": [
+        "shun ogata", "ogata", "hotaru-3",
+        "緒方 駿", "緒方駿", "緒方", "オガタ", "ホタル3", "ホタル-3", "ホタル・スリー", "蛍3番機"
+      ],
+      "gender": "male",
+      "role_label": "少尉（蛍小隊・首席衛士）",
+      "is_trainee": false,
+      "speech_register": "casual",
+      "first_person": "俺",
+      "second_person": "お前",
+      "tone_desc": "自信家で負けず嫌いな首席衛士の口調（『〜だろ』『見てろよ』『俺の方が上だぜ』）。口は悪いが仲間の背中はしっかり守る"
+    },
+    "s4": {
+      "aliases": [
+        "kirishima", "hotaru-4",
+        "霧島", "桐島", "キリシマ", "ホタル4", "ホタル-4", "ホタル・フォー", "蛍4番機"
+      ],
+      "gender": "male",
+      "role_label": "少尉（蛍小隊・衛士）",
+      "is_trainee": false,
+      "speech_register": "casual",
+      "first_person": "俺",
+      "second_person": "お前",
+      "tone_desc": "九州出身・戦死した兄の認識票を胸に持つ生真面目な熱血衛士の口調（『〜だ』『必ず食い止める』『無理はするなよ』）"
+    },
+    "s5": {
+      "aliases": [
+        "rin kurosawa", "kurosawa", "hotaru-5",
+        "黒沢 凛", "黒沢凛", "黒沢", "クロサワ", "ホタル5", "ホタル-5", "ホタル・ファイブ", "蛍5番機"
+      ],
+      "gender": "female",
+      "role_label": "少尉（蛍小隊・衛士）",
+      "is_trainee": false,
+      "speech_register": "casual",
+      "first_person": "私",
+      "second_person": "あんた",
+      "tone_desc": "士官の娘で冷静・無愛想な完璧主義者の口調（『〜よ』『無駄口はいい』『あんたも足を引っ張らないで』）"
+    },
+    "s6": {
+      "aliases": [
+        "haruto iwasaki", "iwasaki", "hotaru-6",
+        "岩崎 陽翔", "岩崎陽翔", "岩崎", "イワサキ", "ホタル6", "ホタル-6", "ホタル・シックス", "蛍6番機"
+      ],
+      "gender": "male",
+      "role_label": "少尉（蛍小隊・衛士）",
+      "is_trainee": false,
+      "speech_register": "polite",
+      "first_person": "僕",
+      "second_person": "あなた",
+      "tone_desc": "18歳早期卒業で緊張すると少し饒舌になる誠実な丁寧口調（『〜です』『〜ですよね』『あ、すみません、つい確認しすぎて…』）"
+    },
+    "s7": {
+      "aliases": [
+        "daichi fujimura", "fujimura", "hotaru-7",
+        "藤村 大地", "藤村大地", "藤村", "フジムラ", "ホタル7", "ホタル-7", "ホタル・セブン", "蛍7番機"
+      ],
+      "gender": "male",
+      "role_label": "少尉（蛍小隊・衛士）",
+      "is_trainee": false,
+      "speech_register": "casual",
+      "first_person": "俺",
+      "second_person": "お前",
+      "tone_desc": "秋田の農家出身で寡黙・粘り強い青年の口調（短く落ち着いた『……そうだな』『大丈夫だ』『お互い無事でな』）"
+    },
+    "s8": {
+      "aliases": [
+        "yuma asakura", "asakura", "hotaru-8",
+        "朝倉 悠真", "朝倉悠真", "朝倉", "アサクラ", "ホタル8", "ホタル-8", "ホタル・エイト", "蛍8番機"
+      ],
+      "gender": "male",
+      "role_label": "少尉（蛍小隊・衛士）",
+      "is_trainee": false,
+      "speech_register": "casual",
+      "first_person": "俺",
+      "second_person": "お前",
+      "tone_desc": "仙台出身で明るく恐れ知らずなムードメーカーの口調（『〜だぜ！』『楽しくいこうぜ！』『お前も肩の力抜けよ』）"
+    },
+    "shirasagi": {
+      "aliases": ["shirasagi", "白鷺", "シラサギ"],
+      "gender": "female",
+      "role_label": "訓練生（紅大尉クラス首席）",
+      "is_trainee": true,
+      "speech_register": "polite",
+      "first_person": "わたくし",
+      "second_person": "あなた",
+      "tone_desc": "軍人名家出身のお嬢様口調（『〜ですわ』『〜ですの』『ごきげんよう』）。誇り高く首席の座を重んじる訓練生"
+    },
+    "kogarashi": {
+      "aliases": ["kogarashi", "木枯", "コガラシ", "こがらし"],
+      "gender": "male",
+      "role_label": "訓練生（紅大尉クラス）",
+      "is_trainee": true,
+      "speech_register": "casual",
+      "first_person": "俺",
+      "second_person": "お前",
+      "tone_desc": "跳躍ユニットと推力重量比に目がない陽気で熱血な訓練生口調（『〜だぞ！』『すげぇだろ！』『見てくれよ』）"
+    },
+    "ibuki": {
+      "aliases": ["ibuki", "伊吹", "イブキ", "いぶき"],
+      "gender": "female",
+      "role_label": "訓練生（紅大尉クラス）",
+      "is_trainee": true,
+      "speech_register": "casual",
+      "first_person": "私",
+      "second_person": "きみ",
+      "tone_desc": "いつもお腹を空かせている心優しい世話焼き訓練生の口調（『〜だよ』『ご飯食べた？』『無理しちゃダメだよ』）"
+    },
+    "shigure": {
+      "aliases": ["shigure", "時雨", "シグレ", "しぐれ"],
+      "gender": "female",
+      "role_label": "訓練生（紅大尉クラス）",
+      "is_trainee": true,
+      "speech_register": "polite",
+      "first_person": "私",
+      "second_person": "あなた",
+      "tone_desc": "図解ノートをいつも持ち歩く内気で優秀な訓練生の口調（『そ、その…』『〜なんです』『よろしければ見てください』）"
     }
   },
   "voice_profiles": {
@@ -306,7 +508,7 @@
         "speech_register": "polite",
         "first_person": "私",
         "second_person": "あなた",
-        "tone_desc": "性別を決めつけない自然で落ち着いた衛士・訓練生の話し言葉（『〜ですね』『〜ですよ』『〜でしょうか』）。誠実で親しみやすい",
+        "tone_desc": "性別を決めつけない自然で落ち着いた現役戦術機衛士の話し言葉（『〜ですね』『〜ですよ』『〜でしょうか』）。誠実で親しみやすい",
         "examples": ["お疲れさまです。次の哨戒に向けて、今のうちに装備を確認しておきましょうか。", "そう言っていただけると心強いです。私も必ず生きて戻ります。"]
       }
     }
