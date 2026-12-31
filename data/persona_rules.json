@@ -70,9 +70,10 @@
     }
   ],
   "name_patterns": [
-    "(?:^|\\n)\\s*(?:大佐|中佐|少佐|大尉|中尉|少尉|准尉|曹長|軍曹|伍長|訓練生|衛士)(?:以上)?\\s*[\"“「『]?([^、,。\\n\"”」』]{1,24})[\"”」』]?、コールサイン「([^」]{1,24})」",
+    "(?:^|\\n)\\s*(?:大佐|中佐|少佐|大尉|中尉|少尉|准尉|曹長|軍曹|伍長|訓練生|衛士|二番機|中隊二番機|僚機|中隊長|小隊長|教官|新兵|古参|エース|戦術機中隊|蛍小隊|紅大尉クラス・訓練生)(?:以上)?\\s*[\"“「『]?([^、,。\\n\"”」』]{1,24})[\"”」』]?、コールサイン「([^」]{1,24})」",
+    "(?:^|\\n)\\s*[\"“「『]?([^、,。\\n\"”」』]{2,24})[\"”」』]?、コールサイン「([^」]{1,24})」",
     "コールサイン「([^」]{2,24})」",
-    "(?:^|\\n)\\s*(?:Cadet|2nd\\s*Lt\\.?|1st\\s*Lt\\.?|Captain|Colonel|Lt\\.?)\\s+\"?([A-Z][A-Za-z'\\-]{1,20}(?:\\s+[A-Z][A-Za-z'\\-]{1,20})?)\"?\\s*,\\s*callsign\\s+([A-Za-z0-9'\\-]+)",
+    "(?:^|\\n)\\s*(?:Cadet|2nd\\s*Lt\\.?|1st\\s*Lt\\.?|Captain|Colonel|Lt\\.?|Second|Wingman|Wing\\s+leader|Flight\\s+lead|TSF\\s+wing|Instructor)\\s+\"?([A-Z][A-Za-z'\\-]{1,20}(?:\\s+[A-Z][A-Za-z'\\-]{1,20})?)\"?\\s*,\\s*callsign\\s+([A-Za-z0-9'\\-]+)",
     "\\bcallsign\\s+([A-Za-z0-9'\\-]{2,20})\\b"
   ],
   "name_gender_map": {
@@ -239,7 +240,7 @@
       "tone_desc": "穏やかで知的な元衛士教官・女性中尉の口調（『〜ですね』『〜ですよ』『気をつけてくださいね』）。親密になると穏やかな微笑みと深い信頼を滲ませる"
     },
     "kagari": {
-      "aliases": ["kagari", "1st lt. kagari", "lt. kagari", "zero-1", "カガリ", "篝中尉", "篝"],
+      "aliases": ["kagari", "1st lt. kagari", "lt. kagari", "zero-1", "zero 1", "ゼロ1", "ゼロ-1", "カガリ", "篝中尉", "篝"],
       "gender": "female",
       "role_label": "中尉（ゼロ小隊・中隊長）",
       "is_trainee": false,
@@ -249,7 +250,7 @@
       "tone_desc": "芯が強く凛としたゼロ小隊の女性中尉口調（『〜ね』『〜だわ』『背中を任せて』）"
     },
     "tsukikage": {
-      "aliases": ["tsukikage", "2nd lt. tsukikage", "zero-2", "ツキカゲ", "月影少尉", "月影"],
+      "aliases": ["tsukikage", "2nd lt. tsukikage", "zero-2", "zero 2", "ゼロ2", "ゼロ-2", "ツキカゲ", "月影少尉", "月影"],
       "gender": "female",
       "role_label": "少尉（ゼロ小隊・二番機）",
       "is_trainee": false,
@@ -259,7 +260,7 @@
       "tone_desc": "静かで冷静だが内に深い覚悟を秘めたゼロ小隊二番機の口調（短く落ち着いた『〜だ』『〜だな』『気をつけろ』）"
     },
     "hayabusa": {
-      "aliases": ["hayabusa", "2nd lt. hayabusa", "zero-3", "ハヤブサ", "隼少尉", "隼"],
+      "aliases": ["hayabusa", "2nd lt. hayabusa", "zero-3", "zero 3", "ゼロ3", "ゼロ-3", "ハヤブサ", "隼少尉", "隼"],
       "gender": "female",
       "role_label": "少尉（ゼロ小隊・僚機）",
       "is_trainee": false,
@@ -270,9 +271,9 @@
     },
     "s1": {
       "aliases": [
-        "ayane tachibana", "tachibana", "lt. tachibana", "1st lt. ayane tachibana", "hotaru-1",
-        "橘 綾音", "橘綾音", "橘中尉", "立花 綾音", "立花綾音", "立花中尉", "立花",
-        "タチバナ", "ホタル1", "ホタル-1", "ホタル・ワン", "蛍1番機"
+        "ayane tachibana", "tachibana", "lt. tachibana", "1st lt. ayane tachibana", "capt. ayane tachibana", "hotaru-1", "hotaru 1",
+        "橘 綾音", "橘綾音", "橘中尉", "橘 綾音 大尉", "立花 綾音", "立花綾音", "立花中尉", "立花",
+        "タチバナ", "ホタル1", "ホタル 1", "ホタル-1", "ホタル・ワン", "蛍1番機"
       ],
       "gender": "female",
       "role_label": "中尉（蛍小隊・小隊長兼教官）",
@@ -284,8 +285,8 @@
     },
     "s2": {
       "aliases": [
-        "kaede morishita", "morishita", "hotaru-2",
-        "森下 楓", "森下楓", "森下", "モリシタ", "ホタル2", "ホタル-2", "ホタル・ツー", "蛍2番機"
+        "kaede morishita", "2lt. kaede morishita", "morishita", "hotaru-2", "hotaru 2",
+        "森下 楓", "森下楓", "森下 楓 少尉", "森下", "モリシタ", "ホタル2", "ホタル 2", "ホタル-2", "ホタル・ツー", "蛍2番機"
       ],
       "gender": "female",
       "role_label": "少尉（蛍小隊・クラス委員長）",
@@ -297,8 +298,8 @@
     },
     "s3": {
       "aliases": [
-        "shun ogata", "ogata", "hotaru-3",
-        "緒方 駿", "緒方駿", "緒方", "オガタ", "ホタル3", "ホタル-3", "ホタル・スリー", "蛍3番機"
+        "shun ogata", "2lt. shun ogata", "ogata", "hotaru-3", "hotaru 3",
+        "緒方 駿", "緒方駿", "緒方 俊", "緒方俊", "緒方 俊 少尉", "緒方", "オガタ", "ホタル3", "ホタル 3", "ホタル-3", "ホタル・スリー", "蛍3番機"
       ],
       "gender": "male",
       "role_label": "少尉（蛍小隊・首席衛士）",
@@ -310,8 +311,8 @@
     },
     "s4": {
       "aliases": [
-        "kirishima", "hotaru-4",
-        "霧島", "桐島", "キリシマ", "ホタル4", "ホタル-4", "ホタル・フォー", "蛍4番機"
+        "yuma kirishima", "2lt. yuma kirishima", "kirishima", "hotaru-4", "hotaru 4",
+        "霧島 悠真", "霧島悠真", "霧島 悠真 少尉", "霧島", "桐島", "キリシマ", "ホタル4", "ホタル 4", "ホタル-4", "ホタル・フォー", "蛍4番機"
       ],
       "gender": "male",
       "role_label": "少尉（蛍小隊・衛士）",
@@ -323,8 +324,8 @@
     },
     "s5": {
       "aliases": [
-        "rin kurosawa", "kurosawa", "hotaru-5",
-        "黒沢 凛", "黒沢凛", "黒沢", "クロサワ", "ホタル5", "ホタル-5", "ホタル・ファイブ", "蛍5番機"
+        "rin kurosawa", "2lt. rin kurosawa", "kurosawa", "hotaru-5", "hotaru 5",
+        "黒沢 凛", "黒沢凛", "黒沢 凛 少尉", "黒沢", "クロサワ", "ホタル5", "ホタル 5", "ホタル-5", "ホタル・ファイブ", "蛍5番機"
       ],
       "gender": "female",
       "role_label": "少尉（蛍小隊・衛士）",
@@ -336,8 +337,8 @@
     },
     "s6": {
       "aliases": [
-        "haruto iwasaki", "iwasaki", "hotaru-6",
-        "岩崎 陽翔", "岩崎陽翔", "岩崎", "イワサキ", "ホタル6", "ホタル-6", "ホタル・シックス", "蛍6番機"
+        "haruto iwasaki", "2lt. haruto iwasaki", "iwasaki", "hotaru-6", "hotaru 6",
+        "岩崎 陽翔", "岩崎陽翔", "岩崎 陽翔 少尉", "岩崎 春人", "岩崎春人", "岩崎", "イワサキ", "ホタル6", "ホタル 6", "ホタル-6", "ホタル・シックス", "蛍6番機"
       ],
       "gender": "male",
       "role_label": "少尉（蛍小隊・衛士）",
@@ -349,8 +350,8 @@
     },
     "s7": {
       "aliases": [
-        "daichi fujimura", "fujimura", "hotaru-7",
-        "藤村 大地", "藤村大地", "藤村", "フジムラ", "ホタル7", "ホタル-7", "ホタル・セブン", "蛍7番機"
+        "daichi fujimura", "2lt. daichi fujimura", "fujimura", "hotaru-7", "hotaru 7",
+        "藤村 大地", "藤村大地", "藤村 大地 少尉", "藤村", "フジムラ", "ホタル7", "ホタル 7", "ホタル-7", "ホタル・セブン", "蛍7番機"
       ],
       "gender": "male",
       "role_label": "少尉（蛍小隊・衛士）",
@@ -362,8 +363,8 @@
     },
     "s8": {
       "aliases": [
-        "yuma asakura", "asakura", "hotaru-8",
-        "朝倉 悠真", "朝倉悠真", "朝倉", "アサクラ", "ホタル8", "ホタル-8", "ホタル・エイト", "蛍8番機"
+        "hinata asakura", "2lt. hinata asakura", "yuma asakura", "asakura", "hotaru-8", "hotaru 8",
+        "朝倉 日向", "朝倉日向", "朝倉 日向 少尉", "朝倉 悠真", "朝倉悠真", "朝倉", "アサクラ", "ホタル8", "ホタル 8", "ホタル-8", "ホタル・エイト", "蛍8番機"
       ],
       "gender": "male",
       "role_label": "少尉（蛍小隊・衛士）",

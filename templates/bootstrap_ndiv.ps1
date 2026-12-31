@@ -1,4 +1,4 @@
-﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.2.0-beta.2)
+﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.2.0-beta.3)
 # Saved as UTF-8 with BOM + CRLF so Windows PowerShell 5.1 renders Japanese cleanly
 # while pure-ASCII CRLF .bat trampolines avoid cmd.exe UTF-8 byte-seek corruption.
 
@@ -8,8 +8,8 @@ try {
     [Console]::InputEncoding  = [System.Text.UTF8Encoding]::new($false)
 } catch {}
 
-$PACK_VER = "v0.2.0-beta.2"
-$REQUIRED_ENGRAM_TAG = "v0.12.0"
+$PACK_VER = "v0.2.0-beta.3"
+$REQUIRED_ENGRAM_TAG = "v0.12.1"
 $ENGRAM_ARCHIVE_URL = "https://github.com/rakutuki/engram-kernel-ai/archive/refs/tags/$REQUIRED_ENGRAM_TAG.tar.gz"
 $PACK_RELEASE_ZIP_URL = "https://github.com/rakutuki/ndiv-engram-ai-ja/releases/download/$PACK_VER/NDIV_Engram_MuvLuv_JA_Pack_$PACK_VER.zip"
 
@@ -320,14 +320,17 @@ function Test-EngineSupportsTorchFreeRuntime([string]$Dir) {
     $dbPy = Join-Path $Dir "poc\poc_a_router\dialogue_bank.py"
     $ubPy = Join-Path $Dir "poc\poc_a_router\utterance_bridge.py"
     if (-not (Test-Path -LiteralPath $dbPy) -or -not (Test-Path -LiteralPath $ubPy)) { return $false }
+    $dbTxt = Get-Content -LiteralPath $dbPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+    if (-not $dbTxt -or $dbTxt -notmatch "_can_translate_in_slot") { return $false }
     return $true
 }
 
 # --- Step 1: Locate engram-kernel-ai ---
 if (-not $EngramDir) {
+    $reqEngineFolder = "engram-kernel-ai-" + $REQUIRED_ENGRAM_TAG.TrimStart("v")
     $probeList = @(
-        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai-0.12.0"); Label = ".\engine\engram-kernel-ai-0.12.0" },
-        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai");        Label = ".\engine\engram-kernel-ai" }
+        @{ Path = (Join-Path $PackRoot ("engine\" + $reqEngineFolder)); Label = ".\engine\$reqEngineFolder" },
+        @{ Path = (Join-Path $PackRoot "engine\engram-kernel-ai");      Label = ".\engine\engram-kernel-ai" }
     )
     $engParent = Join-Path $PackRoot "engine"
     if (Test-Path -LiteralPath $engParent) {
