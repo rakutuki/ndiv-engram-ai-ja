@@ -1,4 +1,4 @@
-﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.2.0-beta.3)
+﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.2.0-beta.4)
 # Saved as UTF-8 with BOM + CRLF so Windows PowerShell 5.1 renders Japanese cleanly
 # while pure-ASCII CRLF .bat trampolines avoid cmd.exe UTF-8 byte-seek corruption.
 
@@ -8,8 +8,8 @@ try {
     [Console]::InputEncoding  = [System.Text.UTF8Encoding]::new($false)
 } catch {}
 
-$PACK_VER = "v0.2.0-beta.3"
-$REQUIRED_ENGRAM_TAG = "v0.12.1"
+$PACK_VER = "v0.2.0-beta.4"
+$REQUIRED_ENGRAM_TAG = "v0.12.2"
 $ENGRAM_ARCHIVE_URL = "https://github.com/rakutuki/engram-kernel-ai/archive/refs/tags/$REQUIRED_ENGRAM_TAG.tar.gz"
 $PACK_RELEASE_ZIP_URL = "https://github.com/rakutuki/ndiv-engram-ai-ja/releases/download/$PACK_VER/NDIV_Engram_MuvLuv_JA_Pack_$PACK_VER.zip"
 
@@ -321,7 +321,7 @@ function Test-EngineSupportsTorchFreeRuntime([string]$Dir) {
     $ubPy = Join-Path $Dir "poc\poc_a_router\utterance_bridge.py"
     if (-not (Test-Path -LiteralPath $dbPy) -or -not (Test-Path -LiteralPath $ubPy)) { return $false }
     $dbTxt = Get-Content -LiteralPath $dbPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
-    if (-not $dbTxt -or $dbTxt -notmatch "_can_translate_in_slot") { return $false }
+    if (-not $dbTxt -or $dbTxt -notmatch "domain_focus") { return $false }
     return $true
 }
 
