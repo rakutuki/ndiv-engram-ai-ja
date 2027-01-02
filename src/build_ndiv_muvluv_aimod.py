@@ -50,12 +50,12 @@ def _ensure_engram_poc_on_path(engram_root: Path) -> None:
 MOD_ID = "gamepack.ndiv.muvluv_ja"
 MODEL_ALIASES: tuple[str, ...] = ("ndiv_muvluv_ja", "ndiv-muvluv-ja")
 MOD_FOLDER_NAME = "ndiv_muvluv_ja.aimod"
-PACK_VERSION = "0.2.0-beta.4"
+PACK_VERSION = "0.2.0-beta.5"
 DISPLAY_NAME = "NDIV Muv-Luv Tactical World & Eishi Dialogue (JA)"
 
 LAUNCHER_UI_CONFIG: dict[str, Any] = {
     "schema_version": "1.0",
-    "window_title": "NDIV 日本語AI衛士会話ランチャー (v0.2.0-beta.4)",
+    "window_title": "NDIV 日本語AI衛士会話ランチャー (v0.2.0-beta.5)",
     "guide_text": "NDIVの「設定 ＞ AIチャット ＞ サービス：その他」へ以下をコピーしてください",
     "primary_model_id": "ndiv_muvluv_ja",
     "copy_rows": [
@@ -465,6 +465,53 @@ Xinba研究の突撃砲には単発威力の82式やJ-36 AC、高速連射のGWS
 }
 
 
+def _is_windows_file_lock_error(exc: OSError) -> bool:
+    if isinstance(exc, PermissionError):
+        return True
+    return getattr(exc, "winerror", None) in (5, 32, 33, 1224)
+
+
+def _safe_sync_aimod_dir(src_dir: Path, dst_dir: Path) -> list[str]:
+    """Sync `.aimod` directory safely even when a live launcher holds read/mmap locks on files.
+
+    Tries clean `shutil.rmtree` + `shutil.copytree` first; if Windows raises `PermissionError`
+    or lock `OSError` (WinError 5/32/33/1224 on SQLite or mmap-opened safetensors), falls back
+    to per-file `shutil.copy2` and returns the relative paths of any locked files skipped.
+    """
+    locked: list[str] = []
+    if dst_dir.exists():
+        try:
+            shutil.rmtree(dst_dir)
+            shutil.copytree(src_dir, dst_dir)
+            return locked
+        except OSError as exc:
+            if not _is_windows_file_lock_error(exc):
+                raise
+    else:
+        shutil.copytree(src_dir, dst_dir)
+        return locked
+
+    # Fallback: per-file overwrite copy (mtime-watched JSON files hot-reload immediately)
+    for src_file in sorted(src_dir.rglob("*")):
+        if not src_file.is_file():
+            continue
+        rel = src_file.relative_to(src_dir)
+        dst_file = dst_dir / rel
+        dst_file.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            shutil.copy2(src_file, dst_file)
+        except OSError as exc:
+            if not _is_windows_file_lock_error(exc):
+                raise
+            locked.append(rel.as_posix())
+            print(
+                f"[WARN] Skipped locked file during shelf sync (launcher holds handle): {rel.as_posix()}",
+                file=sys.stderr,
+                flush=True,
+            )
+    return locked
+
+
 def _scan_dir_for_pii_and_cjk(mod_dir: Path) -> dict[str, Any]:
     from poc_a_router.cjk_purity_gate import audit_cjk_purity
 
@@ -502,15 +549,22 @@ def build_ndiv_muvluv_aimod(
     import numpy as np
     from ek_core.aimod_loader import AimodLoader
     from ek_core.ek_compile_fast import HashedCharNgramEncoder256, compile_aimod_fast
-    from ek_core.slim_db import SlimHybridDB
+    from ek_core.slim_db import SlimHybridDB, pack_vec256_int8
     from poc_a_router.cjk_purity_gate import audit_cjk_purity
 
     t0 = time.perf_counter()
     target_dir = (out_dir or (PACK_ROOT / "build" / MOD_FOLDER_NAME)).resolve()
     target_dir.parent.mkdir(parents=True, exist_ok=True)
 
+    # Load external cleanroom L2 lore markdown files from `data/lore/*.md` alongside inline CORPUS_DOCS
+    all_corpus_docs: dict[str, str] = dict(CORPUS_DOCS)
+    lore_dir = PACK_ROOT / "data" / "lore"
+    if lore_dir.is_dir():
+        for md_path in sorted(lore_dir.glob("*.md")):
+            all_corpus_docs[md_path.name] = md_path.read_text(encoding="utf-8")
+
     # Pre-check all corpus text for Simplified-CN before compilation
-    for fname, body in CORPUS_DOCS.items():
+    for fname, body in all_corpus_docs.items():
         cjk_rep = audit_cjk_purity(body, target_lang="ja")
         assert cjk_rep.clean, f"Simplified-CN found in {fname}: {cjk_rep}"
 
@@ -544,7 +598,7 @@ def build_ndiv_muvluv_aimod(
     with tempfile.TemporaryDirectory(prefix="ndiv_aimod_src_") as tmp:
         src_dir = Path(tmp)
         input_files: list[Path] = []
-        for fname, body in CORPUS_DOCS.items():
+        for fname, body in all_corpus_docs.items():
             fp = src_dir / fname
             fp.write_text(body.strip() + "\n", encoding="utf-8")
             input_files.append(fp)
@@ -570,11 +624,11 @@ def build_ndiv_muvluv_aimod(
     assert launcher_ui_cjk.clean, f"Simplified-CN found in launcher_ui.json: {launcher_ui_cjk}"
     (target_dir / "launcher_ui.json").write_text(launcher_ui_txt, encoding="utf-8")
 
-    # Compute dense trigger.vec for auto-recall & shelf discovery
+    # Compute dense 256d INT8 trigger.vec (258 bytes ABI) for auto-recall & shelf discovery
     enc = HashedCharNgramEncoder256()
-    seed_txt = " ".join(ACTIVATION_KEYWORDS) + "\n" + "\n".join(CORPUS_DOCS.values())
+    seed_txt = " ".join(ACTIVATION_KEYWORDS) + "\n" + "\n".join(all_corpus_docs.values())
     trig_vec = enc(DISPLAY_NAME, seed_txt)
-    np.asarray(trig_vec, dtype=np.float16).tofile(target_dir / "trigger.vec")
+    (target_dir / "trigger.vec").write_bytes(pack_vec256_int8(trig_vec))
 
     # Update manifest.json with mod_kind="roleplay_world", model_aliases, persona_rules, and launcher_ui
     mf_path = target_dir / "manifest.json"
@@ -622,7 +676,7 @@ def build_ndiv_muvluv_aimod(
             bundled_lora_families.append(fam_sub.name)
 
     comps = dict(manifest.get("components") or {})
-    comps["persona_rules"] = {"path": "persona_rules.json", "schema_version": "1.0"}
+    comps["persona_rules"] = {"path": "persona_rules.json", "schema_version": "2.0"}
     comps["utterance_bridge"] = {
         "path": "utterance_bridge.json",
         "schema_version": str(utterances_obj.get("schema_version") or "1.0"),
@@ -630,7 +684,7 @@ def build_ndiv_muvluv_aimod(
     }
     comps["dialogue_bank"] = {
         "path": "dialogue_bank.json",
-        "mode": str(dialogue_bank_obj.get("default_mode") or "auto"),
+        "mode": str(dialogue_bank_obj.get("default_mode") or "hybrid_bank_first"),
         "schema_version": str(dialogue_bank_obj.get("schema_version") or "1.0"),
         "total_entries": int((dialogue_bank_obj.get("summary") or {}).get("total_entries", len(dialogue_bank_obj.get("entries") or []))),
     }
@@ -697,13 +751,17 @@ def build_ndiv_muvluv_aimod(
     total_bytes = sum(p.stat().st_size for p in target_dir.rglob("*") if p.is_file())
 
     staged_path: str | None = None
+    staged_locked_files: list[str] = []
+    pack_shelf_locked_files: list[str] = []
     if stage_to_engram_shelf:
         shelf_dst = (engram_root / "runtime" / "mods_shelf" / MOD_FOLDER_NAME).resolve()
-        if shelf_dst.exists():
-            shutil.rmtree(shelf_dst)
-        shutil.copytree(target_dir, shelf_dst)
+        staged_locked_files = _safe_sync_aimod_dir(target_dir, shelf_dst)
         AimodLoader.verify_pure_data_safety(shelf_dst)
         staged_path = "%USERPROFILE%\\hermes_workspace\\engram-kernel-ai\\runtime\\mods_shelf\\" + MOD_FOLDER_NAME
+
+        pack_shelf_dst = (PACK_ROOT / "mods_shelf" / MOD_FOLDER_NAME).resolve()
+        pack_shelf_locked_files = _safe_sync_aimod_dir(target_dir, pack_shelf_dst)
+        AimodLoader.verify_pure_data_safety(pack_shelf_dst)
 
     return {
         "status": "ok",
@@ -721,6 +779,8 @@ def build_ndiv_muvluv_aimod(
         "cjk_hits": 0,
         "bundled_lora_families": bundled_lora_families,
         "staged_to_shelf": staged_path,
+        "staged_locked_files": staged_locked_files,
+        "pack_shelf_locked_files": pack_shelf_locked_files,
         "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
 

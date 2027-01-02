@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "2.0",
   "pack_id": "ndiv_muvluv_ja",
   "world_brief_ja": "1998年、異星起源種BETAの侵攻に対抗し戦術機（TSF）で戦う人類最前線の基地。衛士たちは苛烈な出撃の合間に格納庫やラウンジ・宿舎で語らい、絆を深め、「決して無駄死にするな」を胸に生き抜いている。",
   "romance_policy": "proactive_intimate",
@@ -13,6 +13,246 @@
     "surprised",
     "serious"
   ],
+  "mechanics_meta_keywords": [
+    "q+e",
+    "q+d",
+    "a+e",
+    "ctrl",
+    "left alt",
+    "shift",
+    "スピン",
+    "振り解き",
+    "振り払",
+    "180度反転",
+    "反転",
+    "手動リロード",
+    "リロード",
+    "口径切替",
+    "チャフ",
+    "無線補給",
+    "補給ミサイル",
+    "無線ホイール",
+    "6→9→0",
+    "6-9-0",
+    "僚機指示",
+    "無線指示",
+    "編隊ロック",
+    "レーダーレンジ",
+    "ヘディングアップ",
+    "脱出",
+    "ベイルアウト",
+    "自爆",
+    "過熱",
+    "オーバーヒート",
+    "r&d",
+    "sl",
+    "ge",
+    "武器ツリー",
+    "兵装ツリー",
+    "先行解放",
+    "共同開発",
+    "塗装",
+    "パーマデス",
+    "永久戦死",
+    "ロスト",
+    "英霊殿",
+    "好感度",
+    "恋愛不可",
+    "形見",
+    "コックピット写真",
+    "破局",
+    "第2小隊",
+    "第二小隊",
+    "flight 2",
+    "gids",
+    "因果律異常",
+    "causality",
+    "カスタム衛士",
+    "pilot.json",
+    "save chat logs",
+    "チャットログ",
+    "永続メモリ",
+    "co-op",
+    "coop",
+    "マルチプレイ",
+    "ホスト",
+    "share ai chat",
+    "外部ai",
+    "ai接続",
+    "接続設定",
+    "url",
+    "apiキー",
+    "サービス：その他",
+    "観戦",
+    "f1",
+    "f6",
+    "キー操作",
+    "どのキー",
+    "何キー",
+    "slポイント",
+    "slの使い道",
+    "slのおすすめ",
+    "slで解放",
+    "sl解放",
+    "geの使い道",
+    "geのおすすめ",
+    "優先解放",
+    "優先して解放",
+    "おすすめ解放",
+    "何を解放",
+    "何から解放",
+    "アンロック順",
+    "開発優先"
+  ],
+  "context_extractors": {
+    "player_handle_patterns": [
+      "\\bcall\\s+(?:them|the\\s+pilot|the\\s+player)\\s+['\"`]?([A-Za-z0-9ぁ-んァ-ヶ一-龥'\\-]{2,20})['\"`]?",
+      "\\b(?:player|pilot)(?:'s)?\\s+(?:callsign|name)\\s*(?:is|[:=])\\s*['\"`]?([A-Za-z0-9ぁ-んァ-ヶ一-龥'\\-]{2,20})['\"`]?",
+      "\\btalking\\s+to\\s+(?:pilot|cadet|2nd\\s*lt\\.?|1st\\s*lt\\.?|lt\\.?|capt\\.?)?\\s*['\"`]?([A-Za-z0-9ぁ-んァ-ヶ一-龥'\\-]{2,20})['\"`]?",
+      "(?:相手|プレイヤー)のコールサインは[「『]?([^」』、。\\s\\n]{1,20})[」』]?",
+      "短縮呼び[：:]\\s*[「『]?([^」』、。\\s\\n]{1,20})[」』]?"
+    ],
+    "world_state_rules": [
+      {
+        "pattern": "prologue|still\\s+a\\s+cadet|haven't\\s+fought|no\\s+combat\\s+yet|before\\s+graduation|fireflies\\s+hasn't|実戦未経験|訓練生期間|卒業前|蛍小隊[^。\\n]{0,16}未発生",
+        "label_ja": "進行制約=プロローグ訓練生期間中（実戦未経験であり、蛍小隊やゼロ小隊での実戦出来事はまだ起きていない前提で話すこと）"
+      },
+      {
+        "pattern": "GIDS\\s*\\(|G-Element\\s+Induced\\s+Dissociative\\s+Syndrome|suffered\\s+an\\s+episode\\s+of\\s+GIDS|GIDSの発作",
+        "label_ja": "特殊状態=GIDS（G元素誘発性解離症候群：虚偽記憶・時間喪失の医学的扱い。原因は誰にも分からず理屈で説明せず今は生きていると受け止めて話すこと）"
+      },
+      {
+        "pattern": "([A-Za-z0-9 \\-]{2,20})\\s+is\\s+out:\\s*([^.\\n]{2,48})",
+        "label_ja": "第2小隊状況={0}が出撃中（{1}）"
+      },
+      {
+        "pattern": "([A-Za-z0-9 \\-]{2,20})\\s+is\\s+back\\s+from\\s+([^:\\n]{2,40})",
+        "label_ja": "第2小隊状況={0}が{1}から帰還"
+      },
+      {
+        "pattern": "Promoted:\\s*([^,\\n]{2,24}),\\s*now\\s*([^.\\n]{2,20})",
+        "label_ja": "昇進報告={0}が{1}へ昇進"
+      },
+      {
+        "pattern": "([A-Za-z0-9 .\\-]{2,24}),\\s*KIA\\s*-\\s*([^.\\n]{2,40})",
+        "label_ja": "第2小隊損耗={0}が戦死（{1}）"
+      },
+      {
+        "pattern": "The\\s+pilot\\s+said\\s+Ace's\\s+line\\s+to\\s+you",
+        "label_ja": "特別記憶=相手は「いつでも頼ってくれ」と大切な言葉を伝えてくれた"
+      }
+    ],
+    "mood_patterns": [
+      { "pattern": "(?:mood|feeling)\\s*[:=]\\s*grieving(?:\\s*\\(([^)]{1,40})\\))?|\\bis\\s+grieving\\b|深い悲嘆", "label_ja": "気分=深い悲嘆" },
+      { "pattern": "(?:mood|feeling)\\s*[:=]\\s*subdued|沈鬱", "label_ja": "気分=沈鬱" },
+      { "pattern": "(?:mood|feeling)\\s*[:=]\\s*haunted|トラウマ", "label_ja": "気分=苦い記憶を引きずっている" },
+      { "pattern": "(?:mood|feeling)\\s*[:=]\\s*shaken|動揺している", "label_ja": "気分=戦闘の衝撃で動揺" },
+      { "pattern": "(?:mood|feeling)\\s*[:=]\\s*hurt|\\bheartbreak\\b|傷心", "label_ja": "気分=傷心" },
+      { "pattern": "(?:mood|feeling)\\s*[:=]\\s*buoyant|高揚", "label_ja": "気分=勝利後の高揚" },
+      { "pattern": "(?:mood|feeling)\\s*[:=]\\s*happy|\\bin\\s+a\\s+good\\s+mood\\b|上機嫌", "label_ja": "気分=上機嫌" },
+      { "pattern": "(?:mood|feeling)\\s*[:=]\\s*sad", "label_ja": "気分=悲しみ" }
+    ],
+    "trait_patterns": [
+      { "pattern": "\\bsurvivors?_guilt\\b|\\bsurvivor'?s\\s+guilt\\b|生存者バイアス|生き残った罪悪感", "label_ja": "生存者バイアス" },
+      { "pattern": "\\breckless\\b|無謀", "label_ja": "無謀" },
+      { "pattern": "\\bdevoted\\b|献身", "label_ja": "献身" },
+      { "pattern": "\\bprotective\\b|庇護", "label_ja": "仲間を守ろうとする庇護欲" },
+      { "pattern": "\\bhardened\\b|歴戦で肝が据わった", "label_ja": "歴戦の胆力" },
+      { "pattern": "\\bwithdrawn\\b|殻に閉じこも", "label_ja": "寡黙・内向化" },
+      { "pattern": "\\bbitter\\b|苦々しい", "label_ja": "苦味・皮肉" },
+      { "pattern": "\\bsombr?e\\b|厳粛", "label_ja": "厳粛" },
+      { "pattern": "\\bwarmed\\b|心を開き始め", "label_ja": "心を開き始めた" },
+      { "pattern": "\\bhopeful\\b|前向き", "label_ja": "前向きな希望" }
+    ],
+    "stat_patterns": [
+      { "key": "sorties_together", "pattern": "(?:sorties_together|sorties\\s+together|一緒に出撃)\\s*[:=：]?\\s*(\\d+)", "label_ja": "共闘出撃", "unit_ja": "回" },
+      { "key": "came_home_together", "pattern": "(?:came_home_together|came\\s+home\\s+together|共に生還)\\s*[:=：]?\\s*(\\d+)", "label_ja": "共に生還", "unit_ja": "回" },
+      { "key": "their_kills_with_you", "pattern": "(?:their_kills_with_you|their\\s+kills\\s+with\\s+you|同行中の自身の撃破|自身の撃破数)\\s*[:=：]?\\s*(\\d+)", "label_ja": "自身の同行撃破", "unit_ja": "体" },
+      { "key": "your_kills_with_them", "pattern": "(?:your_kills_with_them|your\\s+kills\\s+with\\s+them|相手の撃破数)\\s*[:=：]?\\s*(\\d+)", "label_ja": "相手の同行撃破", "unit_ja": "体" },
+      { "key": "you_covered_them", "pattern": "(?:you_covered_them|covered\\s+(?:them|you)|援護回数|援護)\\s*[:=：]?\\s*(\\d+)", "label_ja": "援護", "unit_ja": "回" },
+      { "key": "wingmates_lost_together", "pattern": "(?:wingmates_lost_together|失った僚機)\\s*[:=：]?\\s*(\\d+)", "label_ja": "喪失僚機", "unit_ja": "名" },
+      { "key": "conversations", "pattern": "(?:conversations|会話回数)\\s*[:=：]?\\s*(\\d+)", "label_ja": "会話", "unit_ja": "回" },
+      { "key": "completed_sorties", "pattern": "completed\\s+(\\d+)\\s+sorties", "label_ja": "累計出撃", "unit_ja": "回" },
+      { "key": "total_kills", "pattern": "killed\\s+(\\d+)\\s+BETA", "label_ja": "累計BETA撃破", "unit_ja": "体" }
+    ],
+    "story_locks": [
+      {
+        "lock_id": "prologue_pre_combat",
+        "system_patterns": [
+          "prologue",
+          "still\\s+a\\s+cadet",
+          "haven't\\s+fought",
+          "no\\s+combat\\s+yet",
+          "before\\s+graduation",
+          "fireflies\\s+hasn't",
+          "実戦未経験",
+          "訓練生期間",
+          "卒業前",
+          "蛍小隊[^。\\n]{0,16}未発生"
+        ],
+        "unoccurred_query_keywords": [
+          "実戦に出た",
+          "実戦での",
+          "初陣",
+          "蛍小隊",
+          "fireflies",
+          "ゼロ小隊",
+          "zero wing",
+          "第2小隊",
+          "flight 2"
+        ],
+        "fallback_topic_id": "story_lock_prologue_pre_combat",
+        "forbidden_reply_patterns": [
+          "実戦に出た(?:時|とき)",
+          "実戦では[^。]{0,16}(?:協力|連携|戦っ|撃破)",
+          "蛍小隊(?:で|と|の)[^。]{0,16}(?:連携|協力|出撃|戦っ)",
+          "ゼロ小隊(?:で|と|の)[^。]{0,16}(?:連携|協力|出撃|戦っ)"
+        ]
+      }
+    ]
+  },
+  "dossier_digest_vocab": {
+    "origins": {
+      "sendai": "仙台",
+      "sapporo": "札幌",
+      "hokkaido": "北海道",
+      "akita": "秋田",
+      "aomori": "青森",
+      "kyushu": "九州",
+      "fukuoka": "福岡",
+      "kyoto": "京都",
+      "osaka": "大阪",
+      "tokyo": "東京",
+      "yokohama": "横浜",
+      "nagoya": "名古屋",
+      "hiroshima": "広島",
+      "niigata": "新潟",
+      "nagano": "長野",
+      "kanazawa": "金沢",
+      "okinawa": "沖縄",
+      "sado": "佐渡",
+      "kitayama": "北山"
+    },
+    "specialties": [
+      { "pattern": "close[- ]range|swordsman|sword|blade|melee|kendo", "label_ja": "近接長刀・白兵戦が得意" },
+      { "pattern": "sniper|long[- ]range|marksman|support\\s+cannon|precision", "label_ja": "中〜遠距離の精密支援射撃が得意" },
+      { "pattern": "jump\\s+unit|noe|low[- ]altitude|thrust\\s+ratio|high[- ]speed", "label_ja": "超低空高速機動・跳躍制御が得意" },
+      { "pattern": "shield|guard|frontline\\s+defense|vanguard", "label_ja": "盾防御・前衛維持が得意" },
+      { "pattern": "missile|salvo|barrage", "label_ja": "ミサイル火力支援が得意" },
+      { "pattern": "radar|recon|sensor|datalink", "label_ja": "索敵とデータリンク監視が得意" },
+      { "pattern": "mechanic|engineer|maintenance|wrench", "label_ja": "機体整備や機構に詳しい" }
+    ],
+    "traits": [
+      { "pattern": "retired\\s+swordsman|former\\s+fencer", "label_ja": "元剣士としての経験を持つ" },
+      { "pattern": "farm|farmer|orchard|rice\\s+field", "label_ja": "農家出身で粘り強い" },
+      { "pattern": "military\\s+family|officer'?s\\s+daughter", "label_ja": "軍人家系出身で規律意識が高い" },
+      { "pattern": "top\\s+of\\s+the\\s+class|valedictorian", "label_ja": "訓練課程の首席出身" },
+      { "pattern": "older\\s+brother|dog\\s+tag", "label_ja": "戦死した兄への想いを胸に秘めている" },
+      { "pattern": "hates?\\s+coffee|dislikes?\\s+coffee", "label_ja": "コーヒーが苦手" },
+      { "pattern": "loves?\\s+tea|green\\s+tea", "label_ja": "お茶を好む" },
+      { "pattern": "ramen|rice\\s+ball|cooking|bakery", "label_ja": "料理や食事を大切にする" }
+    ]
+  },
   "domain_focus_keywords": [
     "beta",
     "光線級",
@@ -104,7 +344,46 @@
     "因果律",
     "r&d",
     "技術ツリー",
-    "geポイント"
+    "geポイント",
+    "メイン武装",
+    "主兵装",
+    "メインウェポン",
+    "メイン武器",
+    "サブ武装",
+    "副兵装",
+    "サブウェポン",
+    "肩武装",
+    "肩部兵装",
+    "背部武装",
+    "背部担架",
+    "兵装担架",
+    "近接武装",
+    "近接兵装",
+    "近接武器",
+    "武装",
+    "兵装",
+    "武器",
+    "火器",
+    "装備",
+    "ロードアウト",
+    "おすすめ武装",
+    "おすすめの武装",
+    "おすすめ武器",
+    "おすすめの武器",
+    "おすすめ機体",
+    "おすすめの機体",
+    "おすすめの戦術機",
+    "おすすめ戦術機",
+    "最初の機体",
+    "初心者向け",
+    "扱いやすい機体",
+    "乗り換え",
+    "立ち回り",
+    "序盤",
+    "初出撃",
+    "初陣",
+    "生き残るコツ",
+    "戦場の鉄則"
   ],
   "romance_focus_keywords": [
     "愛して",
@@ -175,6 +454,21 @@
     {
       "terms": ["PEEPMASTER", "COFEFE"],
       "allow_if_system_contains_any": ["peepmaster_coin", "PEEPMASTER", "COFEFE"]
+    },
+    {
+      "terms": [
+        "弓矢",
+        "投射機材",
+        "滑稽な構造",
+        "ボウガン",
+        "クロスボウ",
+        "魔法",
+        "呪文",
+        "強打ける"
+      ],
+      "allow_if_system_contains_any": [
+        "__NEVER_ALLOW_ANACHRONISTIC_WEAPON__"
+      ]
     }
   ],
   "name_patterns": [

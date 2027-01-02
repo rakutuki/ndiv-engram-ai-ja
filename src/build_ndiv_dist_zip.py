@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package `dist/NDIV_Engram_MuvLuv_JA_Pack_v0.2.0-beta.4.zip` with strict CRLF/ASCII, Zero-PII & Pure-Data Audit."""
+"""Package `dist/NDIV_Engram_MuvLuv_JA_Pack_v0.2.0-beta.5.zip` with strict CRLF/ASCII, Zero-PII & Pure-Data Audit."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ if str(POC_ROOT) not in sys.path:
 
 from ek_core.aimod_loader import AimodLoader
 
-PACK_VERSION = "v0.2.0-beta.4"
+PACK_VERSION = "v0.2.0-beta.5"
 ZIP_NAME = f"NDIV_Engram_MuvLuv_JA_Pack_{PACK_VERSION}.zip"
 
 
@@ -82,8 +82,9 @@ def build_dist_zip() -> dict[str, Any]:
         (guide_src, "INSTALL_NDIV_JA.md"),
         (lic_src, "LICENSE.txt"),
     ]
+    _SQLITE_SIDECAR_SUFFIXES = (".db-shm", ".db-wal", ".db-journal")
     for p in sorted(aimod_dir.rglob("*")):
-        if p.is_file():
+        if p.is_file() and not p.name.endswith(_SQLITE_SIDECAR_SUFFIXES):
             rel = p.relative_to(aimod_dir).as_posix()
             entries.append((p, f"mods_shelf/ndiv_muvluv_ja.aimod/{rel}"))
 
@@ -130,6 +131,7 @@ def build_dist_zip() -> dict[str, Any]:
             ext = Path(nm).suffix.lower()
             if nm.startswith("mods_shelf/ndiv_muvluv_ja.aimod/"):
                 assert ext not in bad_exec_exts, f"Forbidden executable inside .aimod in ZIP: {nm}"
+                assert not nm.endswith(_SQLITE_SIDECAR_SUFFIXES), f"Forbidden SQLite sidecar inside .aimod in ZIP: {nm}"
             if ext in (".bat", ".cmd"):
                 raw = zf.read(nm)
                 assert raw.count(b"\r\n") > 0 and b"\n" not in raw.replace(b"\r\n", b""), f"Bare LF in ZIP {nm}"

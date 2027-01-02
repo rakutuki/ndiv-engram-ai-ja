@@ -1,4 +1,4 @@
-﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.2.0-beta.4)
+﻿# Never Die in Vain (NDIV) Japanese AI Eishi Pack Bootstrapper (v0.2.0-beta.5)
 # Saved as UTF-8 with BOM + CRLF so Windows PowerShell 5.1 renders Japanese cleanly
 # while pure-ASCII CRLF .bat trampolines avoid cmd.exe UTF-8 byte-seek corruption.
 
@@ -8,8 +8,8 @@ try {
     [Console]::InputEncoding  = [System.Text.UTF8Encoding]::new($false)
 } catch {}
 
-$PACK_VER = "v0.2.0-beta.4"
-$REQUIRED_ENGRAM_TAG = "v0.12.2"
+$PACK_VER = "v0.2.0-beta.5"
+$REQUIRED_ENGRAM_TAG = "v1.0.0"
 $ENGRAM_ARCHIVE_URL = "https://github.com/rakutuki/engram-kernel-ai/archive/refs/tags/$REQUIRED_ENGRAM_TAG.tar.gz"
 $PACK_RELEASE_ZIP_URL = "https://github.com/rakutuki/ndiv-engram-ai-ja/releases/download/$PACK_VER/NDIV_Engram_MuvLuv_JA_Pack_$PACK_VER.zip"
 
@@ -322,6 +322,8 @@ function Test-EngineSupportsTorchFreeRuntime([string]$Dir) {
     if (-not (Test-Path -LiteralPath $dbPy) -or -not (Test-Path -LiteralPath $ubPy)) { return $false }
     $dbTxt = Get-Content -LiteralPath $dbPy -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
     if (-not $dbTxt -or $dbTxt -notmatch "domain_focus") { return $false }
+    $abiPy = Join-Path $Dir "poc\poc_a_router\abi_v1_contract.py"
+    if (-not (Test-Path -LiteralPath $abiPy)) { return $false }
     return $true
 }
 
@@ -408,7 +410,7 @@ if ((-not $NoGui -and -not $HasGui) -or (-not $HasTorchFree)) {
         Write-Host " ネイティブ GUI ランチャー（NPU/GPU/CPU 手動切替・速度テスト・1クリックコピー）が含まれていません。"
     } else {
         Write-Host " 現在検出されたエンジン ($EngineSourceLabel) は旧版のため、"
-        Write-Host " ハイブリッド対話バンク・UtteranceBridge・5サブルート・:18088分離対応版（$REQUIRED_ENGRAM_TAG）へ更新できます。"
+        Write-Host " Tier-M 4B切替・日本語L2検索強化・ハイブリッド対話バンク対応版（$REQUIRED_ENGRAM_TAG）へ更新できます。"
     }
     Write-Host " ※ 既存の軽量モデル重みキャッシュ（約 1.5 GB）は自動で引き継がれます。"
     Write-Host ""
@@ -610,7 +612,7 @@ Write-Host "====================================================================
 Write-Host " Never Die in Vain (NDIV) 日本語AI衛士会話サーバー [$PACK_VER コンソールモード]"
 Write-Host "============================================================================"
 Write-Host " エンジン参照先   : $EngineSourceLabel (プライバシー保護のためユーザー名非表示)"
-Write-Host " 搭載カートリッジ : .\mods_shelf\ndiv_muvluv_ja.aimod (純粋データ 90チャンク + 男女口調定義)"
+Write-Host " 搭載カートリッジ : .\mods_shelf\ndiv_muvluv_ja.aimod (純粋データ 244チャンク + 3,986件対話バンク + 男女口調定義)"
 Write-Host " ゲーム共存モード : --game-safe (NPU -> Intel GPU -> CPU 28L 4-6T BelowNormal 自動選択)"
 Write-Host "----------------------------------------------------------------------------"
 Write-Host " 【NDIV ゲーム内の接続設定（初回のみ入力してください）】"

@@ -1,7 +1,9 @@
 # Build & distribution artifacts (reproducible via src/ scripts)
 build/
 dist/
+mods_shelf/
 data/adapters/
+launcher_prefs.json
 
 # Python & caches
 .venv/
